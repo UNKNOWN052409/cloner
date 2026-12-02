@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>UACIE — Local context workspace</title>
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #20251f;
+      background: #f4f3ed;
+      font-synthesis: none;
+      --ink: #20251f;
+      --muted: #687168;
+      --line: #dcded5;
+      --paper: #fffefa;
+      --green: #385a45;
+      --green-soft: #e7eee6;
+      --amber: #825d21;
+      --amber-soft: #f5efdf;
+      --shadow: 0 10px 30px rgb(32 37 31 / 5%);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; min-height: 100vh; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 3px solid #8ba892;
+      outline-offset: 2px;
+    }
+    .app { min-height: 100vh; display: grid; grid-template-columns: 292px minmax(0, 1fr); }
+    .rail { background: #eeeee7; border-right: 1px solid var(--line); padding: 22px 16px; display: flex; flex-direction: column; gap: 20px; }
+    .brand { display: flex; gap: 11px; align-items: center; padding: 2px 7px 6px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; color: #f8f8f2; background: var(--green); font: 700 16px/1 Georgia, serif; }
+    .brand-name { font: 600 15px/1.2 Georgia, serif; letter-spacing: .02em; }
+    .brand-sub { color: var(--muted); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; margin-top: 4px; }
+    .rail-label { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; padding: 0 7px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 39px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font-weight: 600; font-size: 13px; }
+    .button:hover { border-color: #9cab9d; }
+    .button.primary { background: var(--green); color: #fff; border-color: var(--green); }
+    .button.primary:hover { background: #2f4e3b; }
+    .button:disabled { opacity: .48; cursor: not-allowed; }
+    .button.quiet { border-color: transparent; background: transparent; color: var(--muted); }
+    .import-label { width: 100%; }
+    .rail-search { width: 100%; height: 38px; border: 1px solid var(--line); border-radius: 8px; padding: 0 11px; background: #fafaf6; font-size: 13px; }
+    .rail-list { display: grid; gap: 4px; overflow: auto; max-height: 31vh; }
+    .list-item { border: 0; background: transparent; color: var(--ink); text-align: left; padding: 9px 10px; border-radius: 7px; font-size: 12px; line-height: 1.4; }
+    .list-item:hover, .list-item[aria-current="true"] { background: #e1e7df; }
+    .list-item .sub { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .empty-list { color: var(--muted); font-size: 12px; padding: 8px 10px; line-height: 1.5; }
+    .rail-foot { margin-top: auto; border-top: 1px solid var(--line); padding: 13px 7px 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .local-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #588361; margin-right: 6px; vertical-align: 1px; }
+    .main { min-width: 0; display: flex; flex-direction: column; }
+    .topbar { min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 14px 30px; border-bottom: 1px solid var(--line); background: rgb(255 254 250 / 65%); }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .top-right { display: flex; gap: 8px; align-items: center; }
+    .pill { border-radius: 999px; background: var(--green-soft); color: var(--green); padding: 6px 10px; font-size: 11px; font-weight: 650; }
+    .pill.warn { color: var(--amber); background: var(--amber-soft); }
+    .workspace { width: min(1320px, 100%); margin: 0 auto; padding: 34px 30px 28px; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(270px, .75fr); gap: 22px; flex: 1; align-content: start; }
+    .heading { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; gap: 18px; }
+    h1 { margin: 0; font: 500 clamp(25px, 3vw, 36px)/1.14 Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
+    .lede { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); min-width: 0; }
+    .chat-card { min-height: 490px; display: flex; flex-direction: column; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid #ecece5; padding: 11px 16px; }
+    .card-title { font: 600 14px Georgia, serif; }
+    .card-meta { color: var(--muted); font-size: 11px; }
+    .timeline { min-height: 250px; max-height: 54vh; overflow: auto; display: flex; flex-direction: column; gap: 14px; padding: 20px 18px; }
+    .welcome { max-width: 520px; margin: auto; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .welcome strong { display: block; color: var(--ink); font: 500 21px Georgia, serif; margin-bottom: 8px; }
+    .message { max-width: min(720px, 94%); padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.6; }
+    .message.user { align-self: flex-end; background: #edf2eb; border-color: #d8e2d7; }
+    .message.assistant { align-self: flex-start; background: #fffefa; }
+    .message.imported { align-self: flex-start; background: #f7f6f0; border-style: dashed; }
+    .message-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .composer { border-top: 1px solid #ecece5; padding: 13px; }
+    .composer textarea { display: block; width: 100%; min-height: 85px; resize: vertical; border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; background: #fff; color: var(--ink); font-size: 13px; line-height: 1.5; }
+    .composer-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; margin-top: 10px; }
+    .action-group { display: flex; flex-wrap: wrap; gap: 7px; }
+    .right-col { display: flex; flex-direction: column; gap: 14px; }
+    .panel { padding: 16px; }
+    .panel h2 { margin: 0 0 12px; font: 600 14px Georgia, serif; }
+    .field { display: grid; gap: 6px; margin: 12px 0; }
+    .field label, .field-label { color: var(--muted); font-size: 11px; font-weight: 650; }
+    .field select, .field input[type="text"], .field input[type="number"] { width: 100%; min-height: 37px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); font-size: 12px; }
+    .field input[type="range"] { width: 100%; accent-color: var(--green); }
+    .check { display: flex; align-items: flex-start; gap: 8px; margin: 13px 0 5px; color: var(--ink); font-size: 12px; line-height: 1.45; }
+    .check input { margin-top: 2px; accent-color: var(--green); }
+    .helper { color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .notice { background: #f5f2e7; border-radius: 7px; padding: 9px 10px; color: #665b41; font-size: 11px; line-height: 1.5; }
+    .preview { display: grid; gap: 10px; margin-top: 12px; }
+    .preview dl { display: grid; grid-template-columns: 75px minmax(0, 1fr); gap: 6px 9px; margin: 0; font-size: 11px; }
+    .preview dt { color: var(--muted); }
+    .preview dd { margin: 0; overflow-wrap: anywhere; }
+    .preview-messages { max-height: 260px; overflow: auto; display: grid; gap: 7px; }
+    .preview-message { border: 1px solid var(--line); border-radius: 7px; padding: 8px; background: #fafaf6; }
+    .preview-message b { display: block; margin-bottom: 4px; color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .preview-message pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 11px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .preview-approval { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 2px; }
+    .status { min-height: 20px; margin: 0; color: var(--muted); font-size: 11px; }
+    .status.error { color: #a13b2b; }
+    .search-results { display: grid; gap: 7px; margin-top: 10px; }
+    .result { border: 1px solid var(--line); border-radius: 7px; background: #fafaf6; text-align: left; padding: 9px; font-size: 11px; line-height: 1.45; }
+    .result:hover { border-color: #9cab9d; }
+    .result strong { display: block; margin-bottom: 4px; }
+    details summary { cursor: pointer; color: var(--green); font-size: 11px; font-weight: 650; }
+    .footer { padding: 14px 30px 20px; color: var(--muted); font-size: 10px; text-align: center; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 950px) {
+      .app { grid-template-columns: 240px minmax(0, 1fr); }
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+      .heading { grid-column: auto; }
+      .right-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    }
+    @media (max-width: 650px) {
+      .app { display: block; }
+      .rail { border-right: 0; border-bottom: 1px solid var(--line); padding: 13px; }
+      .rail-list { max-height: 150px; }
+      .rail-foot { display: none; }
+      .topbar { padding: 12px 16px; min-height: 56px; }
+      .workspace { padding: 24px 14px 18px; gap: 15px; }
+      .heading { align-items: flex-start; flex-direction: column; }
+      .timeline { max-height: 45vh; padding: 14px 11px; }
+      .chat-card { min-height: 430px; }
+      .message { max-width: 98%; }
+      .footer { padding-inline: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="rail" aria-label="Workspace navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">U</div>
+        <div><div class="brand-name">UACIE</div><div class="brand-sub">Local context workspace</div></div>
+      </div>
+      <section aria-labelledby="imports-label">
+        <div class="rail-label" id="imports-label">Sources <span id="source-count">0</span></div>
+        <label class="button import-label" for="file-input">＋ Import a file</label>
+        <input class="sr-only" id="file-input" type="file" accept=".zip,.json,.jsonl,.md,.markdown,.txt,application/zip,application/json,text/plain">
+        <p class="helper" style="padding:0 7px">Files are stored in this machine’s local data directory.</p>
+      </section>
+      <section aria-labelledby="conversations-label">
+        <div class="rail-label" id="conversations-label">Imported conversations</div>
+        <label class="sr-only" for="conversation-filter">Filter imported conversations</label>
+        <input class="rail-search" id="conversation-filter" type="search" placeholder="Filter sources…" autocomplete="off">
+        <div class="rail-list" id="conversation-list" aria-label="Imported conversations">
+          <div class="empty-list">Import a ChatGPT, Claude, Codex, Markdown, or text export to begin.</div>
+        </div>
+      </section>
+      <section aria-labelledby="chats-label">
+        <div class="rail-label" id="chats-label">Saved chats</div>
+        <div class="rail-list" id="chat-list"><div class="empty-list">Your resumed chats will appear here.</div></div>
+        <button class="button quiet" id="new-chat" type="button">＋ New chat</button>
+      </section>
+      <div class="rail-foot"><span class="local-dot"></span>Local storage · provider calls require preview confirmation</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">Workspace <span aria-hidden="true">/</span> <span id="current-title">New conversation</span></div>
+        <div class="top-right"><span class="pill" id="health-pill">Checking local store…</span></div>
+      </header>
+
+      <div class="workspace">
+        <div class="heading">
+          <div>
+            <h1>Carry the useful context forward.</h1>
+            <p class="lede">Inspect source history, choose what to share, and review the exact request before a model call.</p>
+          </div>
+          <span class="pill warn">Imported claims are not execution evidence</span>
+        </div>
+
+        <section class="card chat-card" aria-labelledby="conversation-title">
+          <div class="card-head">
+            <div><div class="card-title" id="conversation-title">Conversation</div><div class="card-meta" id="conversation-meta">No source selected</div></div>
+            <button class="button quiet" id="download-source" type="button" hidden>Download original</button>
+          </div>
+          <div class="timeline" id="timeline" role="log" aria-live="polite" aria-relevant="additions text">
+            <div class="welcome"><strong>Your history stays yours.</strong>Import a conversation or document from the left. UACIE keeps the original source, indexes its text locally, and lets you select a checkpoint before building a new request.</div>
+          </div>
+          <form class="composer" id="composer">
+            <label class="sr-only" for="message-input">Message</label>
+            <textarea id="message-input" placeholder="Write a question or continue from the selected checkpoint…" maxlength="64000"></textarea>
+            <div class="composer-actions">
+              <div class="action-group">
+                <button class="button" type="button" id="enhance-prompt">Improve prompt</button>
+                <button class="button" type="button" id="preview-context">Review exact context</button>
+              </div>
+              <button class="button primary" id="send-button" type="submit" disabled>Send after review</button>
+            </div>
+            <p class="status" id="main-status" role="status"></p>
+          </form>
+        </section>
+
+        <aside class="right-col" aria-label="Context and model settings">
+          <section class="card panel" aria-labelledby="model-title">
+            <h2 id="model-title">Request settings</h2>
+            <div class="field">
+              <label for="provider">Provider</label>
+              <select id="provider">
+                <option value="openai">OpenAI</option>
+                <option value="anthropic">Anthropic</option>
+                <option value="ollama">Ollama (local)</option>
+                <option value="openai_compatible">OpenAI-compatible endpoint</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="model">Model ID</label>
+              <input id="model" type="text" placeholder="Use configured default" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="depth">Reasoning and retrieval budget</label>
+              <select id="depth">
+                <option value="fast">Fast · 2 retrieved matches · 1,024 output tokens</option>
+                <option value="balanced" selected>Balanced · 4 matches · 2,048 output tokens</option>
+                <option value="deep">Deep · 8 matches · 4,096 output tokens</option>
+                <option value="maximum">Maximum · 12 matches · 8,192 output tokens</option>
+              </select>
+            </div>
+            <p class="helper" id="provider-status" role="status">Provider configuration presence only; availability is not tested.</p>
+            <p class="helper">These settings control local retrieval and the requested output-token cap. They do not guarantee hidden provider reasoning features.</p>
+          </section>
+
+          <section class="card panel" aria-labelledby="source-title">
+            <h2 id="source-title">Source checkpoint</h2>
+            <div class="field">
+              <label for="checkpoint">Resume through message <span id="checkpoint-value">—</span></label>
+              <input id="checkpoint" type="range" min="0" max="0" value="0" disabled>
+            </div>
+            <label class="check"><input type="checkbox" id="include-context"> <span>Include selected imported conversation in the model request</span></label>
+            <p class="helper" id="source-helper">No imported history is shared unless you select it here and approve the exact preview.</p>
+            <div class="notice">Hidden platform state, private files, and previous model internals cannot be restored from an export.</div>
+          </section>
+
+          <section class="card panel" aria-labelledby="search-title">
+            <h2 id="search-title">Search your sources</h2>
+            <form id="search-form">
+              <div class="field">
+                <label for="search-input">Exact text search</label>
+                <input id="search-input" type="search" placeholder="Search imported messages…" autocomplete="off">
+              </div>
+              <button class="button" type="submit">Search locally</button>
+            </form>
+            <div class="search-results" id="search-results" aria-live="polite"></div>
+          </section>
+
+          <section class="card panel" id="preview-panel" aria-labelledby="preview-title" hidden>
+            <h2 id="preview-title">Exact request preview</h2>
+            <div class="notice">Nothing is sent by generating this preview. Confirm only after checking every message below.</div>
+            <div class="preview" id="preview-content"></div>
+          </section>
+
+          <section class="card panel" aria-labelledby="prompt-title" id="prompt-panel" hidden>
+            <h2 id="prompt-title">Prompt suggestions</h2>
+            <div id="prompt-content"></div>
+          </section>
+        </aside>
+      </div>
+      <footer class="footer">UACIE stores imported records and chat history locally. Provider availability is not tested until you choose to send a reviewed request.</footer>
+    </main>
+  </div>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const state = { conversations: [], selectedConversation: null, selectedMessages: [], sessions: [], sessionId: null, sessionConfig: null, providerStatuses: [], preview: null };
+    const api = async (path, options = {}) => {
+      const response = await fetch(path, options);
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const error = new Error(body.error || `Request failed (${response.status})`);
+        error.details = body.details || null;
+        throw error;
+      }
+      return body;
+    };
+    function lockSessionSettings(locked) {
+      for (const id of ["provider", "model", "depth", "include-context", "checkpoint"]) $(id).disabled = locked;
+    }
+    function setStatus(message, error = false) {
+      const el = $("main-status");
+      el.textContent = message;
+      el.classList.toggle("error", error);
+    }
+    function invalidatePreview() {
+      state.preview = null;
+      $("preview-panel").hidden = true;
+      $("send-button").disabled = true;
+    }
+    function addMessage(role, content, label = null, kind = "") {
+      const article = document.createElement("article");
+      article.className = `message ${kind || role}`;
+      const heading = document.createElement("span");
+      heading.className = "message-label";
+      heading.textContent = label || role;
+      const body = document.createElement("div");
+      body.textContent = content;
+      article.append(heading, body);
+      $("timeline").append(article);
+      $("timeline").scrollTop = $("timeline").scrollHeight;
+    }
+    function resetTimeline(text = "Start a new chat or select an imported conversation.") {
+      $("timeline").replaceChildren();
+      const item = document.createElement("div");
+      item.className = "welcome";
+      item.textContent = text;
+      $("timeline").append(item);
+    }
+    function sequenceOf(message, index) {
+      return Number.isFinite(message.sequence) ? message.sequence : index + 1;
+    }
+    function renderConversations() {
+      const filter = $("conversation-filter").value.trim().toLocaleLowerCase();
+      const items = state.conversations.filter((conversation) => conversation.title.toLocaleLowerCase().includes(filter));
+      const list = $("conversation-list");
+      list.replaceChildren();
+      if (!items.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-list";
+        empty.textContent = state.conversations.length ? "No matching conversations." : "No imported conversations yet.";
+        list.append(empty);
+        return;
+      }
+      for (const conversation of items) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "list-item";
+        button.setAttribute("aria-current", String(state.selectedConversation?.id === conversation.id));
+        button.textContent = conversation.title || "Untitled conversation";
+        const sub = document.createElement("span");
+        sub.className = "sub";
+        sub.textContent = `${conversation.message_count ?? "Imported"} messages · ${conversation.updated_at || "source date unavailable"}`;
+        button.append(sub);
+        button.addEventListener("click", () => selectConversation(conversation.id));
+        list.append(button);
+      }
+    }
+    function renderSessions() {
+      const list = $("chat-list");
+      list.replaceChildren();
+      if (!state.sessions.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-list";
+        empty.textContent = "Your resumed chats will appear here.";
+        list.append(empty);
+        return;
+      }
+      for (const session of state.sessions) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "list-item";
+        button.setAttribute("aria-current", String(state.sessionId === session.id));
+        button.textContent = session.title || "Saved chat";
+        const sub = document.createElement("span");
+        sub.className = "sub";
+        sub.textContent = `${session.provider} · ${session.model}`;
+        button.append(sub);
+        button.addEventListener("click", () => loadSession(session.id));
+        list.append(button);
+      }
+    }
+    function renderProviderStatus() {
+      const provider = $("provider").value;
+      const status = state.providerStatuses.find((item) => item.id === provider);
+      $("provider-status").textContent = status
+        ? `${status.configured ? "Configuration is present" : "Configuration is incomplete"} · ${status.note}`
+        : "Provider configuration presence only; availability is not tested.";
+    }
+    async function refresh() {
+      const [health, conversations, sessions, providerStatuses] = await Promise.all([
+        api("/api/health"), api("/api/conversations"), api("/api/chat/sessions"), api("/api/providers")
+      ]);
+      $("health-pill").textContent = health.ok ? "Local store healthy" : "Local store needs attention";
+      $("health-pill").classList.toggle("warn", !health.ok);
+      state.conversations = conversations;
+      state.sessions = sessions;
+      state.providerStatuses = providerStatuses;
+      $("source-count").textContent = String(conversations.length);
+      renderConversations();
+      renderSessions();
+      renderProviderStatus();
+    }
+    async function selectConversation(id) {
+      invalidatePreview();
+      const data = await api(`/api/conversations/${encodeURIComponent(id)}`);
+      state.selectedConversation = data.conversation;
+      state.selectedMessages = data.messages;
+      state.sessionId = null;
+      state.sessionConfig = null;
+      lockSessionSettings(false);
+      $("current-title").textContent = data.conversation.title || "Imported conversation";
+      $("conversation-title").textContent = data.conversation.title || "Imported conversation";
+      $("conversation-meta").textContent = `${data.messages.length} source messages · original statements are unverified claims`;
+      $("checkpoint").disabled = data.messages.length === 0;
+      $("checkpoint").min = "0";
+      $("checkpoint").max = String(Math.max(0, data.messages.length - 1));
+      $("checkpoint").value = String(Math.max(0, data.messages.length - 1));
+      $("checkpoint-value").textContent = data.messages.length ? String(data.messages[data.messages.length - 1].sequence) : "—";
+      $("include-context").checked = true;
+      $("source-helper").textContent = "Review the selected source branch and checkpoint before sharing any history.";
+      $("download-source").hidden = false;
+      $("download-source").onclick = () => { window.location.href = `/api/sources/${encodeURIComponent(data.conversation.source_id)}/download`; };
+      $("timeline").replaceChildren();
+      for (const [index, message] of data.messages.slice(-30).entries()) {
+        const role = message.role === "assistant" ? "assistant" : "user";
+        let metadata = {};
+        try { metadata = JSON.parse(message.metadata_json || "{}"); } catch {}
+        const branch = metadata.currentBranchKnown
+          ? (metadata.currentBranchMember ? "selected export branch" : "alternate branch · excluded from resume")
+          : "branch not identified";
+        addMessage(role, message.content, `${message.role} · source message ${sequenceOf(message, index)} · ${branch}`, "imported");
+      }
+      if (!data.messages.length) resetTimeline("This source contains no readable message records.");
+      renderConversations();
+      renderSessions();
+      setStatus("Source loaded locally. Use the checkpoint control to choose where context ends.");
+    }
+    async function loadSession(id) {
+      invalidatePreview();
+      const data = await api(`/api/chat/sessions/${encodeURIComponent(id)}`);
+      const session = data.session;
+      state.sessionId = session.id;
+      state.sessionConfig = session;
+      lockSessionSettings(true);
+      state.selectedConversation = session.context_conversation_id
+        ? state.conversations.find((item) => item.id === session.context_conversation_id) || null
+        : null;
+      if (state.selectedConversation) {
+        const source = await api(`/api/conversations/${encodeURIComponent(state.selectedConversation.id)}`);
+        state.selectedMessages = source.messages;
+      } else {
+        state.selectedMessages = [];
+      }
+      $("provider").value = session.provider;
+      $("model").value = session.model;
+      $("depth").value = session.depth;
+      $("include-context").checked = session.include_imported_context;
+      $("current-title").textContent = session.title || "Saved chat";
+      $("conversation-title").textContent = session.title || "Saved chat";
+      $("conversation-meta").textContent = `Saved ${session.provider} chat · configuration fixed`;
+      $("checkpoint").disabled = !session.context_conversation_id;
+      const maxIndex = Math.max(0, state.selectedMessages.length - 1);
+      $("checkpoint").min = "0";
+      $("checkpoint").max = String(maxIndex);
+      const foundIndex = state.selectedMessages.findIndex((message) => message.sequence >= (session.context_through_sequence ?? 0));
+      $("checkpoint").value = String(Math.max(0, foundIndex < 0 ? maxIndex : foundIndex));
+      $("checkpoint-value").textContent = session.context_through_sequence == null ? "latest" : String(session.context_through_sequence);
+      $("source-helper").textContent = session.context_conversation_id
+        ? "This saved chat keeps its original source and checkpoint settings."
+        : "This saved chat does not include imported context.";
+      $("download-source").hidden = !state.selectedConversation;
+      if (state.selectedConversation) {
+        $("download-source").onclick = () => { window.location.href = `/api/sources/${encodeURIComponent(state.selectedConversation.source_id)}/download`; };
+      }
+      $("timeline").replaceChildren();
+      for (const message of data.messages) addMessage(message.role, message.content, message.role);
+      if (!data.messages.length) resetTimeline("This saved chat has no messages yet.");
+      renderConversations();
+      renderSessions();
+      setStatus("Saved chat loaded. Provider, model, depth, and source checkpoint are fixed for this chat.");
+    }
+    function selectedThrough() {
+      if (!state.selectedMessages.length) return null;
+      const index = Math.min(Number($("checkpoint").value), state.selectedMessages.length - 1);
+      return state.selectedMessages[index]?.sequence ?? null;
+    }
+    function previewInput() {
+      const fixed = state.sessionConfig;
+      const payload = {
+        session_id: state.sessionId,
+        provider: fixed?.provider || $("provider").value,
+        model: fixed?.model || $("model").value.trim() || null,
+        depth: fixed?.depth || $("depth").value,
+        message: $("message-input").value.trim(),
+        context_conversation_id: fixed?.context_conversation_id || state.selectedConversation?.id || null,
+        context_through_sequence: fixed ? fixed.context_through_sequence : selectedThrough(),
+        include_imported_context: fixed ? fixed.include_imported_context : $("include-context").checked
+      };
+      if (!payload.message) throw new Error("Write a message before reviewing the request.");
+      return payload;
+    }
+    function renderPreview(preview) {
+      const root = $("preview-content");
+      root.replaceChildren();
+      const summary = document.createElement("dl");
+      for (const [label, value] of [
+        ["Provider", preview.provider], ["Model", preview.model], ["Target", preview.destination],
+        ["Depth", preview.depth], ["Output cap", `${preview.max_output_tokens.toLocaleString()} tokens`],
+        ["Source", preview.imported_context.source_id || "No imported source"],
+        ["Selected records", String(preview.imported_context.selected_messages.length)],
+        ["Retrieved matches", String(preview.imported_context.retrieved_matches.length)],
+        ["Redactions", `${preview.imported_context.heuristic_redactions + preview.history_redactions} heuristic match(es)`],
+        ["History", preview.history_truncated ? "older saved-chat history clipped" : "within local budget"]
+      ]) {
+        const dt = document.createElement("dt"); dt.textContent = label;
+        const dd = document.createElement("dd"); dd.textContent = value;
+        summary.append(dt, dd);
+      }
+      root.append(summary);
+      const details = document.createElement("details");
+      details.open = true;
+      const toggle = document.createElement("summary");
+      toggle.textContent = `Inspect all ${preview.request_messages.length} exact messages`;
+      const messages = document.createElement("div");
+      messages.className = "preview-messages";
+      for (const item of preview.request_messages) {
+        const block = document.createElement("div"); block.className = "preview-message";
+        const role = document.createElement("b"); role.textContent = item.role;
+        const text = document.createElement("pre"); text.textContent = item.content;
+        block.append(role, text); messages.append(block);
+      }
+      details.append(toggle, messages);
+      root.append(details);
+      const warning = document.createElement("p");
+      warning.className = "helper";
+      warning.textContent = `${preview.warning} ${preview.imported_context.warning}`;
+      root.append(warning);
+      const approval = document.createElement("div");
+      approval.className = "preview-approval";
+      const label = document.createElement("label");
+      label.className = "check";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.id = "approve-preview";
+      const text = document.createElement("span");
+      text.textContent = "I reviewed this exact request and approve sending it to the selected provider.";
+      label.append(checkbox, text);
+      approval.append(label);
+      root.append(approval);
+      checkbox.addEventListener("change", () => {
+        $("send-button").disabled = !checkbox.checked;
+        $("send-button").textContent = checkbox.checked ? "Send reviewed request" : "Send after review";
+      });
+      $("preview-panel").hidden = false;
+      $("preview-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    async function createPreview() {
+      try {
+        invalidatePreview();
+        setStatus("Building a local preview…");
+        const input = previewInput();
+        const preview = await api("/api/chat/context-preview", {
+          method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(input)
+        });
+        state.preview = { ...preview, input };
+        renderPreview(preview);
+        setStatus("Preview ready. No provider has been contacted.");
+      } catch (error) { setStatus(error.message, true); }
+    }
+
+    $("file-input").addEventListener("change", async (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      setStatus(`Importing ${file.name} locally…`);
+      try {
+        const safeName = file.name.replace(/["\\\r\n]/g, "_").slice(0, 150);
+        const result = await api("/api/import", {
+          method: "POST",
+          headers: { "content-disposition": `attachment; filename="${safeName}"` },
+          body: file
+        });
+        await refresh();
+        if (result.report?.source_id) {
+          const found = state.conversations.find((item) => item.source_id === result.report.source_id);
+          if (found) await selectConversation(found.id);
+        }
+        setStatus(`Import complete: ${result.report.messages} message(s), source ${result.report.source_id}.`);
+      } catch (error) { setStatus(error.message, true); }
+      finally { event.target.value = ""; }
+    });
+    $("conversation-filter").addEventListener("input", renderConversations);
+    $("checkpoint").addEventListener("input", () => {
+      const index = Math.min(Number($("checkpoint").value), state.selectedMessages.length - 1);
+      $("checkpoint-value").textContent = state.selectedMessages[index]?.sequence ?? "—";
+      invalidatePreview();
+    });
+    for (const id of ["provider", "model", "depth", "include-context"]) {
+      $(id).addEventListener("input", invalidatePreview);
+      $(id).addEventListener("change", invalidatePreview);
+    }
+    $("provider").addEventListener("change", renderProviderStatus);
+    $("message-input").addEventListener("input", invalidatePreview);
+    $("preview-context").addEventListener("click", createPreview);
+    $("enhance-prompt").addEventListener("click", async () => {
+      const prompt = $("message-input").value.trim();
+      if (!prompt) { setStatus("Write a prompt before asking for local suggestions.", true); return; }
+      try {
+        const result = await api("/api/prompt/enhance", {
+          method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt })
+        });
+        const panel = $("prompt-panel"); const content = $("prompt-content");
+        content.replaceChildren();
+        const analysis = document.createElement("p"); analysis.className = "helper";
+        analysis.textContent = `${result.classification || "analysis"} · ${result.note || "Local deterministic review."}`;
+        content.append(analysis);
+        for (const suggestion of result.additions || []) {
+          const row = document.createElement("p"); row.className = "helper"; row.textContent = suggestion;
+          content.append(row);
+        }
+        if (result.proposed && result.proposed !== result.original) {
+          const apply = document.createElement("button"); apply.type = "button"; apply.className = "button"; apply.textContent = "Use suggested prompt";
+          apply.addEventListener("click", () => { $("message-input").value = result.proposed; invalidatePreview(); $("message-input").focus(); });
+          content.append(apply);
+        } else {
+          const preserved = document.createElement("p"); preserved.className = "helper"; preserved.textContent = "Your prompt is already sufficiently specified; it was preserved verbatim.";
+          content.append(preserved);
+        }
+        panel.hidden = false;
+        setStatus("Suggestions were generated locally; the original prompt is unchanged.");
+      } catch (error) { setStatus(error.message, true); }
+    });
+    $("composer").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!state.preview || !$("approve-preview")?.checked) { setStatus("Review the exact request and approve it before sending.", true); return; }
+      const send = $("send-button");
+      send.disabled = true;
+      setStatus("Sending the reviewed request…");
+      try {
+        const input = state.preview.input;
+        const result = await api("/api/chat", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ ...input, preview_id: state.preview.preview_id, confirm_context: true })
+        });
+        state.sessionId = result.session_id;
+        state.sessionConfig = {
+          provider: result.provider,
+          model: result.model,
+          depth: result.depth,
+          context_conversation_id: result.context_conversation_id,
+          context_through_sequence: result.context_through_sequence,
+          include_imported_context: result.include_imported_context
+        };
+        $("provider").value = result.provider;
+        $("model").value = result.model;
+        $("depth").value = result.depth;
+        $("include-context").checked = result.include_imported_context;
+        lockSessionSettings(true);
+        $("timeline").querySelector(".welcome")?.remove();
+        addMessage("user", input.message, "you");
+        addMessage("assistant", result.answer, `${input.provider} · ${input.model || "configured model"}`);
+        $("message-input").value = "";
+        invalidatePreview();
+        await refresh();
+        setStatus(`Reply saved in this workspace. ${result.heuristic_redactions} heuristic redaction(s) were applied to imported context.`);
+      } catch (error) {
+        if (error.details?.session_id) {
+          state.sessionId = error.details.session_id;
+          await refresh().catch(() => {});
+          await loadSession(error.details.session_id).catch(() => {});
+          setStatus(`${error.message}. Your user turn was saved in this chat; start a new chat before retrying it.`, true);
+        } else {
+          invalidatePreview();
+          setStatus(error.message, true);
+        }
+      }
+    });
+    $("new-chat").addEventListener("click", () => {
+      state.sessionId = null;
+      state.sessionConfig = null;
+      state.selectedConversation = null;
+      state.selectedMessages = [];
+      lockSessionSettings(false);
+      $("current-title").textContent = "New conversation";
+      $("conversation-title").textContent = "Conversation";
+      $("conversation-meta").textContent = "No source selected";
+      $("include-context").checked = false;
+      $("checkpoint").disabled = true;
+      $("checkpoint").value = "0";
+      $("checkpoint-value").textContent = "—";
+      $("download-source").hidden = true;
+      resetTimeline("Start a new chat, optionally with a selected source and checkpoint.");
+      renderConversations();
+      invalidatePreview();
+      setStatus("New chat ready. Previous chat settings remain fixed in their saved sessions.");
+    });
+    $("search-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const query = $("search-input").value.trim();
+      if (!query) return;
+      const results = $("search-results"); results.replaceChildren();
+      try {
+        const suffix = state.selectedConversation ? `&conversation_id=${encodeURIComponent(state.selectedConversation.id)}` : "";
+        const hits = await api(`/api/search?q=${encodeURIComponent(query)}${suffix}`);
+        if (!hits.length) { results.textContent = "No exact matches found."; return; }
+        for (const hit of hits) {
+          const button = document.createElement("button"); button.type = "button"; button.className = "result";
+          const title = document.createElement("strong"); title.textContent = `${hit.title} · ${hit.role} · message ${hit.sequence}`;
+          const snippet = document.createElement("span"); snippet.textContent = hit.snippet;
+          button.append(title, snippet);
+          button.addEventListener("click", async () => { await selectConversation(hit.conversation_id); });
+          results.append(button);
+        }
+      } catch (error) { results.textContent = error.message; }
+    });
+    refresh().catch((error) => { $("health-pill").textContent = "Local store unavailable"; $("health-pill").classList.add("warn"); setStatus(error.message, true); });
+  </script>
+</body>
+</html>

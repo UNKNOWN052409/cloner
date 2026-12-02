@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+
+# never commit real credentials or provider keys
+cloner.config.json
+.env
+*.key
+
+# cloned site outputs + task data (site content + session artifacts)
+output/
+platform-data/
+exports/
+
+# exploration job artifacts (site content + session data)
+artifacts/
+
+# browser session captures from local QA (cookies and web storage)
+/tmp-qa/capture*-cookies.txt
+/tmp-qa/capture*-ls.json
+/tmp-qa/capture*-ss.json
+
+# backup dumps (DB snapshots carry user password/key hashes — never commit)
+backups/
+
+# logs
+*.log
+
+# local tooling state
+.zcode/
+.gstack/
+
+# OS junk
+Thumbs.db
+.DS_Store
+nul
+.serena/
+
+# portable frontend clone deliverable (node_modules + build output)
+tradovate clone/

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "credential-json-negative-zero",
+      "invariant": "Credential envelope round-trip preserves JavaScript object identity under deepStrictEqual",
+      "seed": 20261207,
+      "replayPath": "740:0:0:0:3:3:2",
+      "input": {
+        "username": "",
+        "password": " ",
+        "cookies": "",
+        "storage": {
+          "": "-0 (numeric)"
+        }
+      },
+      "actual": "JSON serialization normalizes -0 to 0.",
+      "disposition": "Refine the contract to preserve JSON values; do not change encryption format to preserve JavaScript-only distinctions.",
+      "productionBug": false
+    },
+    {
+      "id": "websocket-numeric-overflow",
+      "invariant": "Replay numeric values are finite JSON numbers",
+      "input": "quote,999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "actualBefore": "Text token conversion produced Infinity",
+      "seed": 20261207,
+      "replayPath": "0:0",
+      "productionBug": true,
+      "disposition": "Filter nonfinite conversions and nonfinite replay values",
+      "regression": "scripts/test-historical-properties.mjs"
+    },
+    {
+      "id": "websocket-own-json-key",
+      "invariant": "Parsed JSON field names remain own properties through structure extraction and numeric flattening",
+      "input": {
+        "key": "__proto__",
+        "value": 0
+      },
+      "actualBefore": "Assignment changed/invoked prototype behavior and lost the numeric own field",
+      "seed": 20261207,
+      "replayPath": "11:0",
+      "productionBug": true,
+      "disposition": "Object.fromEntries and own-property definitions preserve special keys",
+      "regression": "scripts/test-historical-properties.mjs"
+    },
+    {
+      "id": "transparent-percent-alpha",
+      "invariant": "All zero-alpha RGBA spellings normalize to transparent",
+      "input": "rgba(1, 2, 3, 0%)",
+      "actualBefore": "Number(\"0%\") produced NaN and opaque color survived normalization",
+      "productionBug": true,
+      "disposition": "Parse the CSS alpha number before checking zero",
+      "regression": "scripts/test-historical-properties.mjs"
+    },
+    {
+      "id": "scope-literal-connector",
+      "invariant": "The last directive retains literal trailing words",
+      "input": "only and; only a",
+      "actualBefore": "The first include became \"only\"",
+      "seed": 20261207,
+      "replayPath": "758:2:10:10:10",
+      "productionBug": true,
+      "phase": "Found after integrating the scored parser candidate",
+      "disposition": "Strip connector words only before another directive in the same clause",
+      "regression": "scripts/test-ablation-properties.mjs"
+    },
+    {
+      "id": "contradictory-geometry-error",
+      "invariant": "Geometry errorPx equals maximum absolute coordinate delta",
+      "input": {
+        "dx": 1,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0,
+        "errorPx": 0
+      },
+      "actualBefore": "A report with zero aggregate errors still passed",
+      "seed": 20261207,
+      "replayPath": "0:0",
+      "productionBug": true,
+      "phase": "Found after integrating the scored validation candidate",
+      "disposition": "Check coordinate/error consistency and unique safe source IDs",
+      "regression": "scripts/test-ablation-properties.mjs"
+    }
+  ]
+}

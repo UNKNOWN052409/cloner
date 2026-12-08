@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "phase": "After implementation and independent blinded grading, before condition score aggregation",
+  "implementationRunsUnchanged": true,
+  "judgeGradesUnchanged": true,
+  "pruneRuleUnchanged": true,
+  "originalProbeSha256": "632ad6f4348c38b59aad22c0b080ad53ea1255c18c24ac64505be6e81c6d8714",
+  "correctedProbeSha256": "9da513cb8486185007a78c701c54c226b36664257489ccf33b7c0801332ae148",
+  "repairs": [
+    "Use emitted color.fieldsCompared instead of nonexistent colors.compared",
+    "Compare persisted artifacts with JSON-normalized in-memory results; undefined object properties are intentionally omitted by JSON.stringify",
+    "Supply complete geometry delta fixture consistent with the analyzer output; matched counts include mismatched pairs"
+  ],
+  "scoring": "Publish both original and corrected scores. Apply corrected probes uniformly to all 18 unchanged candidates. No new capability requirements or condition-specific changes."
+}

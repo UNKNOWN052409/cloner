@@ -1,16 +1,5 @@
 #!/usr/bin/env node
-// Task 4.1.11 e2e — developer documentation and API onboarding.
-//
-// Docs can never drift: every curl example in docs/API.md is PARSED and
-// EXECUTED against the real platform (ephemeral port; URLs rewritten to it).
-// Examples carrying the `skip-live:` marker are skipped loudly (they need
-// live external env config).
-//
-// Assertions:
-//   • every non-skipped curl block executes (never a 5xx parse crash)
-//   • responses carry sane shapes: register/login/me register+echo the user
-//   • the docs' documented error codes appear in REAL responses
-//   • every skip-live example still parses into a valid request (method+path)
+// Replay structured onboarding requests against real local routes.
 import path from "node:path";
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -30,6 +19,12 @@ async function pgReachable() {
   const { query, closePool } = await import("../src/database/client.js");
   try { await query("SELECT 1"); return { ok: true, query, closePool }; }
   catch { try { await closePool(); } catch {} return { ok: false }; }
+}
+const exampleFixture = JSON.parse(fs.readFileSync(path.join(PROJECT, "audit/api-examples.json"), "utf8"));
+if (exampleFixture.schemaVersion !== 1 || exampleFixture.requests.length !== 20) throw new Error("Invalid API request fixture");
+for (const request of exampleFixture.requests) {
+  if (!["GET", "POST", "DELETE"].includes(request.method) || !request.path.startsWith("/api/")) throw new Error("Invalid API request");
+  if (request.body !== null) JSON.parse(request.body);
 }
 const db = await pgReachable();
 if (!db.ok) {
@@ -99,74 +94,18 @@ const server = app.listen(0, "127.0.0.1");
 await new Promise((r) => server.on("listening", r));
 const port = server.address().port;
 
-// ---- parse the docs ----
-const docsPath = path.join(PROJECT, "docs", "API.md");
-const docs = fsMod.readFileSync(docsPath, "utf8");
-const blocks = [];
-const lines = docs.split("\n");
-for (let i = 0; i < lines.length; i++) {
-  if (lines[i].trim() === "```bash") {
-    const body = [];
-    for (let j = i + 1; j < lines.length && lines[j].trim() !== "```"; j++) body.push(lines[j]);
-    const raw = body.join("\n");
-    const skipLive = /skip-live:/.test(raw);
-    blocks.push({ line: i + 1, raw, skipLive });
-    i += body.length + 1;
-  }
-}
-check("D1  docs contain curl examples to execute", blocks.length >= 10, `${blocks.length} blocks`);
-check("D2  exactly one skip-live example (the GitHub publish, env-gated)", blocks.filter((b) => b.skipLive).length === 1, `${blocks.filter((b) => b.skipLive).length}`);
-
-// parse curl into { method, url, headers, body }. A bash block may carry
-// SEVERAL stacked curl commands (docs use one block per section) — the
-// caller splits on `\ncurl ` first and parses each command separately.
-function parseCurl(block) {
-  const cmd = block.raw.replace(/\\\n/g, " ").replace(/# skip-live:[^\n]*/g, "").trim();
-  const method = (cmd.match(/-X\s+(\w+)/) || [])[1] || "GET";
-  const urlMatch = cmd.match(/https?:\/\/[^\s'"]+/);
-  const headers = {};
-  // docs use both quote styles (-H '…' and -H "…") — match both
-  for (const m of cmd.matchAll(/-H\s+'([^']+)'/g)) {
-    const idx = m[1].indexOf(":");
-    headers[m[1].slice(0, idx).trim()] = m[1].slice(idx + 1).trim();
-  }
-  for (const m of cmd.matchAll(/-H\s+"([^"]+)"/g)) {
-    const idx = m[1].indexOf(":");
-    headers[m[1].slice(0, idx).trim()] = m[1].slice(idx + 1).trim();
-  }
-  let body = null;
-  const bodyMatch = cmd.match(/-d\s+'([\s\S]+?)'\s*$/) || cmd.match(/-d\s+'([^']+)'/) || cmd.match(/-d\s+"([^"]+)"/);
-  if (bodyMatch) body = bodyMatch[1];
-  return { method, url: urlMatch?.[0], headers, body, ok: !!urlMatch };
-}
-
-// split a bash block into individual curl commands (a block may stack several)
-function splitCurlCommands(raw) {
-  const joined = raw.replace(/\\\n/g, " ").replace(/# skip-live:[^\n]*/g, "");
-  const parts = joined.split(/\n(?=curl\s)/g).map((s) => s.trim()).filter(Boolean);
-  return parts.map((cmd) => parseCurl({ raw: cmd }));
-}
+const commands = exampleFixture.requests.map((request, index) => ({
+  block: { line: index + 1, skipLive: request.requiresExternalService },
+  parsed: { ...request, url: "http://127.0.0.1:4180" + request.path, ok: true },
+}));
+check("D1  all structured examples loaded", commands.length === 20);
+check("D2  one external-service request is explicitly gated", commands.filter(c => c.block.skipLive).length === 1);
 
 let token = null;
 const rand = () => crypto.randomBytes(6).toString("hex");
 const email = `docs-${rand()}@example.test`;
 const executed = [];
 const skipped = [];
-
-// Execution is SINGLE-PASS in doc order: the docs are written to be followed
-// top-to-bottom (register → login → tokened calls), so the harness replays
-// them exactly in that order — the login command's own response updates the
-// session token for every later command. No pre-pass (a pre-registration
-// would make the docs' register example return 400 "already registered").
-const parsedBlocks = blocks.map((b) => ({ block: b, parsed: parseCurl(b) }));
-
-// every individual curl command in doc order (blocks may stack several commands)
-const commands = [];
-for (const block of blocks) {
-  const cmds = splitCurlCommands(block.raw);
-  for (const parsed of cmds) commands.push({ block, parsed });
-}
-check("D-split  every stacked curl command split out individually", commands.length > blocks.length, `${commands.length} commands from ${blocks.length} blocks`);
 
 const resultsByCmd = [];
 for (const { block, parsed } of commands) {
@@ -187,7 +126,7 @@ for (const { block, parsed } of commands) {
     if (!token) { skipped.push(seq); continue; }
     headers.Authorization = `Bearer ${token}`;
   }
-  let body = parsed.body;
+  let body = parsed.body?.replaceAll("$EMAIL", email) ?? null;
   if (body && body.includes("$TOKEN")) {
     if (!token) { skipped.push(seq); continue; }
     body = body.replaceAll("$TOKEN", token);

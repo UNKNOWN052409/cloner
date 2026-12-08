@@ -1,0 +1,778 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "scope": "authored repository text; ignored captures, generated outputs and local tool state excluded",
+  "classification": "Conservative triage, not semantic proof. verified=false claims require review; enforceability does not imply enforcement coverage.",
+  "totals": {
+    "files": 55,
+    "bytes": 935913,
+    "skills": 0,
+    "claims": {
+      "irreducible-judgment-candidate": 2207,
+      "restates-code-or-types": 1044,
+      "mechanically-enforceable": 569
+    }
+  },
+  "fullClaimInventory": "artifacts/instruction-audit/run-2/text-inventory.json",
+  "fullClaimInventorySha256": "587586a737ea1fb3cd205cf57ceab0feaca3b6a57383691ab18f9e4829d4f116",
+  "files": [
+    {
+      "file": ".clinerules",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "claims": 3,
+      "categories": {
+        "irreducible-judgment-candidate": 3
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "AGENTS.md",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "claims": 3,
+      "categories": {
+        "restates-code-or-types": 3
+      },
+      "verifiedClaims": 3,
+      "duplicateOf": ".clinerules",
+      "action": "replace-with-mandatory-operational-root"
+    },
+    {
+      "file": "CLAUDE.md",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "claims": 3,
+      "categories": {
+        "restates-code-or-types": 3
+      },
+      "verifiedClaims": 3,
+      "duplicateOf": ".clinerules",
+      "action": "remove"
+    },
+    {
+      "file": "CONTEXT.md",
+      "bytes": 3327,
+      "sha256": "c6d4fef9e372b3559aa578a2192834873d800d206be45d493e906c9372d245de",
+      "claims": 17,
+      "categories": {
+        "irreducible-judgment-candidate": 4,
+        "restates-code-or-types": 5,
+        "mechanically-enforceable": 8
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "GEMINI.md",
+      "bytes": 407,
+      "sha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "claims": 3,
+      "categories": {
+        "restates-code-or-types": 3
+      },
+      "verifiedClaims": 3,
+      "duplicateOf": ".clinerules",
+      "action": "remove"
+    },
+    {
+      "file": "README-PLATFORM.md",
+      "bytes": 24687,
+      "sha256": "05a6d1798f1efca42052ac3562e96c5b63dcae9d669a6b6be98c90a7f951833f",
+      "claims": 86,
+      "categories": {
+        "mechanically-enforceable": 14,
+        "irreducible-judgment-candidate": 59,
+        "restates-code-or-types": 13
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "README.md",
+      "bytes": 5171,
+      "sha256": "da07ef5f8ea8e5eb322d2fd4ec166abf135730fec34c484009f2132519540c78",
+      "claims": 31,
+      "categories": {
+        "irreducible-judgment-candidate": 23,
+        "mechanically-enforceable": 2,
+        "restates-code-or-types": 6
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "replace-with-generated-reference"
+    },
+    {
+      "file": "docs/AI-CLONER-SKILL-INTEGRATION.md",
+      "bytes": 16195,
+      "sha256": "605ef67aca76891ddcf8f697525643c92501a3748f6ef4064e670178d986bae3",
+      "claims": 57,
+      "categories": {
+        "irreducible-judgment-candidate": 27,
+        "mechanically-enforceable": 17,
+        "restates-code-or-types": 13
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/API.md",
+      "bytes": 7436,
+      "sha256": "fb4ce08b4ce4895bc623e0b62050348d9602372439f067bc13928fcf6df12f7c",
+      "claims": 40,
+      "categories": {
+        "irreducible-judgment-candidate": 20,
+        "restates-code-or-types": 17,
+        "mechanically-enforceable": 3
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "replace-with-generated-reference"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "bytes": 3671,
+      "sha256": "8986e78f0708308032697468c6ef8d0a329267e8753a387e6159eb1a193ac582",
+      "claims": 17,
+      "categories": {
+        "irreducible-judgment-candidate": 12,
+        "restates-code-or-types": 4,
+        "mechanically-enforceable": 1
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/BACKUP.md",
+      "bytes": 5337,
+      "sha256": "71418307ff5838b1e84ea996904561950ed572e5fdf3802c4a5d1805ff59f4a5",
+      "claims": 23,
+      "categories": {
+        "irreducible-judgment-candidate": 13,
+        "restates-code-or-types": 7,
+        "mechanically-enforceable": 3
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/COMPLETENESS-AUDIT.md",
+      "bytes": 7433,
+      "sha256": "215e023e5a8b7093519176a4331f805db2e37cd20e41a5241f4d3b311be5eeab",
+      "claims": 43,
+      "categories": {
+        "irreducible-judgment-candidate": 35,
+        "restates-code-or-types": 5,
+        "mechanically-enforceable": 3
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/adr/0001-single-clone-pipeline.md",
+      "bytes": 2629,
+      "sha256": "a8e725cf5d683a89115a073a3c13060f90955a3884489e6d76a7e2885c3a227b",
+      "claims": 14,
+      "categories": {
+        "irreducible-judgment-candidate": 5,
+        "mechanically-enforceable": 2,
+        "restates-code-or-types": 7
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/adr/0002-engine-owns-verification-and-export.md",
+      "bytes": 3307,
+      "sha256": "5adc6e0df44f0327882ff9dfea27d33e16e42ff7217c82100a62da93c9c1a860",
+      "claims": 21,
+      "categories": {
+        "irreducible-judgment-candidate": 11,
+        "mechanically-enforceable": 7,
+        "restates-code-or-types": 3
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/adr/0003-blueprint-precedes-reconstruction.md",
+      "bytes": 3373,
+      "sha256": "3f2f492e933aacf1fccad0a31a8a8eafe4f50aa12facc0cc4c1e0aff7ebb2608",
+      "claims": 17,
+      "categories": {
+        "irreducible-judgment-candidate": 10,
+        "mechanically-enforceable": 5,
+        "restates-code-or-types": 2
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/adr/0004-supersede-headless-g71.md",
+      "bytes": 4178,
+      "sha256": "24b9809f068a0ff1ebef29bdef51aff82153363b1d22fffef067a9df819c13ca",
+      "claims": 18,
+      "categories": {
+        "irreducible-judgment-candidate": 12,
+        "restates-code-or-types": 4,
+        "mechanically-enforceable": 2
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/oauth.md",
+      "bytes": 3242,
+      "sha256": "9ba276e59638da82941885d02588e547d2d65cc8ee7a91d479f5554c00be250a",
+      "claims": 19,
+      "categories": {
+        "restates-code-or-types": 8,
+        "irreducible-judgment-candidate": 9,
+        "mechanically-enforceable": 2
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "replace-with-generated-reference"
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "bytes": 234487,
+      "sha256": "cf4d59fa1a3de9bb85f4948e67f31a305df3995a047d357282c5965b58390565",
+      "claims": 739,
+      "categories": {
+        "irreducible-judgment-candidate": 389,
+        "mechanically-enforceable": 107,
+        "restates-code-or-types": 243
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/phase-1/README.md",
+      "bytes": 2102,
+      "sha256": "47d7b99cde4e1540a73560eed772039e904a7f8e3a3592ffd1b7310fdc540976",
+      "claims": 16,
+      "categories": {
+        "irreducible-judgment-candidate": 4,
+        "restates-code-or-types": 12
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/phase-1/architecture-audit.md",
+      "bytes": 28667,
+      "sha256": "8c5103945f0e200b919448b4bc68ea94e9c4402ace8e0bc6089596559cc7ce5a",
+      "claims": 154,
+      "categories": {
+        "irreducible-judgment-candidate": 100,
+        "restates-code-or-types": 39,
+        "mechanically-enforceable": 15
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "bytes": 128223,
+      "sha256": "c86dc7a7e9df1e12f2780aae5e23b6ce7b7a2b20915a4748688681e6391bea3b",
+      "claims": 236,
+      "categories": {
+        "irreducible-judgment-candidate": 125,
+        "mechanically-enforceable": 57,
+        "restates-code-or-types": 54
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/A11Y-exp-mw60jhf5pwjh.md",
+      "bytes": 7711,
+      "sha256": "1f008c7bf19d7f62abe150d04c599ea7509e0cab63443cb8806457d99417a02e",
+      "claims": 36,
+      "categories": {
+        "restates-code-or-types": 2,
+        "mechanically-enforceable": 5,
+        "irreducible-judgment-candidate": 29
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/CAPACITY-1GB.md",
+      "bytes": 8630,
+      "sha256": "656f2e3d9ff159cb47a9cac8bc4562f9610468860747b13cb8b2ca1d7411ba6c",
+      "claims": 47,
+      "categories": {
+        "mechanically-enforceable": 2,
+        "irreducible-judgment-candidate": 37,
+        "restates-code-or-types": 8
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/DESIGN-STITCH-UI.md",
+      "bytes": 3325,
+      "sha256": "d269a0fa3c036c7615b529fd5dcec6e2a0b649973156598a456a28ce1beb53fa",
+      "claims": 18,
+      "categories": {
+        "irreducible-judgment-candidate": 14,
+        "mechanically-enforceable": 3,
+        "restates-code-or-types": 1
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/DISTRIBUTED-VALIDATION.md",
+      "bytes": 12390,
+      "sha256": "b85fb0db1fb8dba0c347a2202b1b34690adb6c26c8cc4576719637e31204fc9e",
+      "claims": 40,
+      "categories": {
+        "mechanically-enforceable": 7,
+        "restates-code-or-types": 7,
+        "irreducible-judgment-candidate": 26
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/FRONTEND-STITCH-exp-mw60jhf5pwjh.md",
+      "bytes": 5770,
+      "sha256": "298ee57c2cb39cbc029e37d06d0e4b0d3490782e343a2301cffb9c59e7dc1928",
+      "claims": 24,
+      "categories": {
+        "mechanically-enforceable": 7,
+        "irreducible-judgment-candidate": 17
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/IMPLEMENTATION-SPEC.md",
+      "bytes": 86623,
+      "sha256": "8486d135a0cc23a375147f39963e462338b8db46926ebaa04f41d883c868f04b",
+      "claims": 367,
+      "categories": {
+        "irreducible-judgment-candidate": 168,
+        "mechanically-enforceable": 62,
+        "restates-code-or-types": 137
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/PERFORMANCE-exp-mw60jhf5pwjh.md",
+      "bytes": 8259,
+      "sha256": "8bed59a21189a27a1cdc8b0421458a4d09bd206d13e209735b46a9a5d25fc054",
+      "claims": 56,
+      "categories": {
+        "irreducible-judgment-candidate": 55,
+        "mechanically-enforceable": 1
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/RAM-MEASUREMENT.md",
+      "bytes": 4233,
+      "sha256": "846605ce629c0179ae90a4c29ac057624717f91b128aca904dabe216c282ff78",
+      "claims": 27,
+      "categories": {
+        "mechanically-enforceable": 2,
+        "restates-code-or-types": 2,
+        "irreducible-judgment-candidate": 23
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/SECURITY-exp-mw60jhf5pwjh.md",
+      "bytes": 9310,
+      "sha256": "746406158c6001ac19b3912155f82df24cccc43a7c747fa6ab93406a76df6e7b",
+      "claims": 57,
+      "categories": {
+        "irreducible-judgment-candidate": 43,
+        "mechanically-enforceable": 5,
+        "restates-code-or-types": 9
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md",
+      "bytes": 17707,
+      "sha256": "be10542d30191be8cd4f41cbb50b7f52896b6140722e66a841dde2d1302d862e",
+      "claims": 119,
+      "categories": {
+        "irreducible-judgment-candidate": 106,
+        "mechanically-enforceable": 6,
+        "restates-code-or-types": 7
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/audits/A-architecture.md",
+      "bytes": 15592,
+      "sha256": "e53254e71a8e1c8b1c42957dddfa348991e8c89a9d1aa8f2fb926f14d64f9dc7",
+      "claims": 87,
+      "categories": {
+        "irreducible-judgment-candidate": 37,
+        "mechanically-enforceable": 11,
+        "restates-code-or-types": 39
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/audits/B-frontend.md",
+      "bytes": 13983,
+      "sha256": "d5c16d6d237fb8c61b766cf368ee68776f12f48e66f6f34c4dba8d136cf4c322",
+      "claims": 56,
+      "categories": {
+        "irreducible-judgment-candidate": 25,
+        "restates-code-or-types": 25,
+        "mechanically-enforceable": 6
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/audits/C-session-auth.md",
+      "bytes": 17001,
+      "sha256": "234b92fe7834896e16ab77f78b977eaa7c8e84c9f652adc7a0148e4bc97b79eb",
+      "claims": 67,
+      "categories": {
+        "irreducible-judgment-candidate": 21,
+        "mechanically-enforceable": 11,
+        "restates-code-or-types": 35
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/audits/D-exploration.md",
+      "bytes": 15476,
+      "sha256": "47d1b7e8546ede507c509f3589c0790e236c3e70f8c07edc00d8bff6af8fe99d",
+      "claims": 56,
+      "categories": {
+        "irreducible-judgment-candidate": 23,
+        "restates-code-or-types": 27,
+        "mechanically-enforceable": 6
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/audits/E-understanding-artifacts.md",
+      "bytes": 20654,
+      "sha256": "c2a18a1cea913e94557d33966ae55a77e3c8bcf9f7da67ebde6fa3341e70112c",
+      "claims": 79,
+      "categories": {
+        "restates-code-or-types": 16,
+        "mechanically-enforceable": 15,
+        "irreducible-judgment-candidate": 48
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/audits/F-blueprint-reconstruction.md",
+      "bytes": 17098,
+      "sha256": "ab11301038af8722547fcdb38625df6424d242768e2cbf0bf43d5e5d67403685",
+      "claims": 91,
+      "categories": {
+        "irreducible-judgment-candidate": 42,
+        "restates-code-or-types": 40,
+        "mechanically-enforceable": 9
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/audits/G-verification-repair-export.md",
+      "bytes": 16919,
+      "sha256": "bf9dbb6b532830d77a50beab80a43669807f436875357f19220265311761f634",
+      "claims": 88,
+      "categories": {
+        "restates-code-or-types": 40,
+        "irreducible-judgment-candidate": 32,
+        "mechanically-enforceable": 16
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/audits/H-infra-platform.md",
+      "bytes": 20765,
+      "sha256": "ab8d505f2f4cf41ea2e1e5d9b216856250f4b490e4e92084204f86ec3824cb49",
+      "claims": 92,
+      "categories": {
+        "irreducible-judgment-candidate": 30,
+        "mechanically-enforceable": 12,
+        "restates-code-or-types": 50
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/qa-report-authenticated-tradovate.md",
+      "bytes": 4485,
+      "sha256": "8853f5e9c491d385a1d49184b3cf8cbab09ca05621e5196836691fbe6d24ed04",
+      "claims": 19,
+      "categories": {
+        "irreducible-judgment-candidate": 15,
+        "mechanically-enforceable": 2,
+        "restates-code-or-types": 2
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/realignment/verification-report.md",
+      "bytes": 21622,
+      "sha256": "5797ea0e1030394f39395dada0400caa34e9be29a781933f63fc6837cfb1df51",
+      "claims": 107,
+      "categories": {
+        "mechanically-enforceable": 14,
+        "irreducible-judgment-candidate": 72,
+        "restates-code-or-types": 21
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-26-credential-key-rotation.md",
+      "bytes": 7448,
+      "sha256": "1cab7c8c830d2b8683389f48f0e8301d4abd3f31ee15cd32ea8a9566b3cfd6c2",
+      "claims": 60,
+      "categories": {
+        "mechanically-enforceable": 20,
+        "irreducible-judgment-candidate": 28,
+        "restates-code-or-types": 12
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-26-uacie.md",
+      "bytes": 14702,
+      "sha256": "f6856ba18152aeacc34a0300b3cc27f2b6624a29b1ffc0bff3ab613e64d79602",
+      "claims": 153,
+      "categories": {
+        "irreducible-judgment-candidate": 120,
+        "mechanically-enforceable": 16,
+        "restates-code-or-types": 17
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-pinned-browser-egress.md",
+      "bytes": 6813,
+      "sha256": "385055ecadb6956d557bda457b3d1efa00f26b4b172554e2507d9cf34c8e9800",
+      "claims": 54,
+      "categories": {
+        "irreducible-judgment-candidate": 35,
+        "restates-code-or-types": 10,
+        "mechanically-enforceable": 9
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md",
+      "bytes": 8955,
+      "sha256": "1080a94d96289410a3829b08f57e441e28a8fd62d0277207059b215d49152e83",
+      "claims": 50,
+      "categories": {
+        "irreducible-judgment-candidate": 34,
+        "mechanically-enforceable": 8,
+        "restates-code-or-types": 8
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-28-durable-deferred-delete-recovery.md",
+      "bytes": 2531,
+      "sha256": "e08d23619d808b42b71e40643b0dd678a077041807bcd6b83ee8c257b80cc6bd",
+      "claims": 18,
+      "categories": {
+        "irreducible-judgment-candidate": 16,
+        "mechanically-enforceable": 2
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-28-org-scoped-v2-artifacts.md",
+      "bytes": 3970,
+      "sha256": "0de6e83bfa42a3ee993d6c0a88f93d18cd2bf29a3bfd458e937c1adca322bd6e",
+      "claims": 21,
+      "categories": {
+        "irreducible-judgment-candidate": 18,
+        "mechanically-enforceable": 3
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-28-task-deletion-ledger.md",
+      "bytes": 7047,
+      "sha256": "601e276e6b315f95bb9a52faa776000411f80bd18c08ab7c5a307c41e90ba0c6",
+      "claims": 48,
+      "categories": {
+        "mechanically-enforceable": 3,
+        "irreducible-judgment-candidate": 34,
+        "restates-code-or-types": 11
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-28-v2-task-deletion-ledger.md",
+      "bytes": 3339,
+      "sha256": "e3b19c417d313a3b8434f4eb927be7fdc0b4650da136f29911fa59f499dab3ea",
+      "claims": 19,
+      "categories": {
+        "irreducible-judgment-candidate": 15,
+        "mechanically-enforceable": 2,
+        "restates-code-or-types": 2
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "bytes": 27724,
+      "sha256": "342d1531abfc8942eedaa90c8c7ad886034f939154b15223f81a7162c4eba490",
+      "claims": 137,
+      "categories": {
+        "mechanically-enforceable": 21,
+        "irreducible-judgment-candidate": 84,
+        "restates-code-or-types": 32
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/superpowers/specs/2026-11-26-uacie-design.md",
+      "bytes": 8080,
+      "sha256": "edd25e96d9f9dc6bce4eb692f2272f2295e099a548048f2066f45e1e527a9abf",
+      "claims": 25,
+      "categories": {
+        "irreducible-judgment-candidate": 19,
+        "mechanically-enforceable": 6
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "docs/superpowers/specs/2026-11-29-recovery-import-crash-consistency-design.md",
+      "bytes": 14300,
+      "sha256": "f0cd0a8c909d707ad04e7f64ed165815beb1ca39c35465ed67ee1ced8144cc52",
+      "claims": 59,
+      "categories": {
+        "irreducible-judgment-candidate": 42,
+        "restates-code-or-types": 2,
+        "mechanically-enforceable": 15
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "k8s/README.md",
+      "bytes": 5325,
+      "sha256": "d5f4139b29ab9a809254664c15f53c382ff6f2fe22c9a1946bcd3cd56d791ebe",
+      "claims": 29,
+      "categories": {
+        "mechanically-enforceable": 3,
+        "irreducible-judgment-candidate": 19,
+        "restates-code-or-types": 7
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "scripts/wf-diag-FINDINGS.md",
+      "bytes": 10550,
+      "sha256": "288c1fd488adf00b01fe2d8b25cfc893294867af52dc672bc1a3d2e3ffd9f7ec",
+      "claims": 44,
+      "categories": {
+        "restates-code-or-types": 23,
+        "mechanically-enforceable": 8,
+        "irreducible-judgment-candidate": 13
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    },
+    {
+      "file": "uacie/README.md",
+      "bytes": 2483,
+      "sha256": "d44f91773f02c68657a5184402aebff022843848b172bb23010a787a73edffaa",
+      "claims": 10,
+      "categories": {
+        "irreducible-judgment-candidate": 6,
+        "restates-code-or-types": 1,
+        "mechanically-enforceable": 3
+      },
+      "verifiedClaims": 0,
+      "duplicateOf": null,
+      "action": "remove"
+    }
+  ],
+  "localWorkflowInventory": "audit/local-workflow-inventory.json",
+  "semanticCoverage": "All 3820 claim units have conservative triage categories with exact line provenance in the full inventory. This is not a claim that all enforceable statements have been implemented or all judgment candidates manually adjudicated."
+}

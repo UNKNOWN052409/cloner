@@ -533,7 +533,7 @@ export function renderMarkdown(report) {
   L.push("Mocks are legal ONLY under test files, where they stand in for the REMOTE third-party side.");
   L.push("The audit engine's own file (scripts/audit-completeness.mjs) is exempt from lexical");
   L.push("self-detection — its regex tables contain every trigger pattern as data.");
-  L.push("Detector reference: docs/COMPLETENESS-AUDIT.md. Sensitivity proof: scripts/test-audit-completeness.mjs");
+  L.push("Detector and sensitivity checks: scripts/test-audit-completeness.mjs");
   L.push("(seeded fixture fixtures/completeness-audit/ — every seeded violation is asserted caught).");
   L.push("");
   return L.join("\n");

@@ -440,7 +440,6 @@ const expectedFiles = [
   "30-control-plane.yaml",
   "40-workers.yaml",
   "50-hpa.yaml",
-  "README.md",
 ];
 
 let FILES = null; // [{name, text, docs}]

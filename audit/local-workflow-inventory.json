@@ -1,0 +1,92 @@
+[
+  {
+    "file": ".zcode/final-gate-workflow.dwf.ts",
+    "bytes": 7146,
+    "sha256": "8af62d88d37e2e7ee78e543dd8ab7a3ddd9581611be3ba45bb5a55fbed05a302",
+    "tracked": false,
+    "scope": "ignored local workflow template with embedded prompts",
+    "promptFields": 1,
+    "status": "local-only; excluded from the registered authored-text experiment; original bytes preserved"
+  },
+  {
+    "file": ".zcode/grand-final-workflow.dwf.ts",
+    "bytes": 36753,
+    "sha256": "9216f3bbef3f343f718698d13af25c1ab42335bd1f9bb9c9d70f878289fdfad0",
+    "tracked": false,
+    "scope": "ignored local workflow template with embedded prompts",
+    "promptFields": 6,
+    "status": "local-only; excluded from the registered authored-text experiment; original bytes preserved"
+  },
+  {
+    "file": ".zcode/phase34-workflow.dwf.ts",
+    "bytes": 25810,
+    "sha256": "70c8afaed7e635e132f2d28a221fbefcec04931096f5b8d77e0156f8669e50b6",
+    "tracked": false,
+    "scope": "ignored local workflow template with embedded prompts",
+    "promptFields": 9,
+    "status": "local-only; excluded from the registered authored-text experiment; original bytes preserved"
+  },
+  {
+    "file": ".zcode/phase35-workflow.dwf.ts",
+    "bytes": 20369,
+    "sha256": "ede16b71639c7eb1442563e264cae9d28073d27d0189db02e55026ecd371b42a",
+    "tracked": false,
+    "scope": "ignored local workflow template with embedded prompts",
+    "promptFields": 6,
+    "status": "local-only; excluded from the registered authored-text experiment; original bytes preserved"
+  },
+  {
+    "file": ".zcode/phase40-workflow.dwf.ts",
+    "bytes": 23371,
+    "sha256": "ba30850c1357ded632a86176c11b54b41edce463928ca409c6d46fe3542670ee",
+    "tracked": false,
+    "scope": "ignored local workflow template with embedded prompts",
+    "promptFields": 6,
+    "status": "local-only; excluded from the registered authored-text experiment; original bytes preserved"
+  },
+  {
+    "file": ".zcode/phase41-workflow.dwf.ts",
+    "bytes": 18475,
+    "sha256": "c1a62aeccf9a886df111a5a45afe10c929ce21ac10ee53f2893a5db34cf62e1e",
+    "tracked": false,
+    "scope": "ignored local workflow template with embedded prompts",
+    "promptFields": 4,
+    "status": "local-only; excluded from the registered authored-text experiment; original bytes preserved"
+  },
+  {
+    "file": ".zcode/phase42-workflow.dwf.ts",
+    "bytes": 18809,
+    "sha256": "4cde48ade11e104a8179af7a14e7b763b3d059ba4f5abb4f326862e3378278ed",
+    "tracked": false,
+    "scope": "ignored local workflow template with embedded prompts",
+    "promptFields": 4,
+    "status": "local-only; excluded from the registered authored-text experiment; original bytes preserved"
+  },
+  {
+    "file": ".zcode/phase50-workflow.dwf.ts",
+    "bytes": 17494,
+    "sha256": "7b45f89322b921022aa1e39bb8f9f5436dc64deeb8347cc70faef225ac9d740e",
+    "tracked": false,
+    "scope": "ignored local workflow template with embedded prompts",
+    "promptFields": 6,
+    "status": "local-only; excluded from the registered authored-text experiment; original bytes preserved"
+  },
+  {
+    "file": ".zcode/phase60-workflow.dwf.ts",
+    "bytes": 16958,
+    "sha256": "3ad96b007d4166c7556fc5bf534a648129213fb06c6a14665b9f4b348e5fdb5e",
+    "tracked": false,
+    "scope": "ignored local workflow template with embedded prompts",
+    "promptFields": 6,
+    "status": "local-only; excluded from the registered authored-text experiment; original bytes preserved"
+  },
+  {
+    "file": ".zcode/phase70-workflow.dwf.ts",
+    "bytes": 16341,
+    "sha256": "6d8781668a42cb5050e715d22f8e46aa5a0ec5878f75a68f6f9dbb229f41b984",
+    "tracked": false,
+    "scope": "ignored local workflow template with embedded prompts",
+    "promptFields": 6,
+    "status": "local-only; excluded from the registered authored-text experiment; original bytes preserved"
+  }
+]

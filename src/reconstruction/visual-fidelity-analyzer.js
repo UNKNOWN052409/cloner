@@ -69,7 +69,7 @@ export function normalizeColor(v) {
   if (!s) return null;
   const m = s.match(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s/]+([\d.]+%?)\s*)?\)/i);
   if (m) {
-    if (m[4] !== undefined && Number(m[4]) === 0) return null; // alpha 0 → invisible, not black
+    if (m[4] !== undefined && Number.parseFloat(m[4]) === 0) return null; // alpha 0 → invisible, not black
     return "#" + [m[1], m[2], m[3]].map((n) => Number(n).toString(16).padStart(2, "0")).join("").toLowerCase();
   }
   if (/^#[0-9a-f]{3,8}$/i.test(s)) {

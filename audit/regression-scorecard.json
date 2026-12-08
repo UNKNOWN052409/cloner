@@ -1,0 +1,1355 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "execution": "Eight cluster shards, two isolated test workspaces per shard, 45000 ms timeout per suite; identical runner strategy before and after pruning.",
+  "baseline": {
+    "selected": 159,
+    "passed": 84,
+    "failed": 75,
+    "logs": "artifacts/instruction-audit/baseline/"
+  },
+  "after": {
+    "selected": 160,
+    "passed": 85,
+    "failed": 75,
+    "logs": "artifacts/instruction-audit/post-prune/"
+  },
+  "previouslyPassingRetained": 83,
+  "passToFail": [
+    {
+      "file": "scripts/test-real-github.mjs",
+      "observedCause": "GitHub unauthenticated API rate limit: 403 with x-ratelimit-remaining=0. All 21 local/unit/router assertions still passed; 3 real unauthenticated API assertions failed. No source in the GitHub publishing path was changed.",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-real-github.mjs.log"
+    }
+  ],
+  "failToPass": [
+    {
+      "file": "scripts/test-integration.mjs"
+    }
+  ],
+  "newSuites": [
+    {
+      "file": "scripts/test-ablation-properties.mjs",
+      "passed": true
+    }
+  ],
+  "missingSuites": [],
+  "limitations": [
+    "The broad run is not green. Unavailable browsers, PostgreSQL/Redis, Docker and external services block substantial coverage; several fixture/assertion failures also remain.",
+    "The broad snapshot preceded the final geometry-consistency and computed-import checks; all affected suites were rerun in the latest 13-suite core run.",
+    "A pass on a suite that skips service-backed assertions does not prove those assertions."
+  ],
+  "latestFocused": {
+    "core": {
+      "selected": 13,
+      "completed": 13,
+      "passed": true,
+      "evidence": "artifacts/instruction-audit/final/core.json"
+    },
+    "consumers": {
+      "selected": 2,
+      "completed": 2,
+      "passed": true,
+      "postgresScenarioSkipped": true,
+      "evidence": "artifacts/instruction-audit/final/consumers.json"
+    },
+    "contracts": {
+      "passed": true,
+      "parsedModules": 198,
+      "existingBoundaryExceptions": 7,
+      "computedImportExceptions": 2,
+      "evidence": "artifacts/instruction-audit/final/contracts.log"
+    },
+    "closeout": {
+      "contractsPassed": true,
+      "parsedModules": 198,
+      "consumerSuite": "scripts/test-audit-completeness.mjs",
+      "passed": true,
+      "formalClaimsUnsat": 3,
+      "sourceHashesVerified": true,
+      "evidence": "artifacts/instruction-audit/closeout/"
+    }
+  },
+  "results": [
+    {
+      "file": "scripts/test-a11y-repair.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-a11y-repair.mjs.log"
+    },
+    {
+      "file": "scripts/test-artifact-loader-paths.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-artifact-loader-paths.mjs.log"
+    },
+    {
+      "file": "scripts/test-auth-service-session-policy.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-auth-service-session-policy.mjs.log"
+    },
+    {
+      "file": "scripts/test-billing-hooks.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-billing-hooks.mjs.log"
+    },
+    {
+      "file": "scripts/test-compute-accounting.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-compute-accounting.mjs.log"
+    },
+    {
+      "file": "scripts/test-data-integrity-hunt.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-data-integrity-hunt.mjs.log"
+    },
+    {
+      "file": "scripts/test-exploration-fixtures.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-exploration-fixtures.mjs.log"
+    },
+    {
+      "file": "scripts/test-g52-hunt-backend.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-g52-hunt-backend.mjs.log"
+    },
+    {
+      "file": "scripts/test-historical-properties.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-historical-properties.mjs.log"
+    },
+    {
+      "file": "scripts/test-job-leases.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-job-leases.mjs.log"
+    },
+    {
+      "file": "scripts/test-managed-artifact-lifecycle.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-managed-artifact-lifecycle.mjs.log"
+    },
+    {
+      "file": "scripts/test-observability.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-observability.mjs.log"
+    },
+    {
+      "file": "scripts/test-platform-ui-pages.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-platform-ui-pages.mjs.log"
+    },
+    {
+      "file": "scripts/test-project-versions.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-project-versions.mjs.log"
+    },
+    {
+      "file": "scripts/test-recovery-import-journal.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-recovery-import-journal.mjs.log"
+    },
+    {
+      "file": "scripts/test-runtime-robustness.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-runtime-robustness.mjs.log"
+    },
+    {
+      "file": "scripts/test-state-navigation.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-state-navigation.mjs.log"
+    },
+    {
+      "file": "scripts/test-template-gallery.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-template-gallery.mjs.log"
+    },
+    {
+      "file": "scripts/test-verification-acceptance.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-verification-acceptance.mjs.log"
+    },
+    {
+      "file": "scripts/test-worker-autoscaling.mjs",
+      "baselineExitCode": null,
+      "afterExitCode": null,
+      "timedOut": true,
+      "shard": "shard-1",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-1/scripts-test-worker-autoscaling.mjs.log"
+    },
+    {
+      "file": "scripts/test-ablation-properties.mjs",
+      "baselineExitCode": null,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-ablation-properties.mjs.log"
+    },
+    {
+      "file": "scripts/test-artifact-replication.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-artifact-replication.mjs.log"
+    },
+    {
+      "file": "scripts/test-auth-session-cookie.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-auth-session-cookie.mjs.log"
+    },
+    {
+      "file": "scripts/test-blueprint.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-blueprint.mjs.log"
+    },
+    {
+      "file": "scripts/test-context-export.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-context-export.mjs.log"
+    },
+    {
+      "file": "scripts/test-data-stream-reconstruction.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-data-stream-reconstruction.mjs.log"
+    },
+    {
+      "file": "scripts/test-exploration.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-exploration.mjs.log"
+    },
+    {
+      "file": "scripts/test-g53-security-hunt.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-g53-security-hunt.mjs.log"
+    },
+    {
+      "file": "scripts/test-integration.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-integration.mjs.log"
+    },
+    {
+      "file": "scripts/test-k8s-manifests.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-k8s-manifests.mjs.log"
+    },
+    {
+      "file": "scripts/test-multi-route-replay.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-multi-route-replay.mjs.log"
+    },
+    {
+      "file": "scripts/test-onboarding.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-onboarding.mjs.log"
+    },
+    {
+      "file": "scripts/test-platform-ui-shell.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-platform-ui-shell.mjs.log"
+    },
+    {
+      "file": "scripts/test-public-api.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-public-api.mjs.log"
+    },
+    {
+      "file": "scripts/test-recovery-shell-paths.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-recovery-shell-paths.mjs.log"
+    },
+    {
+      "file": "scripts/test-security-hardening.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-security-hardening.mjs.log"
+    },
+    {
+      "file": "scripts/test-static-export.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-static-export.mjs.log"
+    },
+    {
+      "file": "scripts/test-tenant-isolation.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-tenant-isolation.mjs.log"
+    },
+    {
+      "file": "scripts/test-vision-reconstruction.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-vision-reconstruction.mjs.log"
+    },
+    {
+      "file": "scripts/test-worker-infra.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-2",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-2/scripts-test-worker-infra.mjs.log"
+    },
+    {
+      "file": "scripts/test-ad-providers.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-ad-providers.mjs.log"
+    },
+    {
+      "file": "scripts/test-asset-capture-ssrf.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-asset-capture-ssrf.mjs.log"
+    },
+    {
+      "file": "scripts/test-auth-session-reuse-egress.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-auth-session-reuse-egress.mjs.log"
+    },
+    {
+      "file": "scripts/test-browser-pool.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-browser-pool.mjs.log"
+    },
+    {
+      "file": "scripts/test-cost-scheduler.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-cost-scheduler.mjs.log"
+    },
+    {
+      "file": "scripts/test-deployment.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-deployment.mjs.log"
+    },
+    {
+      "file": "scripts/test-failover.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-failover.mjs.log"
+    },
+    {
+      "file": "scripts/test-g55-hunt-human-journey.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-g55-hunt-human-journey.mjs.log"
+    },
+    {
+      "file": "scripts/test-integrations.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-integrations.mjs.log"
+    },
+    {
+      "file": "scripts/test-layout-fidelity-fixes.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-layout-fidelity-fixes.mjs.log"
+    },
+    {
+      "file": "scripts/test-multipage-links.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-multipage-links.mjs.log"
+    },
+    {
+      "file": "scripts/test-ops-intelligence.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-ops-intelligence.mjs.log"
+    },
+    {
+      "file": "scripts/test-platform.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-platform.mjs.log"
+    },
+    {
+      "file": "scripts/test-quotas.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-quotas.mjs.log"
+    },
+    {
+      "file": "scripts/test-recovery-zip-security.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-recovery-zip-security.mjs.log"
+    },
+    {
+      "file": "scripts/test-self-reverse.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-self-reverse.mjs.log"
+    },
+    {
+      "file": "scripts/test-stitch-provider.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-stitch-provider.mjs.log"
+    },
+    {
+      "file": "scripts/test-tracing.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-tracing.mjs.log"
+    },
+    {
+      "file": "scripts/test-vision-reliability.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-vision-reliability.mjs.log"
+    },
+    {
+      "file": "scripts/test-worker-queue.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-3",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-3/scripts-test-worker-queue.mjs.log"
+    },
+    {
+      "file": "scripts/test-ad-rendering.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-ad-rendering.mjs.log"
+    },
+    {
+      "file": "scripts/test-asset-map.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-asset-map.mjs.log"
+    },
+    {
+      "file": "scripts/test-auth-session.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-auth-session.mjs.log"
+    },
+    {
+      "file": "scripts/test-capacity-analytics.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-capacity-analytics.mjs.log"
+    },
+    {
+      "file": "scripts/test-credential-capture-files.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-credential-capture-files.mjs.log"
+    },
+    {
+      "file": "scripts/test-distributed-plane.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-distributed-plane.mjs.log"
+    },
+    {
+      "file": "scripts/test-flow-matrix.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-flow-matrix.mjs.log"
+    },
+    {
+      "file": "scripts/test-gen-scaffold.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-gen-scaffold.mjs.log"
+    },
+    {
+      "file": "scripts/test-interaction-matching.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-interaction-matching.mjs.log"
+    },
+    {
+      "file": "scripts/test-layout-repair.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-layout-repair.mjs.log"
+    },
+    {
+      "file": "scripts/test-multisite-benchmark.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-multisite-benchmark.mjs.log"
+    },
+    {
+      "file": "scripts/test-org-management.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-org-management.mjs.log"
+    },
+    {
+      "file": "scripts/test-preview-content.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-preview-content.mjs.log"
+    },
+    {
+      "file": "scripts/test-real-email.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-real-email.mjs.log"
+    },
+    {
+      "file": "scripts/test-region-registry.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-region-registry.mjs.log"
+    },
+    {
+      "file": "scripts/test-shadow-dom-capture-sanitization.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-shadow-dom-capture-sanitization.mjs.log"
+    },
+    {
+      "file": "scripts/test-stripe-real.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-stripe-real.mjs.log"
+    },
+    {
+      "file": "scripts/test-tradovate-benchmark.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-tradovate-benchmark.mjs.log"
+    },
+    {
+      "file": "scripts/test-vision.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-vision.mjs.log"
+    },
+    {
+      "file": "scripts/test-worker-registration.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-4",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-4/scripts-test-worker-registration.mjs.log"
+    },
+    {
+      "file": "scripts/test-admin-surfaces.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-admin-surfaces.mjs.log"
+    },
+    {
+      "file": "scripts/test-audit-completeness.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-audit-completeness.mjs.log"
+    },
+    {
+      "file": "scripts/test-autonomous-repair.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-autonomous-repair.mjs.log"
+    },
+    {
+      "file": "scripts/test-capacity-profile.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-capacity-profile.mjs.log"
+    },
+    {
+      "file": "scripts/test-credential-envelope.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-credential-envelope.mjs.log"
+    },
+    {
+      "file": "scripts/test-docs-examples.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-docs-examples.mjs.log"
+    },
+    {
+      "file": "scripts/test-font-fidelity.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-font-fidelity.mjs.log"
+    },
+    {
+      "file": "scripts/test-generalization.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-generalization.mjs.log"
+    },
+    {
+      "file": "scripts/test-interaction-replay-sanitization.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-interaction-replay-sanitization.mjs.log"
+    },
+    {
+      "file": "scripts/test-legacy-link-origin-guard.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-legacy-link-origin-guard.mjs.log"
+    },
+    {
+      "file": "scripts/test-notification-delivery.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-notification-delivery.mjs.log"
+    },
+    {
+      "file": "scripts/test-phase0-hardening.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-phase0-hardening.mjs.log"
+    },
+    {
+      "file": "scripts/test-preview-egress.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-preview-egress.mjs.log"
+    },
+    {
+      "file": "scripts/test-real-github.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-real-github.mjs.log"
+    },
+    {
+      "file": "scripts/test-remainders.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-remainders.mjs.log"
+    },
+    {
+      "file": "scripts/test-skill-integration.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-skill-integration.mjs.log"
+    },
+    {
+      "file": "scripts/test-supplied-credential-egress.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-supplied-credential-egress.mjs.log"
+    },
+    {
+      "file": "scripts/test-ui-admin.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-ui-admin.mjs.log"
+    },
+    {
+      "file": "scripts/test-visual-fidelity.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-visual-fidelity.mjs.log"
+    },
+    {
+      "file": "scripts/test-workflow-hooks.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-5",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-5/scripts-test-workflow-hooks.mjs.log"
+    },
+    {
+      "file": "scripts/test-api-keys.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-api-keys.mjs.log"
+    },
+    {
+      "file": "scripts/test-audit-contracts.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-audit-contracts.mjs.log"
+    },
+    {
+      "file": "scripts/test-backup-recovery.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-backup-recovery.mjs.log"
+    },
+    {
+      "file": "scripts/test-capture-context-webrtc.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-capture-context-webrtc.mjs.log"
+    },
+    {
+      "file": "scripts/test-credential-files.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-credential-files.mjs.log"
+    },
+    {
+      "file": "scripts/test-endpoints.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-endpoints.mjs.log"
+    },
+    {
+      "file": "scripts/test-framework-emitter-output.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-framework-emitter-output.mjs.log"
+    },
+    {
+      "file": "scripts/test-generated-css-artifact-sanitization.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-generated-css-artifact-sanitization.mjs.log"
+    },
+    {
+      "file": "scripts/test-interactions.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-interactions.mjs.log"
+    },
+    {
+      "file": "scripts/test-legacy-resource-egress.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-legacy-resource-egress.mjs.log"
+    },
+    {
+      "file": "scripts/test-notifications.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-notifications.mjs.log"
+    },
+    {
+      "file": "scripts/test-plans.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-plans.mjs.log"
+    },
+    {
+      "file": "scripts/test-preview-session-api.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-preview-session-api.mjs.log"
+    },
+    {
+      "file": "scripts/test-recon-intelligence.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-recon-intelligence.mjs.log"
+    },
+    {
+      "file": "scripts/test-replication-credential-exclusion.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-replication-credential-exclusion.mjs.log"
+    },
+    {
+      "file": "scripts/test-slop-lint.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-slop-lint.mjs.log"
+    },
+    {
+      "file": "scripts/test-target-authorization.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-target-authorization.mjs.log"
+    },
+    {
+      "file": "scripts/test-ui-dashboard.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-ui-dashboard.mjs.log"
+    },
+    {
+      "file": "scripts/test-visual-optimizer.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-visual-optimizer.mjs.log"
+    },
+    {
+      "file": "scripts/test-workspace-reconstruction.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-6",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-6/scripts-test-workspace-reconstruction.mjs.log"
+    },
+    {
+      "file": "scripts/test-app-state-reconstruction.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-app-state-reconstruction.mjs.log"
+    },
+    {
+      "file": "scripts/test-audit-logs.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-audit-logs.mjs.log"
+    },
+    {
+      "file": "scripts/test-behavior-model.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-behavior-model.mjs.log"
+    },
+    {
+      "file": "scripts/test-complex-visuals.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-complex-visuals.mjs.log"
+    },
+    {
+      "file": "scripts/test-credit-ledger.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-credit-ledger.mjs.log"
+    },
+    {
+      "file": "scripts/test-exhaustive-interactions.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-exhaustive-interactions.mjs.log"
+    },
+    {
+      "file": "scripts/test-free-billing.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-free-billing.mjs.log"
+    },
+    {
+      "file": "scripts/test-generated-link-schemes.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-generated-link-schemes.mjs.log"
+    },
+    {
+      "file": "scripts/test-invariant-properties.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-invariant-properties.mjs.log"
+    },
+    {
+      "file": "scripts/test-live-events.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-live-events.mjs.log"
+    },
+    {
+      "file": "scripts/test-oauth-google-only.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-oauth-google-only.mjs.log"
+    },
+    {
+      "file": "scripts/test-platform-ui-artifact-sanitization.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-platform-ui-artifact-sanitization.mjs.log"
+    },
+    {
+      "file": "scripts/test-production-compose.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-production-compose.mjs.log"
+    },
+    {
+      "file": "scripts/test-reconstruction.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-reconstruction.mjs.log"
+    },
+    {
+      "file": "scripts/test-resource-scheduler.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-resource-scheduler.mjs.log"
+    },
+    {
+      "file": "scripts/test-spa-depth.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-spa-depth.mjs.log"
+    },
+    {
+      "file": "scripts/test-target-scope-service-worker.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-target-scope-service-worker.mjs.log"
+    },
+    {
+      "file": "scripts/test-ui-onboarding.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-ui-onboarding.mjs.log"
+    },
+    {
+      "file": "scripts/test-website-coverage.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-website-coverage.mjs.log"
+    },
+    {
+      "file": "scripts/test-ws-auth.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-7",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-7/scripts-test-ws-auth.mjs.log"
+    },
+    {
+      "file": "scripts/test-artifact-lifecycle.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-artifact-lifecycle.mjs.log"
+    },
+    {
+      "file": "scripts/test-auth-db-sessions.mjs",
+      "baselineExitCode": 2,
+      "afterExitCode": 2,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-auth-db-sessions.mjs.log"
+    },
+    {
+      "file": "scripts/test-behavior-store.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-behavior-store.mjs.log"
+    },
+    {
+      "file": "scripts/test-component-intelligence.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-component-intelligence.mjs.log"
+    },
+    {
+      "file": "scripts/test-dashboard.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-dashboard.mjs.log"
+    },
+    {
+      "file": "scripts/test-exploration-efficiency.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-exploration-efficiency.mjs.log"
+    },
+    {
+      "file": "scripts/test-g51-hunt-frontend.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-g51-hunt-frontend.mjs.log"
+    },
+    {
+      "file": "scripts/test-github-publish.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-github-publish.mjs.log"
+    },
+    {
+      "file": "scripts/test-isolated-preview-renderer.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-isolated-preview-renderer.mjs.log"
+    },
+    {
+      "file": "scripts/test-log-contract.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-log-contract.mjs.log"
+    },
+    {
+      "file": "scripts/test-oauth-real.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-oauth-real.mjs.log"
+    },
+    {
+      "file": "scripts/test-platform-ui-live.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-platform-ui-live.mjs.log"
+    },
+    {
+      "file": "scripts/test-progress-viewer.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-progress-viewer.mjs.log"
+    },
+    {
+      "file": "scripts/test-recovery-import-crash-consistency.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-recovery-import-crash-consistency.mjs.log"
+    },
+    {
+      "file": "scripts/test-responsive-reconstruction.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-responsive-reconstruction.mjs.log"
+    },
+    {
+      "file": "scripts/test-startup-readiness.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-startup-readiness.mjs.log"
+    },
+    {
+      "file": "scripts/test-task-deletion-ledger.mjs",
+      "baselineExitCode": 2,
+      "afterExitCode": 2,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-task-deletion-ledger.mjs.log"
+    },
+    {
+      "file": "scripts/test-url-guard.mjs",
+      "baselineExitCode": 0,
+      "afterExitCode": 0,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-url-guard.mjs.log"
+    },
+    {
+      "file": "scripts/test-website-understanding.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-website-understanding.mjs.log"
+    },
+    {
+      "file": "scripts/test-xclose.mjs",
+      "baselineExitCode": 1,
+      "afterExitCode": 1,
+      "timedOut": false,
+      "shard": "shard-8",
+      "evidence": "artifacts/instruction-audit/post-prune/shard-8/scripts-test-xclose.mjs.log"
+    }
+  ]
+}

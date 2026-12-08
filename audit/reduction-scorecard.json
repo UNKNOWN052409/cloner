@@ -1,0 +1,261 @@
+{
+  "baseline": {
+    "authoredFiles": 600,
+    "authoredBytes": 8612372,
+    "textFiles": 55,
+    "textBytes": 935913,
+    "nonDocumentBytes": 7676459,
+    "executableSourceFiles": 479,
+    "executableSourceBytes": 7218983
+  },
+  "grossDeletions": {
+    "docs": 51,
+    "obsoleteCodeAndSnapshots": 26,
+    "obsoleteCodeAndSnapshotBytes": 111439,
+    "obsoleteExecutableFiles": 24,
+    "obsoleteExecutableBytes": 99674
+  },
+  "addedFiles": [
+    {
+      "file": "scripts/check-agent-text.mjs",
+      "bytes": 952
+    },
+    {
+      "file": "scripts/check-repository-contracts.mjs",
+      "bytes": 5339
+    },
+    {
+      "file": "scripts/generate-references.mjs",
+      "bytes": 3034
+    },
+    {
+      "file": "scripts/inventory-agent-text.mjs",
+      "bytes": 6200
+    },
+    {
+      "file": "scripts/lib/repository-ast.mjs",
+      "bytes": 2431
+    },
+    {
+      "file": "scripts/run-checks.mjs",
+      "bytes": 5402
+    },
+    {
+      "file": "scripts/test-ablation-properties.mjs",
+      "bytes": 6947
+    },
+    {
+      "file": "scripts/test-audit-contracts.mjs",
+      "bytes": 2866
+    },
+    {
+      "file": "scripts/test-historical-properties.mjs",
+      "bytes": 4030
+    },
+    {
+      "file": "scripts/test-invariant-properties.mjs",
+      "bytes": 7230
+    },
+    {
+      "file": ".github/workflows/repository-contracts.yml",
+      "bytes": 789
+    },
+    {
+      "file": "audit/ablation-access.json",
+      "bytes": 21611
+    },
+    {
+      "file": "audit/ablation-execution-log.json",
+      "bytes": 1507
+    },
+    {
+      "file": "audit/ablation-preregistration.json",
+      "bytes": 7550
+    },
+    {
+      "file": "audit/ablation-probe-correction.json",
+      "bytes": 995
+    },
+    {
+      "file": "audit/ablation-scorecard.json",
+      "bytes": 47663
+    },
+    {
+      "file": "audit/api-examples.json",
+      "bytes": 4527
+    },
+    {
+      "file": "audit/architecture-exceptions.json",
+      "bytes": 757
+    },
+    {
+      "file": "audit/contracts.json",
+      "bytes": 2532
+    },
+    {
+      "file": "audit/enforcement-coverage.json",
+      "bytes": 5256
+    },
+    {
+      "file": "audit/evidence-manifest.json",
+      "bytes": 106895
+    },
+    {
+      "file": "audit/historical-coverage.json",
+      "bytes": 63588
+    },
+    {
+      "file": "audit/instruction-budget.json",
+      "bytes": 447
+    },
+    {
+      "file": "audit/invariant-counterexamples.json",
+      "bytes": 3569
+    },
+    {
+      "file": "audit/local-workflow-inventory.json",
+      "bytes": 3809
+    },
+    {
+      "file": "audit/performance-scorecard.json",
+      "bytes": 1434
+    },
+    {
+      "file": "audit/proofs/scroll-budget.py",
+      "bytes": 1474
+    },
+    {
+      "file": "audit/pruning-manifest.json",
+      "bytes": 28415
+    },
+    {
+      "file": "audit/regression-scorecard.json",
+      "bytes": 46637
+    },
+    {
+      "file": "audit/report.json",
+      "bytes": 9352
+    },
+    {
+      "file": "audit/test-requirements.json",
+      "bytes": 33314
+    },
+    {
+      "file": "audit/text-inventory.json",
+      "bytes": 24061
+    },
+    {
+      "file": "audit/text-inventory.tsv",
+      "bytes": 3585
+    }
+  ],
+  "modifiedOriginalFiles": [
+    {
+      "file": "AGENTS.md",
+      "beforeBytes": 407,
+      "afterBytes": 223
+    },
+    {
+      "file": "docs/API.md",
+      "beforeBytes": 7436,
+      "afterBytes": 3393
+    },
+    {
+      "file": "docs/oauth.md",
+      "beforeBytes": 3242,
+      "afterBytes": 700
+    },
+    {
+      "file": "docs/realignment/section-gate.cjs",
+      "beforeBytes": 1069,
+      "afterBytes": 289
+    },
+    {
+      "file": "package-lock.json",
+      "beforeBytes": 87983,
+      "afterBytes": 89706
+    },
+    {
+      "file": "package.json",
+      "beforeBytes": 10594,
+      "afterBytes": 11197
+    },
+    {
+      "file": "README.md",
+      "beforeBytes": 5171,
+      "afterBytes": 10395
+    },
+    {
+      "file": "scripts/audit-completeness.mjs",
+      "beforeBytes": 27451,
+      "afterBytes": 27417
+    },
+    {
+      "file": "scripts/test-blueprint.mjs",
+      "beforeBytes": 6287,
+      "afterBytes": 7756
+    },
+    {
+      "file": "scripts/test-docs-examples.mjs",
+      "beforeBytes": 13122,
+      "afterBytes": 10340
+    },
+    {
+      "file": "scripts/test-k8s-manifests.mjs",
+      "beforeBytes": 49968,
+      "afterBytes": 49953
+    },
+    {
+      "file": "scripts/test-verification-acceptance.mjs",
+      "beforeBytes": 22973,
+      "afterBytes": 25181
+    },
+    {
+      "file": "scripts/test-vision.mjs",
+      "beforeBytes": 4566,
+      "afterBytes": 4943
+    },
+    {
+      "file": "src/config-schema.js",
+      "beforeBytes": 19916,
+      "afterBytes": 19881
+    },
+    {
+      "file": "src/exploration/websocket-session-capture.js",
+      "beforeBytes": 16752,
+      "afterBytes": 14277
+    },
+    {
+      "file": "src/reconstruction/blueprint.js",
+      "beforeBytes": 12529,
+      "afterBytes": 13009
+    },
+    {
+      "file": "src/reconstruction/visual-acceptance.js",
+      "beforeBytes": 21579,
+      "afterBytes": 25730
+    },
+    {
+      "file": "src/reconstruction/visual-fidelity-analyzer.js",
+      "beforeBytes": 41761,
+      "afterBytes": 41772
+    }
+  ],
+  "textByteReduction": 0.9842816586584436,
+  "halfCodeTargetAchieved": false,
+  "excluded": [
+    "node_modules, Rust target, build outputs, captures, artifacts and local tool state",
+    "pre-existing untracked work is included in the frozen source baseline; it was not discarded merely to meet a byte target"
+  ],
+  "measurementNote": "Same 600-file frozen authored-source baseline and path scope; new audit/check files are included. Captures under any artifacts/ directory and generated targets are excluded on both sides. This JSON measurement file itself is excluded from current total bytes and file count. Executable source includes js/mjs/cjs/ts/tsx/jsx/rs/py/sh/ps1; the 50% code target is evaluated against net executable bytes, not deleted documentation or generated targets.",
+  "netExecutableSourceByteReduction": 0.0070915806284624905,
+  "current": {
+    "authoredFilesExcludingThisMeasurement": 556,
+    "authoredBytesExcludingThisMeasurement": 8048830,
+    "textFiles": 4,
+    "textBytes": 14711,
+    "nonDocumentBytesExcludingThisMeasurement": 8034119,
+    "executableSourceFiles": 466,
+    "executableSourceBytes": 7167789
+  }
+}

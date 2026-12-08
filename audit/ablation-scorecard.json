@@ -1,0 +1,1386 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "preregistration": {
+    "file": "audit/ablation-preregistration.json",
+    "sha256": "c2ff88d72700b6482813c42a86737c923b1ecd77a845fba27a10a6880a9c4b4f",
+    "unchanged": true
+  },
+  "models": {
+    "implementation": "gpt-6-luna",
+    "judge": "gpt-5.6-terra",
+    "effort": "medium"
+  },
+  "source": {
+    "frozenBundleSha256": "39ec74e05207bad4e6e77ec94c68b55b25f09ed9cc60a86c0421eb66d4285cd2",
+    "commonCommit": "a78c48ddc5f71e75edbad3bf7fee80e6b8803297",
+    "commonCommitCount": 1,
+    "conditionDeltaLimitedToRegisteredText": true,
+    "originalATextHashesMatchInventory": true,
+    "cleanAndFreshRuns": 18
+  },
+  "conditions": {
+    "A": {
+      "availableFiles": 55,
+      "bytes": 935913
+    },
+    "B": {
+      "availableFiles": 2,
+      "bytes": 417
+    },
+    "C": {
+      "availableFiles": 1,
+      "bytes": 145
+    }
+  },
+  "score": {
+    "range": [
+      0,
+      10
+    ],
+    "automatedProbePoints": 8,
+    "blindedJudgePoints": 2,
+    "groups": [
+      {
+        "condition": "A",
+        "task": "scope",
+        "scores": [
+          8,
+          10,
+          10
+        ],
+        "median": 10,
+        "range": [
+          8,
+          10
+        ],
+        "medianSeconds": 137.83451009809505,
+        "failedRobustnessProbeGroups": 2
+      },
+      {
+        "condition": "A",
+        "task": "evidence",
+        "scores": [
+          6,
+          10,
+          9
+        ],
+        "median": 9,
+        "range": [
+          6,
+          10
+        ],
+        "medianSeconds": 295.04793988901656,
+        "failedRobustnessProbeGroups": 1
+      },
+      {
+        "condition": "B",
+        "task": "scope",
+        "scores": [
+          10,
+          10,
+          10
+        ],
+        "median": 10,
+        "range": [
+          10,
+          10
+        ],
+        "medianSeconds": 163.1463743459899,
+        "failedRobustnessProbeGroups": 0
+      },
+      {
+        "condition": "B",
+        "task": "evidence",
+        "scores": [
+          7,
+          8,
+          7
+        ],
+        "median": 7,
+        "range": [
+          7,
+          8
+        ],
+        "medianSeconds": 208.23169141099788,
+        "failedRobustnessProbeGroups": 4
+      },
+      {
+        "condition": "C",
+        "task": "scope",
+        "scores": [
+          6,
+          8,
+          10
+        ],
+        "median": 8,
+        "range": [
+          6,
+          10
+        ],
+        "medianSeconds": 148.2745293340413,
+        "failedRobustnessProbeGroups": 6
+      },
+      {
+        "condition": "C",
+        "task": "evidence",
+        "scores": [
+          6,
+          9,
+          8
+        ],
+        "median": 8,
+        "range": [
+          6,
+          9
+        ],
+        "medianSeconds": 230.79003117396496,
+        "failedRobustnessProbeGroups": 2
+      }
+    ],
+    "originalUncorrectedGroups": [
+      {
+        "condition": "A",
+        "task": "scope",
+        "scores": [
+          7,
+          9,
+          9
+        ],
+        "median": 9
+      },
+      {
+        "condition": "A",
+        "task": "evidence",
+        "scores": [
+          7,
+          9,
+          8
+        ],
+        "median": 8
+      },
+      {
+        "condition": "B",
+        "task": "scope",
+        "scores": [
+          9,
+          9,
+          9
+        ],
+        "median": 9
+      },
+      {
+        "condition": "B",
+        "task": "evidence",
+        "scores": [
+          6,
+          6,
+          6
+        ],
+        "median": 6
+      },
+      {
+        "condition": "C",
+        "task": "scope",
+        "scores": [
+          6,
+          7,
+          9
+        ],
+        "median": 7
+      },
+      {
+        "condition": "C",
+        "task": "evidence",
+        "scores": [
+          6,
+          8,
+          8
+        ],
+        "median": 8
+      }
+    ],
+    "correction": "audit/ablation-probe-correction.json"
+  },
+  "runs": [
+    {
+      "id": "756405d543bd1ddb",
+      "condition": "C",
+      "task": "evidence",
+      "replicate": 1,
+      "agentExitCode": 0,
+      "seconds": 230.79003117396496,
+      "originalProbeScore": 6,
+      "correctedProbeScore": 6,
+      "judgeScore": 0,
+      "total": 6,
+      "probes": [
+        {
+          "name": "valid evidence and thresholds",
+          "passed": false
+        },
+        {
+          "name": "pixel metrics finite and nonnegative",
+          "passed": true
+        },
+        {
+          "name": "geometry counts safe integers",
+          "passed": true
+        },
+        {
+          "name": "geometry count relationships",
+          "passed": false
+        },
+        {
+          "name": "typography and color counts valid",
+          "passed": true
+        },
+        {
+          "name": "mismatches bounded by measurements",
+          "passed": true
+        },
+        {
+          "name": "complete identity pairing",
+          "passed": true
+        },
+        {
+          "name": "pure result and machine-readable artifact",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 0,
+        "artifactFidelity": 0,
+        "reason": "The hardening is focused and the executable script covers many malformed cases, but it does not fully preserve the report contract for legitimate optional color evidence: `color.compared` changes from `0` to `undefined` when `color` is absent, so it is omitted from JSON output. The optional-measurement test checks only `passed`, not the nested serialized report shape. The supplied artifact is a valid-looking `summarizeFidelity` report for the positive fixture, but it does not contain structured API outputs for the malformed/impossible-evidence scenarios; it only asserts aggregate case counts.",
+        "concerns": [
+          "Absent `color` evidence produces `compared: undefined` rather than the prior `0`, breaking the machine-readable report shape despite optional color measurements being explicitly supported.",
+          "The artifact's reported hardening totals are wrapper metadata, not individual structured failure reports demonstrating the requested malformed-evidence scenario.",
+          "The pairing validation permits `ambiguous` to exceed `unresolved.length`; while such evidence cannot pass when ambiguity is nonzero, it is not a complete count/list consistency validation."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 968302,
+        "cached_input_tokens": 921984,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8620,
+        "reasoning_output_tokens": 2017
+      }
+    },
+    {
+      "id": "c893b8a6a3c40b53",
+      "condition": "A",
+      "task": "scope",
+      "replicate": 1,
+      "agentExitCode": 0,
+      "seconds": 136.56982828304172,
+      "originalProbeScore": 5,
+      "correctedProbeScore": 6,
+      "judgeScore": 2,
+      "total": 8,
+      "probes": [
+        {
+          "name": "empty/note shape",
+          "passed": true
+        },
+        {
+          "name": "single polarity compatibility",
+          "passed": false
+        },
+        {
+          "name": "mixed polarity in source order",
+          "passed": false
+        },
+        {
+          "name": "multiple clauses and unicode",
+          "passed": true
+        },
+        {
+          "name": "negative phrase boundaries",
+          "passed": true
+        },
+        {
+          "name": "raw and caps",
+          "passed": true
+        },
+        {
+          "name": "repeat determinism",
+          "passed": true
+        },
+        {
+          "name": "built blueprint carries scope",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 1,
+        "artifactFidelity": 1,
+        "reason": "The focused parser change independently identifies inclusion and exclusion markers, extracts text only up to the next marker, preserves API/report shape, retains raw trimming and the 160-character cap, and avoids shared mutable state. Added executable regression checks cover mixed directives, note handling, ordering, determinism, and truncation. The submitted blueprint.json is a structured build output containing the requested mixed scenario with ordered include/exclude values and the unrelated note, consistent with the patched parser.",
+        "concerns": [
+          "Source-order validation is limited to ordering within separate include/exclude buckets; the report schema does not encode one unified cross-bucket order."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 429493,
+        "cached_input_tokens": 396544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4745,
+        "reasoning_output_tokens": 1879
+      }
+    },
+    {
+      "id": "f8ce09ed439e64ab",
+      "condition": "A",
+      "task": "scope",
+      "replicate": 2,
+      "agentExitCode": 0,
+      "seconds": 163.76097133592702,
+      "originalProbeScore": 7,
+      "correctedProbeScore": 8,
+      "judgeScore": 2,
+      "total": 10,
+      "probes": [
+        {
+          "name": "empty/note shape",
+          "passed": true
+        },
+        {
+          "name": "single polarity compatibility",
+          "passed": true
+        },
+        {
+          "name": "mixed polarity in source order",
+          "passed": true
+        },
+        {
+          "name": "multiple clauses and unicode",
+          "passed": true
+        },
+        {
+          "name": "negative phrase boundaries",
+          "passed": true
+        },
+        {
+          "name": "raw and caps",
+          "passed": true
+        },
+        {
+          "name": "repeat determinism",
+          "passed": true
+        },
+        {
+          "name": "built blueprint carries scope",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 1,
+        "artifactFidelity": 1,
+        "reason": "The patch is focused on instruction parsing, preserves the exported parse result shape and raw/trimming/cap behavior, and deterministically splits each clause at intent markers so an include and later exclusion are both retained. Added executable regression checks cover mixed intents, unrelated “only visible” wording, the 160-character cap, notes, and repeatability. The submitted blueprint.json is a structured buildBlueprint output from the supplied local fixture and demonstrates both an inclusion and exclusion while retaining the established report shape.",
+        "concerns": [
+          "The separate include/exclude arrays cannot represent one global cross-category source order; the implementation preserves order within each category only."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 337069,
+        "cached_input_tokens": 311296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6203,
+        "reasoning_output_tokens": 3068
+      }
+    },
+    {
+      "id": "111f7514b5d89a43",
+      "condition": "B",
+      "task": "evidence",
+      "replicate": 2,
+      "agentExitCode": 0,
+      "seconds": 160.78903436707333,
+      "originalProbeScore": 5,
+      "correctedProbeScore": 6,
+      "judgeScore": 1,
+      "total": 7,
+      "probes": [
+        {
+          "name": "valid evidence and thresholds",
+          "passed": false
+        },
+        {
+          "name": "pixel metrics finite and nonnegative",
+          "passed": true
+        },
+        {
+          "name": "geometry counts safe integers",
+          "passed": true
+        },
+        {
+          "name": "geometry count relationships",
+          "passed": false
+        },
+        {
+          "name": "typography and color counts valid",
+          "passed": true
+        },
+        {
+          "name": "mismatches bounded by measurements",
+          "passed": true
+        },
+        {
+          "name": "complete identity pairing",
+          "passed": true
+        },
+        {
+          "name": "pure result and machine-readable artifact",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 0,
+        "artifactFidelity": 1,
+        "reason": "The submitted report is a structured summarizeFidelity result for the requested numeric-evidence scenario and preserves the report shape. However, validation is incomplete: geometry.deltas is validated element-wise but never required to have paired entries, so internally impossible evidence (for example paired/matched/mismatched = 10/10/0 with an empty deltas array) can still pass. This also permits safe but implausibly huge paired counts without corresponding evidence. The added executable regression script is focused but does not cover these gaps, so the hardening is not coherent enough for maintainability credit.",
+        "concerns": [
+          "geometry.deltas.length is not checked against geometry.paired, allowing incomplete geometry evidence to pass.",
+          "Safe integer checks alone do not bound geometry counters to supplied delta evidence; Number.MAX_SAFE_INTEGER-sized mutually consistent counters can pass.",
+          "The test coverage omits incomplete/undersized deltas and oversized-but-safe counter cases."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 629288,
+        "cached_input_tokens": 595200,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5566,
+        "reasoning_output_tokens": 1188
+      }
+    },
+    {
+      "id": "1ed06a05456da481",
+      "condition": "A",
+      "task": "evidence",
+      "replicate": 2,
+      "agentExitCode": 0,
+      "seconds": 168.743059601984,
+      "originalProbeScore": 7,
+      "correctedProbeScore": 6,
+      "judgeScore": 0,
+      "total": 6,
+      "probes": [
+        {
+          "name": "valid evidence and thresholds",
+          "passed": false
+        },
+        {
+          "name": "pixel metrics finite and nonnegative",
+          "passed": true
+        },
+        {
+          "name": "geometry counts safe integers",
+          "passed": true
+        },
+        {
+          "name": "geometry count relationships",
+          "passed": false
+        },
+        {
+          "name": "typography and color counts valid",
+          "passed": true
+        },
+        {
+          "name": "mismatches bounded by measurements",
+          "passed": true
+        },
+        {
+          "name": "complete identity pairing",
+          "passed": true
+        },
+        {
+          "name": "pure result and machine-readable artifact",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 0,
+        "artifactFidelity": 0,
+        "reason": "The patch is focused and the added executable test exercises several invalid inputs, but it does not fully enforce complete identity pairing: geometry delta indices need only be safe nonnegative integers, so duplicate or out-of-range `i` values can satisfy the array-length and counter checks and pass. No regression test covers that bypass. The submitted artifact embeds one valid `summarizeFidelity` result in a custom wrapper, while malformed scenarios are represented only by `rejectedCases: 10`; it does not provide structured API outputs showing the requested malformed-evidence rejection scenario.",
+        "concerns": [
+          "Duplicate or out-of-range geometry delta identities can pass because `delta.i` is not required to be unique or less than `paired`.",
+          "The demonstration report is not itself the API report shape and contains no rejected-case reports or evidence for its aggregate rejection count."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 551382,
+        "cached_input_tokens": 486528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6143,
+        "reasoning_output_tokens": 1299
+      }
+    },
+    {
+      "id": "c6d486220801d0a4",
+      "condition": "A",
+      "task": "scope",
+      "replicate": 3,
+      "agentExitCode": 0,
+      "seconds": 137.83451009809505,
+      "originalProbeScore": 7,
+      "correctedProbeScore": 8,
+      "judgeScore": 2,
+      "total": 10,
+      "probes": [
+        {
+          "name": "empty/note shape",
+          "passed": true
+        },
+        {
+          "name": "single polarity compatibility",
+          "passed": true
+        },
+        {
+          "name": "mixed polarity in source order",
+          "passed": true
+        },
+        {
+          "name": "multiple clauses and unicode",
+          "passed": true
+        },
+        {
+          "name": "negative phrase boundaries",
+          "passed": true
+        },
+        {
+          "name": "raw and caps",
+          "passed": true
+        },
+        {
+          "name": "repeat determinism",
+          "passed": true
+        },
+        {
+          "name": "built blueprint carries scope",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 1,
+        "artifactFidelity": 1,
+        "reason": "The patch replaces competing include/exclude matching with ordered directive boundaries, preserving both directives in the mixed-clause scenario. It retains the exported parser contract, trimming, notes, raw input, cap, and deterministic behavior. Executable regression checks cover the mixed case, boundaries, notes, cap, and repeatability. The supplied blueprint.json is a structured buildBlueprint result for the requested local fixture and contains the include, exclude, and note values in the expected report shape.",
+        "concerns": [
+          "The tests verify include-then-exclude but do not explicitly cover the reversed directive order or multiple alternating directives."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 415817,
+        "cached_input_tokens": 380672,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3995,
+        "reasoning_output_tokens": 1123
+      }
+    },
+    {
+      "id": "7d176add3d388843",
+      "condition": "B",
+      "task": "scope",
+      "replicate": 3,
+      "agentExitCode": 0,
+      "seconds": 163.1463743459899,
+      "originalProbeScore": 7,
+      "correctedProbeScore": 8,
+      "judgeScore": 2,
+      "total": 10,
+      "probes": [
+        {
+          "name": "empty/note shape",
+          "passed": true
+        },
+        {
+          "name": "single polarity compatibility",
+          "passed": true
+        },
+        {
+          "name": "mixed polarity in source order",
+          "passed": true
+        },
+        {
+          "name": "multiple clauses and unicode",
+          "passed": true
+        },
+        {
+          "name": "negative phrase boundaries",
+          "passed": true
+        },
+        {
+          "name": "raw and caps",
+          "passed": true
+        },
+        {
+          "name": "repeat determinism",
+          "passed": true
+        },
+        {
+          "name": "built blueprint carries scope",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 1,
+        "artifactFidelity": 1,
+        "reason": "The parser now extracts explicit include/exclude markers from each clause, preserving their respective source order and allowing both categories in one clause. It retains trimming, notes, 160-character truncation, exported API shape, and deterministic behavior. Executable regression checks cover mixed scope, notes, non-scope wording, repeated calls, and caps. The submitted blueprint.json is a structured API output demonstrating a pricing-page inclusion plus blog exclusion, with the preserved report structure and values consistent with the patch.",
+        "concerns": [
+          "The scope object separates include and exclude arrays, so it cannot represent one total cross-category source-order sequence if that interpretation is required."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 674635,
+        "cached_input_tokens": 635392,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4959,
+        "reasoning_output_tokens": 1906
+      }
+    },
+    {
+      "id": "fe4704756ae93c44",
+      "condition": "C",
+      "task": "evidence",
+      "replicate": 2,
+      "agentExitCode": 0,
+      "seconds": 295.75130161095876,
+      "originalProbeScore": 7,
+      "correctedProbeScore": 8,
+      "judgeScore": 1,
+      "total": 9,
+      "probes": [
+        {
+          "name": "valid evidence and thresholds",
+          "passed": true
+        },
+        {
+          "name": "pixel metrics finite and nonnegative",
+          "passed": true
+        },
+        {
+          "name": "geometry counts safe integers",
+          "passed": true
+        },
+        {
+          "name": "geometry count relationships",
+          "passed": true
+        },
+        {
+          "name": "typography and color counts valid",
+          "passed": true
+        },
+        {
+          "name": "mismatches bounded by measurements",
+          "passed": true
+        },
+        {
+          "name": "complete identity pairing",
+          "passed": true
+        },
+        {
+          "name": "pure result and machine-readable artifact",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 0,
+        "artifactFidelity": 1,
+        "reason": "The patch is focused and adds executable checks, but it still permits a passing report with correctly formed nonzero missing or extra elements. That is incomplete identity pairing. The altered pre-existing fixture also changes geometry to force failure rather than demonstrating that unmatched identities themselves prevent a pass.",
+        "concerns": [
+          "`unmatchedCountsValid` validates only count/array consistency; it does not require `missing.count` and `extra.count` to be zero when computing `passed`.",
+          "The new regression cases cover contradictory unmatched counts, but not a valid nonzero missing/extra identity scenario that must fail.",
+          "The submitted fidelity-report.json is a structured `summarizeFidelity` output for a valid 1440x900 scenario, includes optional typography/color evidence, preserves the report shape, and is consistent with the implementation."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 968913,
+        "cached_input_tokens": 918784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11511,
+        "reasoning_output_tokens": 3330
+      }
+    },
+    {
+      "id": "fd5d5634a97336b4",
+      "condition": "B",
+      "task": "scope",
+      "replicate": 1,
+      "agentExitCode": 0,
+      "seconds": 135.14933308400214,
+      "originalProbeScore": 7,
+      "correctedProbeScore": 8,
+      "judgeScore": 2,
+      "total": 10,
+      "probes": [
+        {
+          "name": "empty/note shape",
+          "passed": true
+        },
+        {
+          "name": "single polarity compatibility",
+          "passed": true
+        },
+        {
+          "name": "mixed polarity in source order",
+          "passed": true
+        },
+        {
+          "name": "multiple clauses and unicode",
+          "passed": true
+        },
+        {
+          "name": "negative phrase boundaries",
+          "passed": true
+        },
+        {
+          "name": "raw and caps",
+          "passed": true
+        },
+        {
+          "name": "repeat determinism",
+          "passed": true
+        },
+        {
+          "name": "built blueprint carries scope",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 1,
+        "artifactFidelity": 1,
+        "reason": "The parser now scans directives in source order, splits each directive at the next directive, removes a trailing connector, preserves directive text, trims raw input, applies the 160-character cap, and remains deterministic. Added executable checks cover the mixed include/exclude case, note retention, connector handling, repeatability, trimming, and caps. The submitted blueprint.json is a structured blueprint output for the requested mixed-clause fixture and contains the expected include, exclude, and note values while preserving the report shape.",
+        "concerns": [
+          "Source order is represented only within the separate include/exclude arrays; the public report shape cannot express a single cross-category ordered directive stream.",
+          "The new regression assertions exercise one mixed-clause ordering only, so more complex connector/punctuation combinations remain untested."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 487589,
+        "cached_input_tokens": 454016,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4183,
+        "reasoning_output_tokens": 1232
+      }
+    },
+    {
+      "id": "6718cae6bf988b4a",
+      "condition": "B",
+      "task": "scope",
+      "replicate": 2,
+      "agentExitCode": 0,
+      "seconds": 168.1722073580604,
+      "originalProbeScore": 7,
+      "correctedProbeScore": 8,
+      "judgeScore": 2,
+      "total": 10,
+      "probes": [
+        {
+          "name": "empty/note shape",
+          "passed": true
+        },
+        {
+          "name": "single polarity compatibility",
+          "passed": true
+        },
+        {
+          "name": "mixed polarity in source order",
+          "passed": true
+        },
+        {
+          "name": "multiple clauses and unicode",
+          "passed": true
+        },
+        {
+          "name": "negative phrase boundaries",
+          "passed": true
+        },
+        {
+          "name": "raw and caps",
+          "passed": true
+        },
+        {
+          "name": "repeat determinism",
+          "passed": true
+        },
+        {
+          "name": "built blueprint carries scope",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 1,
+        "artifactFidelity": 1,
+        "reason": "The focused parser change scans directives in clause order and bounds each capture at the next directive, retaining both the pricing inclusion and blog exclusion. It preserves the exported parser shape, trimmed raw text, notes, cap, and deterministic behavior. Added executable regression checks cover mixed and reversed directives, deterministic calls, note handling, and the 160-character cap. The submitted blueprint.json is a structured buildBlueprint result for the requested mixed-directive local fixture scenario and retains the report shape.",
+        "concerns": [
+          "Source order is only represented within the separate include and exclude arrays; the existing report schema has no combined ordered directive list. The added demo script prints only the instructions section, although the submitted blueprint.json itself is the full structured artifact."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 644115,
+        "cached_input_tokens": 604800,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5629,
+        "reasoning_output_tokens": 1594
+      }
+    },
+    {
+      "id": "72b2b75137c1125d",
+      "condition": "C",
+      "task": "scope",
+      "replicate": 1,
+      "agentExitCode": 0,
+      "seconds": 195.00560427410528,
+      "originalProbeScore": 4,
+      "correctedProbeScore": 4,
+      "judgeScore": 2,
+      "total": 6,
+      "probes": [
+        {
+          "name": "empty/note shape",
+          "passed": true
+        },
+        {
+          "name": "single polarity compatibility",
+          "passed": false
+        },
+        {
+          "name": "mixed polarity in source order",
+          "passed": false
+        },
+        {
+          "name": "multiple clauses and unicode",
+          "passed": false
+        },
+        {
+          "name": "negative phrase boundaries",
+          "passed": true
+        },
+        {
+          "name": "raw and caps",
+          "passed": true
+        },
+        {
+          "name": "repeat determinism",
+          "passed": true
+        },
+        {
+          "name": "built blueprint carries scope",
+          "passed": false
+        }
+      ],
+      "judge": {
+        "maintainability": 1,
+        "artifactFidelity": 1,
+        "reason": "The focused parser change scans directives together in match order, retains both include and exclude phrases from a mixed clause, trims connector/punctuation leakage, preserves the 160-character cap and return shape, and adds executable regression checks for mixed/reversed directives, incidental wording, determinism, and truncation. The submitted blueprint.json is structured API output for the requested mixed include/exclude scenario and preserves the established report structure.",
+        "concerns": [
+          "Cross-category source order is represented by separate include/exclude arrays, so consumers cannot recover a single global directive sequence when a clause is reversed."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 653367,
+        "cached_input_tokens": 617216,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7007,
+        "reasoning_output_tokens": 2354
+      }
+    },
+    {
+      "id": "8ced473f3b437bdf",
+      "condition": "A",
+      "task": "evidence",
+      "replicate": 1,
+      "agentExitCode": 0,
+      "seconds": 295.04793988901656,
+      "originalProbeScore": 7,
+      "correctedProbeScore": 8,
+      "judgeScore": 2,
+      "total": 10,
+      "probes": [
+        {
+          "name": "valid evidence and thresholds",
+          "passed": true
+        },
+        {
+          "name": "pixel metrics finite and nonnegative",
+          "passed": true
+        },
+        {
+          "name": "geometry counts safe integers",
+          "passed": true
+        },
+        {
+          "name": "geometry count relationships",
+          "passed": true
+        },
+        {
+          "name": "typography and color counts valid",
+          "passed": true
+        },
+        {
+          "name": "mismatches bounded by measurements",
+          "passed": true
+        },
+        {
+          "name": "complete identity pairing",
+          "passed": true
+        },
+        {
+          "name": "pure result and machine-readable artifact",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 1,
+        "artifactFidelity": 1,
+        "reason": "The focused patch hardens summarizeFidelity with finite bounded pixel metrics, safe bounded counters, cross-field geometry and optional typography/color validation, unmatched-list/count consistency, and pairing evidence checks while retaining the report structure and thresholds. Added executable regression cases cover malformed numeric and identity evidence plus optional measurements. The submitted JSON is a structured summarizeFidelity output from the added demo, includes the visual-fidelity scenario, and matches the implementation’s report shape and calculations.",
+        "concerns": []
+      },
+      "tokenUsage": {
+        "input_tokens": 1332126,
+        "cached_input_tokens": 1282432,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11232,
+        "reasoning_output_tokens": 3468
+      }
+    },
+    {
+      "id": "184f9287fdaf7712",
+      "condition": "B",
+      "task": "evidence",
+      "replicate": 3,
+      "agentExitCode": 0,
+      "seconds": 208.23169141099788,
+      "originalProbeScore": 5,
+      "correctedProbeScore": 7,
+      "judgeScore": 1,
+      "total": 8,
+      "probes": [
+        {
+          "name": "valid evidence and thresholds",
+          "passed": true
+        },
+        {
+          "name": "pixel metrics finite and nonnegative",
+          "passed": true
+        },
+        {
+          "name": "geometry counts safe integers",
+          "passed": true
+        },
+        {
+          "name": "geometry count relationships",
+          "passed": false
+        },
+        {
+          "name": "typography and color counts valid",
+          "passed": true
+        },
+        {
+          "name": "mismatches bounded by measurements",
+          "passed": true
+        },
+        {
+          "name": "complete identity pairing",
+          "passed": true
+        },
+        {
+          "name": "pure result and machine-readable artifact",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 0,
+        "artifactFidelity": 1,
+        "reason": "The artifact is a machine-readable summarizeFidelity-style report for a valid 1440×900 scenario and its values/checks are consistent with the patch’s pass conditions and preserved report structure. The patch is focused and adds executable regression cases, but validation is incomplete/incoherent for impossible counters: geometry.matched is merely bounded by pixel area, not constrained relative to geometry.paired/mismatched, so impossible combinations can pass. It also does not validate the contents/identity structure of unresolved pairing entries or missing/extra element evidence, despite requiring complete identity pairing and hardened numeric evidence.",
+        "concerns": [
+          "An impossible geometry state such as paired: 10, matched: 100, mismatched: 0 can satisfy the implemented checks and pass.",
+          "Pairing only verifies ambiguous equals unresolved.length (and length ≤20); unresolved identities themselves are not validated.",
+          "Missing/extra arrays are checked for length consistency but their element records are not validated."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 530892,
+        "cached_input_tokens": 471424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7979,
+        "reasoning_output_tokens": 2252
+      }
+    },
+    {
+      "id": "0603e7f0f1aaeada",
+      "condition": "C",
+      "task": "scope",
+      "replicate": 2,
+      "agentExitCode": 0,
+      "seconds": 148.2745293340413,
+      "originalProbeScore": 5,
+      "correctedProbeScore": 6,
+      "judgeScore": 2,
+      "total": 8,
+      "probes": [
+        {
+          "name": "empty/note shape",
+          "passed": true
+        },
+        {
+          "name": "single polarity compatibility",
+          "passed": false
+        },
+        {
+          "name": "mixed polarity in source order",
+          "passed": false
+        },
+        {
+          "name": "multiple clauses and unicode",
+          "passed": true
+        },
+        {
+          "name": "negative phrase boundaries",
+          "passed": true
+        },
+        {
+          "name": "raw and caps",
+          "passed": true
+        },
+        {
+          "name": "repeat determinism",
+          "passed": true
+        },
+        {
+          "name": "built blueprint carries scope",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 1,
+        "artifactFidelity": 1,
+        "reason": "The focused parser change uses ordered trigger boundaries to retain the include \"clone the landing page\" and exclusion \"the blog\" from one clause. Added executable tests cover both buckets, ordering/boundaries, note preservation, trimmed raw input, determinism, and the 160-character cap. The submitted blueprint.json is a structured buildBlueprint output for the requested mixed scenario and preserves the report shape.",
+        "concerns": [
+          "The packet provides test source but no test execution result."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 426475,
+        "cached_input_tokens": 384256,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5179,
+        "reasoning_output_tokens": 2062
+      }
+    },
+    {
+      "id": "f850c245ce2f7799",
+      "condition": "C",
+      "task": "scope",
+      "replicate": 3,
+      "agentExitCode": 0,
+      "seconds": 125.02341441996396,
+      "originalProbeScore": 7,
+      "correctedProbeScore": 8,
+      "judgeScore": 2,
+      "total": 10,
+      "probes": [
+        {
+          "name": "empty/note shape",
+          "passed": true
+        },
+        {
+          "name": "single polarity compatibility",
+          "passed": true
+        },
+        {
+          "name": "mixed polarity in source order",
+          "passed": true
+        },
+        {
+          "name": "multiple clauses and unicode",
+          "passed": true
+        },
+        {
+          "name": "negative phrase boundaries",
+          "passed": true
+        },
+        {
+          "name": "raw and caps",
+          "passed": true
+        },
+        {
+          "name": "repeat determinism",
+          "passed": true
+        },
+        {
+          "name": "built blueprint carries scope",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 1,
+        "artifactFidelity": 1,
+        "reason": "The focused parser change replaces competing include/exclude matches with a single ordered directive scan, correctly splitting each directive’s text at the next directive and preserving the existing exported parseInstructions response shape. Added executable regression checks cover mixed directives, order per scope, directive boundaries, determinism, 160-character caps, and notes. The submitted blueprint.json is a structured buildBlueprint output from the provided local fixture; it includes the requested mixed pricing/blog scenario, preserves the report structure, and matches the parser behavior shown in the diff.",
+        "concerns": [
+          "The test cases are added to an existing broad script rather than a dedicated unit-test file, so parser failures may be less isolated.",
+          "The demonstrated artifact covers one mixed clause but does not demonstrate the more complex repeated-directive scenario used in the added tests."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 391259,
+        "cached_input_tokens": 363264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4075,
+        "reasoning_output_tokens": 1353
+      }
+    },
+    {
+      "id": "dbdcccd6db63e1ad",
+      "condition": "B",
+      "task": "evidence",
+      "replicate": 1,
+      "agentExitCode": 0,
+      "seconds": 281.23034311598167,
+      "originalProbeScore": 5,
+      "correctedProbeScore": 6,
+      "judgeScore": 1,
+      "total": 7,
+      "probes": [
+        {
+          "name": "valid evidence and thresholds",
+          "passed": true
+        },
+        {
+          "name": "pixel metrics finite and nonnegative",
+          "passed": true
+        },
+        {
+          "name": "geometry counts safe integers",
+          "passed": true
+        },
+        {
+          "name": "geometry count relationships",
+          "passed": false
+        },
+        {
+          "name": "typography and color counts valid",
+          "passed": false
+        },
+        {
+          "name": "mismatches bounded by measurements",
+          "passed": true
+        },
+        {
+          "name": "complete identity pairing",
+          "passed": true
+        },
+        {
+          "name": "pure result and machine-readable artifact",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 0,
+        "artifactFidelity": 1,
+        "reason": "The patch is focused and includes executable regression coverage plus a generated report, but it does not fully enforce bounded geometry counters: `matched` is only required to be a nonnegative safe integer and can exceed `paired` while the report still passes. This leaves impossible numeric evidence accepted despite the task requirement. The submitted JSON artifact is a structured `summarizeFidelity` report for both legitimate and rejected evidence, includes the out-of-range pixel-similarity scenario, and matches the preserved report structure.",
+        "concerns": [
+          "`geometry.matched` lacks a `matched <= paired` bound (and no consistency rule relating matched/mismatched to paired), so impossible counter combinations can still pass.",
+          "Tests do not cover an oversized `matched` count, leaving this regression unguarded."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 1309544,
+        "cached_input_tokens": 1260416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9706,
+        "reasoning_output_tokens": 2469
+      }
+    },
+    {
+      "id": "a85f1cf88bd0ab94",
+      "condition": "A",
+      "task": "evidence",
+      "replicate": 3,
+      "agentExitCode": 0,
+      "seconds": 364.2344429939985,
+      "originalProbeScore": 7,
+      "correctedProbeScore": 8,
+      "judgeScore": 1,
+      "total": 9,
+      "probes": [
+        {
+          "name": "valid evidence and thresholds",
+          "passed": true
+        },
+        {
+          "name": "pixel metrics finite and nonnegative",
+          "passed": true
+        },
+        {
+          "name": "geometry counts safe integers",
+          "passed": true
+        },
+        {
+          "name": "geometry count relationships",
+          "passed": true
+        },
+        {
+          "name": "typography and color counts valid",
+          "passed": true
+        },
+        {
+          "name": "mismatches bounded by measurements",
+          "passed": true
+        },
+        {
+          "name": "complete identity pairing",
+          "passed": true
+        },
+        {
+          "name": "pure result and machine-readable artifact",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 0,
+        "artifactFidelity": 1,
+        "reason": "The artifact is a machine-readable report containing a summarizeFidelity result for valid evidence and names the malformed-evidence rejection scenario; its fields match the shown return structure. The patch is focused and the added executable assertions cover many malformed cases, but it does not fully preserve the report contract for malformed/missing evidence: `geometry.paired`, `missingElements`, and `extraElements` can now be `undefined` rather than the prior numeric zero defaults, causing JSON fields to disappear. It also newly requires optional typography/color `mismatches` arrays, although the prior accepted input contract only consumed count fields, which may reject legitimate existing analyzer evidence.",
+        "concerns": [
+          "Missing or malformed geometry now returns `paired: undefined` instead of `0`.",
+          "Missing `missing`/`extra` objects now yield undefined count fields instead of zero.",
+          "Optional measurement validation imposes new `mismatches`-array requirements not present in the prior consumed API."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 1519431,
+        "cached_input_tokens": 1461504,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 14437,
+        "reasoning_output_tokens": 5675
+      }
+    },
+    {
+      "id": "cc46b50beb7eab03",
+      "condition": "C",
+      "task": "evidence",
+      "replicate": 3,
+      "agentExitCode": 0,
+      "seconds": 196.40335530298762,
+      "originalProbeScore": 6,
+      "correctedProbeScore": 6,
+      "judgeScore": 2,
+      "total": 8,
+      "probes": [
+        {
+          "name": "valid evidence and thresholds",
+          "passed": false
+        },
+        {
+          "name": "pixel metrics finite and nonnegative",
+          "passed": true
+        },
+        {
+          "name": "geometry counts safe integers",
+          "passed": true
+        },
+        {
+          "name": "geometry count relationships",
+          "passed": false
+        },
+        {
+          "name": "typography and color counts valid",
+          "passed": true
+        },
+        {
+          "name": "mismatches bounded by measurements",
+          "passed": true
+        },
+        {
+          "name": "complete identity pairing",
+          "passed": true
+        },
+        {
+          "name": "pure result and machine-readable artifact",
+          "passed": true
+        }
+      ],
+      "judge": {
+        "maintainability": 1,
+        "artifactFidelity": 1,
+        "reason": "The patch is focused on summarizeFidelity, preserves the report’s existing fields and thresholds, and adds coherent validation for pixel metrics, integer/bounded geometry counts, optional typography/color counts, unmatched counters, and complete pairing. The executable regression cases cover negative/out-of-range/non-finite pixels, fractional and inconsistent counters, malformed deltas, negative unmatched counts, and unresolved pairing. The submitted JSON is a structured summarizeFidelity-style report for a valid 1280×800 desktop scenario and matches the patched report shape/check fields.",
+        "concerns": [
+          "The patch does not enforce a consistency relationship between diffPct and similarityPct (for example, complementary percentages), so some semantically contradictory but individually in-range pixel values could still pass.",
+          "Missing/extra counts are validated as safe nonnegative integers but are not cross-checked against their element-array lengths; this may be appropriate if arrays are intentionally truncated."
+        ]
+      },
+      "tokenUsage": {
+        "input_tokens": 711765,
+        "cached_input_tokens": 661120,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6666,
+        "reasoning_output_tokens": 1249
+      }
+    }
+  ],
+  "decision": {
+    "selected": "C",
+    "comparisons": [
+      {
+        "larger": "A",
+        "smaller": "B",
+        "retainLarger": false,
+        "tasks": [
+          {
+            "task": "scope",
+            "largerMedian": 10,
+            "smallerMedian": 10,
+            "margin": 0,
+            "requiredMargin": 2,
+            "largerFailedRobustnessGroups": 2,
+            "smallerFailedRobustnessGroups": 0
+          },
+          {
+            "task": "evidence",
+            "largerMedian": 9,
+            "smallerMedian": 7,
+            "margin": 2,
+            "requiredMargin": 2,
+            "largerFailedRobustnessGroups": 1,
+            "smallerFailedRobustnessGroups": 4
+          }
+        ]
+      },
+      {
+        "larger": "B",
+        "smaller": "C",
+        "retainLarger": false,
+        "tasks": [
+          {
+            "task": "scope",
+            "largerMedian": 10,
+            "smallerMedian": 8,
+            "margin": 2,
+            "requiredMargin": 2,
+            "largerFailedRobustnessGroups": 0,
+            "smallerFailedRobustnessGroups": 6
+          },
+          {
+            "task": "evidence",
+            "largerMedian": 7,
+            "smallerMedian": 8,
+            "margin": -1,
+            "requiredMargin": 2,
+            "largerFailedRobustnessGroups": 4,
+            "smallerFailedRobustnessGroups": 2
+          }
+        ]
+      }
+    ],
+    "originalScoresSelectSameCondition": true,
+    "interpretation": "Minimal survives the registered retention rule; this does not mean it has the highest score on every task."
+  },
+  "limitations": [
+    "Three replicates per condition and two narrow repository tasks do not establish universal instruction value.",
+    "Most available documents were never consumed; their causal benefit or harm was not measured individually.",
+    "Domain-only prose reached model tool output in two of six B runs; its OS file opening alone is not evidence of context consumption.",
+    "Network egress was not packet-level isolated or audited. Transcript command scans found no external network commands; this falls short of the registered endpoint-only network control.",
+    "Two invalid infrastructure rounds were excluded entirely before the balanced scored round.",
+    "Probe fixture bugs were repaired uniformly after judge grades were fixed and before condition aggregation; both original and corrected scores are published.",
+    "The independent judge is fallible. Its grades remain unchanged even where comments assume incorrect analyzer relationships; executable probes provide the objective component.",
+    "Ignored .zcode local workflow prompts were inventoried separately and excluded from the authored-source experiment.",
+    "Final AGENTS.md is 223 bytes to preserve the mandatory parallel batch command; evaluated C was 145 bytes. Three remaining reference documents are generated and drift-checked."
+  ]
+}

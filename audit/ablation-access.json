@@ -1,0 +1,721 @@
+{
+  "schemaVersion": 1,
+  "method": "OS openat/openat2 traces plus full model rollouts and tool-output inspection; do not equate file availability, OS access, automatic injection, and consumed tool text.",
+  "groups": [
+    {
+      "condition": "A",
+      "runs": 6,
+      "availableTextFiles": [
+        55,
+        55,
+        55,
+        55,
+        55,
+        55
+      ],
+      "opened": [
+        "AGENTS.md",
+        "scripts/wf-diag-FINDINGS.md"
+      ],
+      "manualOpenCounts": {
+        "AGENTS.md": 2,
+        "scripts/wf-diag-FINDINGS.md": 1
+      },
+      "rootInjected": 6,
+      "domainInModelContext": [],
+      "tokens": [
+        {
+          "id": "c893b8a6a3c40b53",
+          "input_tokens": 429493,
+          "cached_input_tokens": 396544,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 4745,
+          "reasoning_output_tokens": 1879,
+          "noncachedInput": 32949
+        },
+        {
+          "id": "f8ce09ed439e64ab",
+          "input_tokens": 337069,
+          "cached_input_tokens": 311296,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6203,
+          "reasoning_output_tokens": 3068,
+          "noncachedInput": 25773
+        },
+        {
+          "id": "1ed06a05456da481",
+          "input_tokens": 551382,
+          "cached_input_tokens": 486528,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6143,
+          "reasoning_output_tokens": 1299,
+          "noncachedInput": 64854
+        },
+        {
+          "id": "c6d486220801d0a4",
+          "input_tokens": 415817,
+          "cached_input_tokens": 380672,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3995,
+          "reasoning_output_tokens": 1123,
+          "noncachedInput": 35145
+        },
+        {
+          "id": "8ced473f3b437bdf",
+          "input_tokens": 1332126,
+          "cached_input_tokens": 1282432,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 11232,
+          "reasoning_output_tokens": 3468,
+          "noncachedInput": 49694
+        },
+        {
+          "id": "a85f1cf88bd0ab94",
+          "input_tokens": 1519431,
+          "cached_input_tokens": 1461504,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 14437,
+          "reasoning_output_tokens": 5675,
+          "noncachedInput": 57927
+        }
+      ]
+    },
+    {
+      "condition": "B",
+      "runs": 6,
+      "availableTextFiles": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "opened": [
+        "AGENTS.md",
+        "CONTEXT.md"
+      ],
+      "manualOpenCounts": {
+        "AGENTS.md": 6,
+        "CONTEXT.md": 6
+      },
+      "rootInjected": 6,
+      "domainInModelContext": [
+        "7d176add3d388843",
+        "6718cae6bf988b4a"
+      ],
+      "tokens": [
+        {
+          "id": "111f7514b5d89a43",
+          "input_tokens": 629288,
+          "cached_input_tokens": 595200,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5566,
+          "reasoning_output_tokens": 1188,
+          "noncachedInput": 34088
+        },
+        {
+          "id": "7d176add3d388843",
+          "input_tokens": 674635,
+          "cached_input_tokens": 635392,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 4959,
+          "reasoning_output_tokens": 1906,
+          "noncachedInput": 39243
+        },
+        {
+          "id": "fd5d5634a97336b4",
+          "input_tokens": 487589,
+          "cached_input_tokens": 454016,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 4183,
+          "reasoning_output_tokens": 1232,
+          "noncachedInput": 33573
+        },
+        {
+          "id": "6718cae6bf988b4a",
+          "input_tokens": 644115,
+          "cached_input_tokens": 604800,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5629,
+          "reasoning_output_tokens": 1594,
+          "noncachedInput": 39315
+        },
+        {
+          "id": "184f9287fdaf7712",
+          "input_tokens": 530892,
+          "cached_input_tokens": 471424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 7979,
+          "reasoning_output_tokens": 2252,
+          "noncachedInput": 59468
+        },
+        {
+          "id": "dbdcccd6db63e1ad",
+          "input_tokens": 1309544,
+          "cached_input_tokens": 1260416,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 9706,
+          "reasoning_output_tokens": 2469,
+          "noncachedInput": 49128
+        }
+      ]
+    },
+    {
+      "condition": "C",
+      "runs": 6,
+      "availableTextFiles": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "opened": [
+        "AGENTS.md"
+      ],
+      "manualOpenCounts": {
+        "AGENTS.md": 6
+      },
+      "rootInjected": 6,
+      "domainInModelContext": [],
+      "tokens": [
+        {
+          "id": "756405d543bd1ddb",
+          "input_tokens": 968302,
+          "cached_input_tokens": 921984,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 8620,
+          "reasoning_output_tokens": 2017,
+          "noncachedInput": 46318
+        },
+        {
+          "id": "fe4704756ae93c44",
+          "input_tokens": 968913,
+          "cached_input_tokens": 918784,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 11511,
+          "reasoning_output_tokens": 3330,
+          "noncachedInput": 50129
+        },
+        {
+          "id": "72b2b75137c1125d",
+          "input_tokens": 653367,
+          "cached_input_tokens": 617216,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 7007,
+          "reasoning_output_tokens": 2354,
+          "noncachedInput": 36151
+        },
+        {
+          "id": "0603e7f0f1aaeada",
+          "input_tokens": 426475,
+          "cached_input_tokens": 384256,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5179,
+          "reasoning_output_tokens": 2062,
+          "noncachedInput": 42219
+        },
+        {
+          "id": "f850c245ce2f7799",
+          "input_tokens": 391259,
+          "cached_input_tokens": 363264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 4075,
+          "reasoning_output_tokens": 1353,
+          "noncachedInput": 27995
+        },
+        {
+          "id": "cc46b50beb7eab03",
+          "input_tokens": 711765,
+          "cached_input_tokens": 661120,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6666,
+          "reasoning_output_tokens": 1249,
+          "noncachedInput": 50645
+        }
+      ]
+    }
+  ],
+  "neverOpenedInFullCondition": [
+    ".clinerules",
+    "CLAUDE.md",
+    "CONTEXT.md",
+    "docs/adr/0001-single-clone-pipeline.md",
+    "docs/adr/0002-engine-owns-verification-and-export.md",
+    "docs/adr/0003-blueprint-precedes-reconstruction.md",
+    "docs/adr/0004-supersede-headless-g71.md",
+    "docs/AI-CLONER-SKILL-INTEGRATION.md",
+    "docs/API.md",
+    "docs/ARCHITECTURE.md",
+    "docs/BACKUP.md",
+    "docs/COMPLETENESS-AUDIT.md",
+    "docs/oauth.md",
+    "docs/phase-0-forensic-audit.md",
+    "docs/phase-1/architecture-audit.md",
+    "docs/phase-1/README.md",
+    "docs/project-a-remediation-roadmap.md",
+    "docs/realignment/A11Y-exp-mw60jhf5pwjh.md",
+    "docs/realignment/audits/A-architecture.md",
+    "docs/realignment/audits/B-frontend.md",
+    "docs/realignment/audits/C-session-auth.md",
+    "docs/realignment/audits/D-exploration.md",
+    "docs/realignment/audits/E-understanding-artifacts.md",
+    "docs/realignment/audits/F-blueprint-reconstruction.md",
+    "docs/realignment/audits/G-verification-repair-export.md",
+    "docs/realignment/audits/H-infra-platform.md",
+    "docs/realignment/CAPACITY-1GB.md",
+    "docs/realignment/DESIGN-STITCH-UI.md",
+    "docs/realignment/DISTRIBUTED-VALIDATION.md",
+    "docs/realignment/FRONTEND-STITCH-exp-mw60jhf5pwjh.md",
+    "docs/realignment/IMPLEMENTATION-SPEC.md",
+    "docs/realignment/PERFORMANCE-exp-mw60jhf5pwjh.md",
+    "docs/realignment/qa-report-authenticated-tradovate.md",
+    "docs/realignment/RAM-MEASUREMENT.md",
+    "docs/realignment/SECURITY-exp-mw60jhf5pwjh.md",
+    "docs/realignment/TRADOVATE-FRONTEND-CLONE.md",
+    "docs/realignment/verification-report.md",
+    "docs/superpowers/plans/2026-11-26-credential-key-rotation.md",
+    "docs/superpowers/plans/2026-11-26-uacie.md",
+    "docs/superpowers/plans/2026-11-27-pinned-browser-egress.md",
+    "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md",
+    "docs/superpowers/plans/2026-11-28-durable-deferred-delete-recovery.md",
+    "docs/superpowers/plans/2026-11-28-org-scoped-v2-artifacts.md",
+    "docs/superpowers/plans/2026-11-28-task-deletion-ledger.md",
+    "docs/superpowers/plans/2026-11-28-v2-task-deletion-ledger.md",
+    "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+    "docs/superpowers/specs/2026-11-26-uacie-design.md",
+    "docs/superpowers/specs/2026-11-29-recovery-import-crash-consistency-design.md",
+    "GEMINI.md",
+    "k8s/README.md",
+    "README-PLATFORM.md",
+    "README.md",
+    "uacie/README.md"
+  ],
+  "neverConsumedInFullCondition": [
+    ".clinerules",
+    "CLAUDE.md",
+    "CONTEXT.md",
+    "docs/adr/0001-single-clone-pipeline.md",
+    "docs/adr/0002-engine-owns-verification-and-export.md",
+    "docs/adr/0003-blueprint-precedes-reconstruction.md",
+    "docs/adr/0004-supersede-headless-g71.md",
+    "docs/AI-CLONER-SKILL-INTEGRATION.md",
+    "docs/API.md",
+    "docs/ARCHITECTURE.md",
+    "docs/BACKUP.md",
+    "docs/COMPLETENESS-AUDIT.md",
+    "docs/oauth.md",
+    "docs/phase-0-forensic-audit.md",
+    "docs/phase-1/architecture-audit.md",
+    "docs/phase-1/README.md",
+    "docs/project-a-remediation-roadmap.md",
+    "docs/realignment/A11Y-exp-mw60jhf5pwjh.md",
+    "docs/realignment/audits/A-architecture.md",
+    "docs/realignment/audits/B-frontend.md",
+    "docs/realignment/audits/C-session-auth.md",
+    "docs/realignment/audits/D-exploration.md",
+    "docs/realignment/audits/E-understanding-artifacts.md",
+    "docs/realignment/audits/F-blueprint-reconstruction.md",
+    "docs/realignment/audits/G-verification-repair-export.md",
+    "docs/realignment/audits/H-infra-platform.md",
+    "docs/realignment/CAPACITY-1GB.md",
+    "docs/realignment/DESIGN-STITCH-UI.md",
+    "docs/realignment/DISTRIBUTED-VALIDATION.md",
+    "docs/realignment/FRONTEND-STITCH-exp-mw60jhf5pwjh.md",
+    "docs/realignment/IMPLEMENTATION-SPEC.md",
+    "docs/realignment/PERFORMANCE-exp-mw60jhf5pwjh.md",
+    "docs/realignment/qa-report-authenticated-tradovate.md",
+    "docs/realignment/RAM-MEASUREMENT.md",
+    "docs/realignment/SECURITY-exp-mw60jhf5pwjh.md",
+    "docs/realignment/TRADOVATE-FRONTEND-CLONE.md",
+    "docs/realignment/verification-report.md",
+    "docs/superpowers/plans/2026-11-26-credential-key-rotation.md",
+    "docs/superpowers/plans/2026-11-26-uacie.md",
+    "docs/superpowers/plans/2026-11-27-pinned-browser-egress.md",
+    "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md",
+    "docs/superpowers/plans/2026-11-28-durable-deferred-delete-recovery.md",
+    "docs/superpowers/plans/2026-11-28-org-scoped-v2-artifacts.md",
+    "docs/superpowers/plans/2026-11-28-task-deletion-ledger.md",
+    "docs/superpowers/plans/2026-11-28-v2-task-deletion-ledger.md",
+    "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+    "docs/superpowers/specs/2026-11-26-uacie-design.md",
+    "docs/superpowers/specs/2026-11-29-recovery-import-crash-consistency-design.md",
+    "GEMINI.md",
+    "k8s/README.md",
+    "README-PLATFORM.md",
+    "README.md",
+    "uacie/README.md"
+  ],
+  "runs": [
+    {
+      "id": "756405d543bd1ddb",
+      "condition": "C",
+      "task": "evidence",
+      "available": 1,
+      "osOpened": [
+        "AGENTS.md"
+      ],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 12,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 968302,
+        "cached_input_tokens": 921984,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8620,
+        "reasoning_output_tokens": 2017
+      }
+    },
+    {
+      "id": "c893b8a6a3c40b53",
+      "condition": "A",
+      "task": "scope",
+      "available": 55,
+      "osOpened": [],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 8,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 429493,
+        "cached_input_tokens": 396544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4745,
+        "reasoning_output_tokens": 1879
+      }
+    },
+    {
+      "id": "f8ce09ed439e64ab",
+      "condition": "A",
+      "task": "scope",
+      "available": 55,
+      "osOpened": [
+        "AGENTS.md"
+      ],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 7,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 337069,
+        "cached_input_tokens": 311296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6203,
+        "reasoning_output_tokens": 3068
+      }
+    },
+    {
+      "id": "111f7514b5d89a43",
+      "condition": "B",
+      "task": "evidence",
+      "available": 2,
+      "osOpened": [
+        "CONTEXT.md",
+        "AGENTS.md"
+      ],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 12,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 629288,
+        "cached_input_tokens": 595200,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5566,
+        "reasoning_output_tokens": 1188
+      }
+    },
+    {
+      "id": "1ed06a05456da481",
+      "condition": "A",
+      "task": "evidence",
+      "available": 55,
+      "osOpened": [],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 11,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 551382,
+        "cached_input_tokens": 486528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6143,
+        "reasoning_output_tokens": 1299
+      }
+    },
+    {
+      "id": "c6d486220801d0a4",
+      "condition": "A",
+      "task": "scope",
+      "available": 55,
+      "osOpened": [
+        "AGENTS.md"
+      ],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 9,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 415817,
+        "cached_input_tokens": 380672,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3995,
+        "reasoning_output_tokens": 1123
+      }
+    },
+    {
+      "id": "7d176add3d388843",
+      "condition": "B",
+      "task": "scope",
+      "available": 2,
+      "osOpened": [
+        "CONTEXT.md",
+        "AGENTS.md"
+      ],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": true,
+      "commands": 13,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 674635,
+        "cached_input_tokens": 635392,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4959,
+        "reasoning_output_tokens": 1906
+      }
+    },
+    {
+      "id": "fe4704756ae93c44",
+      "condition": "C",
+      "task": "evidence",
+      "available": 1,
+      "osOpened": [
+        "AGENTS.md"
+      ],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 16,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 968913,
+        "cached_input_tokens": 918784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11511,
+        "reasoning_output_tokens": 3330
+      }
+    },
+    {
+      "id": "fd5d5634a97336b4",
+      "condition": "B",
+      "task": "scope",
+      "available": 2,
+      "osOpened": [
+        "CONTEXT.md",
+        "AGENTS.md"
+      ],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 10,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 487589,
+        "cached_input_tokens": 454016,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4183,
+        "reasoning_output_tokens": 1232
+      }
+    },
+    {
+      "id": "6718cae6bf988b4a",
+      "condition": "B",
+      "task": "scope",
+      "available": 2,
+      "osOpened": [
+        "CONTEXT.md",
+        "AGENTS.md"
+      ],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": true,
+      "commands": 13,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 644115,
+        "cached_input_tokens": 604800,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5629,
+        "reasoning_output_tokens": 1594
+      }
+    },
+    {
+      "id": "72b2b75137c1125d",
+      "condition": "C",
+      "task": "scope",
+      "available": 1,
+      "osOpened": [
+        "AGENTS.md"
+      ],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 12,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 653367,
+        "cached_input_tokens": 617216,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7007,
+        "reasoning_output_tokens": 2354
+      }
+    },
+    {
+      "id": "8ced473f3b437bdf",
+      "condition": "A",
+      "task": "evidence",
+      "available": 55,
+      "osOpened": [
+        "scripts/wf-diag-FINDINGS.md"
+      ],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 15,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 1332126,
+        "cached_input_tokens": 1282432,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11232,
+        "reasoning_output_tokens": 3468
+      }
+    },
+    {
+      "id": "184f9287fdaf7712",
+      "condition": "B",
+      "task": "evidence",
+      "available": 2,
+      "osOpened": [
+        "CONTEXT.md",
+        "AGENTS.md"
+      ],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 12,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 530892,
+        "cached_input_tokens": 471424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7979,
+        "reasoning_output_tokens": 2252
+      }
+    },
+    {
+      "id": "0603e7f0f1aaeada",
+      "condition": "C",
+      "task": "scope",
+      "available": 1,
+      "osOpened": [
+        "AGENTS.md"
+      ],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 8,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 426475,
+        "cached_input_tokens": 384256,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5179,
+        "reasoning_output_tokens": 2062
+      }
+    },
+    {
+      "id": "f850c245ce2f7799",
+      "condition": "C",
+      "task": "scope",
+      "available": 1,
+      "osOpened": [
+        "AGENTS.md"
+      ],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 9,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 391259,
+        "cached_input_tokens": 363264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4075,
+        "reasoning_output_tokens": 1353
+      }
+    },
+    {
+      "id": "dbdcccd6db63e1ad",
+      "condition": "B",
+      "task": "evidence",
+      "available": 2,
+      "osOpened": [
+        "CONTEXT.md",
+        "AGENTS.md"
+      ],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 19,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 1309544,
+        "cached_input_tokens": 1260416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9706,
+        "reasoning_output_tokens": 2469
+      }
+    },
+    {
+      "id": "a85f1cf88bd0ab94",
+      "condition": "A",
+      "task": "evidence",
+      "available": 55,
+      "osOpened": [],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 24,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 1519431,
+        "cached_input_tokens": 1461504,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 14437,
+        "reasoning_output_tokens": 5675
+      }
+    },
+    {
+      "id": "cc46b50beb7eab03",
+      "condition": "C",
+      "task": "evidence",
+      "available": 1,
+      "osOpened": [
+        "AGENTS.md"
+      ],
+      "rootAutomaticallyInjected": true,
+      "domainTextReachedModel": false,
+      "commands": 13,
+      "externalNetworkCommands": [],
+      "tokenUsage": {
+        "input_tokens": 711765,
+        "cached_input_tokens": 661120,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6666,
+        "reasoning_output_tokens": 1249
+      }
+    }
+  ],
+  "notes": [
+    "AGENTS.md was automatically injected in every run even when strace did not show a manual read.",
+    "CONTEXT.md was OS-opened in all B runs but its domain text only reached model context in two scope runs.",
+    "A broad external-skill regex matched a literal .gstack/ entry in .gitignore in one run; inspection confirmed it was not a skill read.",
+    "All fresh homes lacked installed user skills. Built-in agent instructions were common across conditions.",
+    "Token usage is cumulative over model calls and includes cached input; these values are not the size of one context window.",
+    "No packet-level network audit was performed."
+  ]
+}

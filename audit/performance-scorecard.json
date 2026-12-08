@@ -1,0 +1,60 @@
+{
+  "workload": "same twelve default suites, filesystem-isolated workspaces, node 22.16.0",
+  "results": [
+    {
+      "jobs": 1,
+      "replicate": 1,
+      "wallSeconds": 17.299468070967123,
+      "selected": 12,
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "jobs": 4,
+      "replicate": 1,
+      "wallSeconds": 9.315307918004692,
+      "selected": 12,
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "jobs": 4,
+      "replicate": 2,
+      "wallSeconds": 9.721575030940585,
+      "selected": 12,
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "jobs": 1,
+      "replicate": 2,
+      "wallSeconds": 18.78401350195054,
+      "selected": 12,
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "jobs": 1,
+      "replicate": 3,
+      "wallSeconds": 17.296317304950207,
+      "selected": 12,
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "jobs": 4,
+      "replicate": 3,
+      "wallSeconds": 9.737748077022843,
+      "selected": 12,
+      "passed": true,
+      "exitCode": 0
+    }
+  ],
+  "sequentialMedianSeconds": 17.299468070967123,
+  "parallelMedianSeconds": 9.721575030940585,
+  "speedup": 1.779492316410519,
+  "target": 100,
+  "targetAchieved": false,
+  "evidence": "artifacts/instruction-audit/benchmark/summary.json",
+  "limitation": "This is a runner throughput measurement on the same twelve-suite workload, not a product pipeline or agent-task 100x speedup."
+}

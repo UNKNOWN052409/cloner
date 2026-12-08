@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "manual": [
+    {
+      "file": "AGENTS.md",
+      "maximumBytes": 256
+    }
+  ],
+  "generated": [
+    "README.md",
+    "docs/API.md",
+    "docs/oauth.md"
+  ],
+  "reason": "The registered ablation selected minimal context; generated references are checked against executable inputs.",
+  "localOnlyExcluded": "Ignored .zcode workflow prompts are inventoried separately and were not tested by the registered experiment."
+}

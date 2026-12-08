@@ -1,42 +1,3 @@
-// WebSocket session capture (task 3.4.4, step 1): hooks Playwright WS frames
-// during exploration via page.on("websocket") and records, per frame,
-// { url, direction, timestamp, payloadStructure } — the payload SHAPE with all
-// values REDACTED by default.
-//
-// Redaction contract (frozen by the task):
-//  - String values are NEVER stored. Every string becomes its type + length only.
-//    (Exception: keys listed in opts.safeStringKeys — e.g. a public symbol code.
-//    Second exception: numeric-parseable strings become their PARSED number as
-//    { t: "number-from-text", v } — quote feeds send prices as text; the parsed
-//    number carries no secret and keeps the replay contract numeric.)
-//  - Numeric values ARE kept by default (keepNumbers: true): ticker/quote streams
-//    are numeric and the replay contract (data-stream-replayer) reproduces the
-//    observed sequence from them. keepNumbers: false restores full redaction.
-//  - Boolean values are shape-only by default (keepBooleans: false).
-//  - Object keys are kept (they are structure, not values) EXCEPT credential-named
-//    keys (password/token/secret/...) whose value shape collapses to
-//    { t: "redacted-credential" } with no length/type leak.
-//  - URLs are sanitized: query values are stripped (param names survive) — tokens
-//    travel in ?token= on real platforms (see src/platform/ws-auth.js), so a
-//    captured socket URL must never carry one.
-//  - Timestamps are recorded as absolute ISO (in-memory sink) but the exported
-//    FIXTURE carries only relative millisecond offsets (t) — no wall clock, no PII.
-//
-// Non-JSON payloads are recorded as opaque ({ t: "text", len } / { t: "binary", len });
-// their content is never stored (not even hashed into fixtures).
-//
-// Deterministic fixtures: exportWebSocketFixture / exportWebSocketSink are pure
-// functions of the sink (same input → byte-identical output): stable key order,
-// quantized relative offsets, no volatile fields.
-//
-// Integration hook (exploration pipeline, src/pipeline/exploration-pipeline.js) —
-// three additive lines, applied by the integration agent:
-//   import { attachWebSocketCapture, createWebSocketSink, exportWebSocketSink } from "../exploration/websocket-session-capture.js";
-//   (right after attachNetworkRecorder(...).attach(page), ~line 83, BEFORE page.goto:)
-//     const wsSink = createWebSocketSink();
-//     attachWebSocketCapture(page, wsSink);
-//   (right after the network flush, ~line 203:)
-//     store.writeJson(`pages/${pageId}/websocket.json`, exportWebSocketSink(wsSink));
 import crypto from "node:crypto";
 import fs from "node:fs";
 
@@ -109,8 +70,7 @@ function shapeOfValue(value, key, depth, opts) {
         return shape;
       }
       if (!isPlainObject(value)) return { t: "opaque", len: 0 }; // Map/Set/Date/etc — no introspection
-      const f = {};
-      for (const k of Object.keys(value)) f[k] = shapeOfValue(value[k], k, depth + 1, opts);
+      const f = Object.fromEntries(Object.keys(value).map((k) => [k, shapeOfValue(value[k], k, depth + 1, opts)]));
       return { t: "object", f };
     }
     default:
@@ -136,7 +96,7 @@ export function structureOf(payload, opts = {}) {
     if (o.keepNumbers) {
       const tokens = payload.match(/-?\d+(?:\.\d+)?/g) || [];
       if (tokens.length) {
-        return { t: "text-numbers", len: payload.length, v: tokens.slice(0, 32).map(Number) };
+        return { t: "text-numbers", len: payload.length, v: tokens.slice(0, 32).map(Number).filter(Number.isFinite) };
       }
     }
     return { t: "text", len: payload.length };
@@ -149,23 +109,22 @@ export function structureOf(payload, opts = {}) {
 // capture-derived sequence is numeric by construction).
 export function flattenNumericStructure(shape, prefix = "", out = {}) {
   if (!shape || typeof shape !== "object") return out;
-  if ((shape.t === "number" || shape.t === "number-from-text") && typeof shape.v === "number") {
-    if (prefix) out[prefix] = shape.v;
+  if ((shape.t === "number" || shape.t === "number-from-text") && Number.isFinite(shape.v)) {
+    if (prefix) Object.defineProperty(out, prefix, { value: shape.v, enumerable: true, configurable: true, writable: true });
     return out;
   }
   // text-protocol frame: extracted numeric tokens become positional keys
   // ("0","1",…) under the current path — feeds carry real captured values
   if (shape.t === "text-numbers" && Array.isArray(shape.v)) {
     if (prefix) {
-      shape.v.forEach((n, i) => { out[`${prefix}.${i}`] = n; });
+      shape.v.forEach((n, i) => { if (Number.isFinite(n)) out[`${prefix}.${i}`] = n; });
     } else {
-      shape.v.forEach((n, i) => { out[String(i)] = n; });
+      shape.v.forEach((n, i) => { if (Number.isFinite(n)) out[String(i)] = n; });
     }
     return out;
   }
   if (shape.t === "object" && shape.f) {
     for (const [k, child] of Object.entries(shape.f)) {
-      const key = prefix ? prefix + "." + k : k;
       const safeKey = k.includes(".") ? k.replace(/\./g, "_") : k; // never widen the dot namespace
       flattenNumericStructure(child, prefix ? prefix + "." + safeKey : safeKey, out);
     }

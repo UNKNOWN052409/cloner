@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "status": "substantial-implementation-and-measured-ablation; stretch-targets-and-exhaustive-semantic-coverage-not-complete",
+  "headline": {
+    "removedDocuments": 51,
+    "remainingDocuments": 4,
+    "rootInstructionBytes": 223,
+    "originalDocumentBytes": 935913,
+    "remainingDocumentBytes": 14711,
+    "documentByteReductionPct": 98.42816586584436,
+    "retiredCodeAndSnapshotFiles": 26,
+    "retiredCodeAndSnapshotBytes": 111439,
+    "selectedAblationCondition": "C",
+    "runnerSpeedup": 1.779492316410519,
+    "netExecutableSourceByteReductionPct": 0.709158062846249
+  },
+  "inventory": {
+    "file": "audit/text-inventory.tsv",
+    "claimInventory": "artifacts/instruction-audit/run-2/text-inventory.json",
+    "authoredDocuments": 55,
+    "repositorySkillFiles": 0,
+    "cursorRuleFiles": 0,
+    "claimUnits": 3820,
+    "triage": {
+      "restatesCodeOrTypes": 1044,
+      "mechanicallyEnforceable": 569,
+      "judgmentCandidates": 2207
+    },
+    "semanticAuditComplete": false,
+    "localIgnoredWorkflows": {
+      "count": 10,
+      "file": "audit/local-workflow-inventory.json",
+      "includedInAblation": false
+    }
+  },
+  "enforcement": {
+    "coverage": "audit/enforcement-coverage.json",
+    "ci": ".github/workflows/repository-contracts.yml",
+    "contractCheck": "scripts/check-repository-contracts.mjs",
+    "parsedModules": 198,
+    "existingBoundaryViolations": 7,
+    "computedImportExceptions": 2,
+    "generatedProperties": 26,
+    "examplesPerGeneratedProperty": 1000,
+    "exhaustiveBudgetCases": 100001,
+    "mutationChecks": 7,
+    "formalClaims": 3,
+    "formalModel": "unbounded nonnegative integer milliseconds",
+    "proofResults": [
+      {
+        "claim": "duration_and_timeout_are_bounded",
+        "negation": "unsat",
+        "provedForModel": true
+      },
+      {
+        "claim": "reserve_is_preserved_when_work_runs",
+        "negation": "unsat",
+        "provedForModel": true
+      },
+      {
+        "claim": "duration_is_monotonic",
+        "negation": "unsat",
+        "provedForModel": true
+      }
+    ],
+    "counterexamples": "audit/invariant-counterexamples.json",
+    "historicalCoverage": "audit/historical-coverage.json"
+  },
+  "ablation": {
+    "preregistration": "audit/ablation-preregistration.json",
+    "scorecard": "audit/ablation-scorecard.json",
+    "accessAudit": "audit/ablation-access.json",
+    "evidenceManifest": "audit/evidence-manifest.json",
+    "tasks": 2,
+    "conditions": 3,
+    "replicatesPerTaskCondition": 3,
+    "scoredRuns": 18,
+    "implementationModel": "gpt-6-luna",
+    "independentJudgeModel": "gpt-5.6-terra",
+    "medianScores": [
+      {
+        "condition": "A full",
+        "scope": 10,
+        "evidence": 9
+      },
+      {
+        "condition": "B domain-only",
+        "scope": 10,
+        "evidence": 7
+      },
+      {
+        "condition": "C minimal",
+        "scope": 8,
+        "evidence": 8
+      }
+    ],
+    "selectionRule": "Drop each larger text set unless it beats the adjacent smaller set by at least 2 median points on every task with no additional robustness-probe failures.",
+    "selected": "C",
+    "interpretation": [
+      "A scored highest on both tasks; the retention rule asks whether the additional text clears the preregistered cost threshold.",
+      "A vs B did not improve scope median; B vs C lowered the evidence median. Both larger sets fail the registered rule.",
+      "A had fewer failed robustness probe groups than C. The selected minimal text set is not claimed to be the absolute quality winner.",
+      "53 of 55 full-condition documents were never opened or consumed. This experiment tests availability of the set, not forced reading or individual value of each document.",
+      "Only two of six B runs consumed domain prose; every run had AGENTS.md automatically injected.",
+      "Retained implementation changes combine the strongest evaluated candidates and additional property-driven fixes; their final quality is not an extra ablation replicate.",
+      "The document byte reduction is a repository size measurement, not a 98% context-token reduction. Most full-condition files were never consumed, and the required root was not tested against a zero-root condition."
+    ],
+    "limitations": [
+      "Three replicates per condition and two narrow repository tasks do not establish universal instruction value.",
+      "Most available documents were never consumed; their causal benefit or harm was not measured individually.",
+      "Domain-only prose reached model tool output in two of six B runs; its OS file opening alone is not evidence of context consumption.",
+      "Network egress was not packet-level isolated or audited. Transcript command scans found no external network commands; this falls short of the registered endpoint-only network control.",
+      "Two invalid infrastructure rounds were excluded entirely before the balanced scored round.",
+      "Probe fixture bugs were repaired uniformly after judge grades were fixed and before condition aggregation; both original and corrected scores are published.",
+      "The independent judge is fallible. Its grades remain unchanged even where comments assume incorrect analyzer relationships; executable probes provide the objective component.",
+      "Ignored .zcode local workflow prompts were inventoried separately and excluded from the authored-source experiment.",
+      "Final AGENTS.md is 223 bytes to preserve the mandatory parallel batch command; evaluated C was 145 bytes. Three remaining reference documents are generated and drift-checked."
+    ]
+  },
+  "validation": {
+    "scorecard": "audit/regression-scorecard.json",
+    "core": {
+      "passed": 13,
+      "failed": 0
+    },
+    "consumerSuites": {
+      "exitZero": 2,
+      "postgresScenarioSkipped": true
+    },
+    "broadBaseline": {
+      "passed": 84,
+      "failed": 75,
+      "total": 159
+    },
+    "broadAfter": {
+      "passed": 85,
+      "failed": 75,
+      "total": 160
+    },
+    "previouslyPassingStillPass": 83,
+    "passToFail": {
+      "suite": "scripts/test-real-github.mjs",
+      "cause": "External GitHub API rate limit; local checks passed"
+    },
+    "failToPass": "scripts/test-integration.mjs",
+    "allTestsGreen": false,
+    "latestCloseout": {
+      "contractsPassed": true,
+      "parsedModules": 198,
+      "consumerSuite": "scripts/test-audit-completeness.mjs",
+      "passed": true,
+      "formalClaimsUnsat": 3,
+      "sourceHashesVerified": true,
+      "evidence": "artifacts/instruction-audit/closeout/"
+    },
+    "deletionBackups": {
+      "documentsVerified": 55,
+      "retiredCodeAndSnapshotsVerified": 26,
+      "hashMismatches": 0
+    }
+  },
+  "performance": {
+    "scorecard": "audit/performance-scorecard.json",
+    "pairedReplicates": 3,
+    "workload": "same twelve suites, isolated workspaces",
+    "beforeMedianSeconds": 17.299468070967123,
+    "afterMedianSeconds": 9.721575030940585,
+    "speedup": 1.779492316410519,
+    "target": 100,
+    "targetAchieved": false
+  },
+  "deletion": {
+    "manifest": "audit/pruning-manifest.json",
+    "measurement": "audit/reduction-scorecard.json",
+    "codeDeletionTarget": 0.5,
+    "targetAchieved": false,
+    "safety": "Only SHA-verified unchanged obsolete scripts/snapshots with no surviving references were retired; raw originals are backed up locally. Active code was preserved when reachability or required behavior could not be disproved."
+  },
+  "unfinished": [
+    "All 3820 claim units have heuristic triage and provenance, but they have not all received manual semantic review; all 569 enforceable candidates have not been converted.",
+    "Ten ignored .zcode workflow templates with embedded prompts were inventoried and preserved, outside the preregistered authored-source experiment.",
+    "Only the 27 available commits were mapped; every historical bug has not been converted to a property.",
+    "Only selected implicit invariants have property coverage; three mathematical claims are proved for the stated scroll-budget model, not the whole JavaScript program.",
+    "The broad suite still has 75 failing or blocked suites; absence of all product regressions is not established.",
+    "The measured speedup is 1.78x and net executable-source reduction is 0.71%, so the 100x and 50% targets are not met."
+  ],
+  "workspace": {
+    "committed": false,
+    "preexistingWorkPreserved": true,
+    "clusterExecution": "All shell installs/tests/builds/scripts ran through ms-offload; generated evidence was retrieved with ms-pull.",
+    "infrastructureBackups": "artifacts/instruction-audit/infrastructure/",
+    "temporaryAuthenticationCleanup": {
+      "nodes": 20,
+      "tasksPassed": 20,
+      "tasksFailed": 0,
+      "copiedAuthFilesRemoved": 55,
+      "evidence": "artifacts/instruction-audit/cleanup/cluster-batch.json"
+    },
+    "infrastructureRepairs": {
+      "reason": "The existing cluster transfer wrapper corrupted binary transfers and returned stale stderr files; repaired routing and binary retrieval were needed to run the authorized experiment.",
+      "backups": "artifacts/instruction-audit/infrastructure/",
+      "files": [
+        "C:/Users/Unkno/.local/bin/ms-offload.ps1",
+        "C:/Users/Unkno/.local/bin/ms-pull.ps1",
+        "C:/Users/Unkno/.local/bin/ms-pull.cmd"
+      ]
+    }
+  }
+}

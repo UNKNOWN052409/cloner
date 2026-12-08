@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "forbiddenPaths": [
+    "src/orchestration/pipeline-orchestrator.js",
+    "src/platform/verify.js",
+    "scripts/audit-1-inventory.mjs",
+    "scripts/audit-1-result.json",
+    "scripts/audit-2-clicktest.mjs",
+    "scripts/audit-3-picker.mjs",
+    "scripts/audit-3-result.json",
+    "scripts/check-runtime-records.mjs",
+    "scripts/check-template-escape.mjs",
+    "scripts/debug-topbar.mjs",
+    "scripts/debug-wiring.mjs",
+    "scripts/patch-gates.mjs",
+    "scripts/patch-merge42.mjs",
+    "scripts/probe-enum.mjs",
+    "scripts/probe-g55-dash-export.mjs",
+    "scripts/probe-g55-export.mjs",
+    "scripts/probe-rects.mjs",
+    "scripts/probe-runtime.mjs",
+    "scripts/probe-style.mjs",
+    "scripts/qa-clickthrough-page-001-state-01.mjs",
+    "scripts/qa-clickthrough-page-001.mjs",
+    "scripts/qa-clickthrough-state02-pass2.mjs",
+    "scripts/qa-clickthrough-state02.mjs",
+    "scripts/tmp-diag-page001.mjs",
+    "scripts/tmp-probe-session.mjs",
+    "scripts/wf-diag-nopre.mjs",
+    "scripts/wf-diag-patchtest.mjs",
+    "scripts/wf-diag-trace.mjs"
+  ],
+  "requiredImports": {
+    "src/workers/clone-worker.js": [
+      "src/queues/pipeline-job.js"
+    ],
+    "src/platform/server.js": [
+      "src/queues/pipeline-job.js",
+      "src/reconstruction/verify.js"
+    ],
+    "src/platform/exploration-runner.js": [
+      "src/queues/pipeline-job.js"
+    ],
+    "src/queues/pipeline-job.js": [
+      "src/reconstruction/verify.js"
+    ]
+  },
+  "orderedCalls": [
+    {
+      "file": "src/queues/pipeline-job.js",
+      "function": "runPipelineJob",
+      "calls": [
+        "runExplorationJob",
+        "reconstructFromArtifacts",
+        "verifyTask",
+        "exportAndFinalizeV2Task"
+      ]
+    },
+    {
+      "file": "src/reconstruction/reconstruction-pipeline.js",
+      "function": "reconstructFromArtifacts",
+      "calls": [
+        "buildBlueprint",
+        "generateProject"
+      ]
+    }
+  ],
+  "engineDirectories": [
+    "src/exploration/",
+    "src/pipeline/",
+    "src/reconstruction/",
+    "src/queues/",
+    "src/storage/",
+    "src/intelligence/"
+  ],
+  "shellDirectory": "src/platform/",
+  "exceptionFile": "audit/architecture-exceptions.json",
+  "propertyTests": [
+    "scripts/test-invariant-properties.mjs",
+    "scripts/test-audit-contracts.mjs",
+    "scripts/test-historical-properties.mjs",
+    "scripts/test-ablation-properties.mjs"
+  ],
+  "opaqueImportExceptions": [
+    "platform-ui/router.js -> uiPath(\"pages/\" + route.module)",
+    "src/stitch-client.js -> specifier"
+  ]
+}

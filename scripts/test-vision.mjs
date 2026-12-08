@@ -2,6 +2,9 @@
 // Checks: openai-compatible request shape, image encoding, response parsing, SSE streaming,
 // anthropic request shape (x-api-key), error surfacing.
 import http from "node:http";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import { VisionClient, imagePart } from "../src/vision.js";
 
 const seen = [];
@@ -41,7 +44,11 @@ function fail(res, code, msg) { res.writeHead(code, { "content-type": "applicati
 
 await new Promise((r) => server.listen(0, r));
 const port = server.address().port;
-const img = await imagePart(process.cwd() + "/output/test3/_reference/clone-verify.png");
+const fixtureDir = await fs.mkdtemp(path.join(os.tmpdir(), "vision-fixture-"));
+const fixturePath = path.join(fixtureDir, "pixel.png");
+await fs.writeFile(fixturePath, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jhVQAAAAASUVORK5CYII=", "base64"));
+const img = await imagePart(fixturePath);
+await fs.rm(fixtureDir, { recursive: true });
 
 let pass = 0, failCount = 0;
 const check = (name, cond) => { console.log(cond ? `  ✔ ${name}` : `  ✖ ${name}`); cond ? pass++ : failCount++; };

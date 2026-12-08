@@ -1,0 +1,1716 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "availableCommits": 27,
+  "completeBugHistory": false,
+  "scope": "Available Git commit messages plus bug/fix candidate claims in the original document inventory. No issue tracker or complete historical regression ledger was supplied.",
+  "propertyFamiliesAdded": [
+    "WebSocket finite numeric extraction, bounded token sampling, credential redaction, prototype-like field preservation, URL redaction, canonical structure serialization",
+    "Transparent color normalization and same-origin/query route relations",
+    "Credential envelope JSON round-trip, cookie policy, artifact containment, replication exclusion, CSS declarations, bounded scroll budget",
+    "Scope parser polarity/order/caps/determinism and persisted blueprints",
+    "Visual evidence numeric/count/identity/threshold consistency and optional report shape"
+  ],
+  "commits": [
+    {
+      "oid": "6b136464e4e0f311543206977677daa8b0dd0810",
+      "subject": "text-protocol ws capture: numeric tokens extracted from non-JSON frames",
+      "candidateFixClaims": [
+        "frames = {t:text,len:206+}) — JSON parsing fails and only length survived, so",
+        "feeds stayed empty on the real dashboard. Generic fix (no protocol knowledge):",
+        "numbers only, strings never stored (redaction contract intact). Numbers become"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-data-stream-reconstruction.mjs",
+        "scripts/test-historical-properties.mjs"
+      ],
+      "newPropertyCoverage": [
+        "scripts/test-historical-properties.mjs: numeric tokens, bounded sampling, finite stream values, own JSON fields"
+      ],
+      "status": "partial-new-properties"
+    },
+    {
+      "oid": "29510e3465f6197f93043063ac2dbf981295dde1",
+      "subject": "post-login reachability wave: workspace reach pass + adopted login context",
+      "candidateFixClaims": [
+        "only worked because its session was pre-warmed by the headed capture.",
+        "simulation-side control click (LIVE hard-guarded, never clicked), one root"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-auth-session.mjs",
+        "scripts/test-spa-depth.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "b52907184fdc33c2eb3617f361d9c4613386671f",
+      "subject": "behavior synthesis wave (C1+C2+C4): artifacts → behavior contract → generated store → dispatch→delta gate",
+      "candidateFixClaims": [
+        "regression: reconstruction 82/82, app-state 29/29, blueprint 27/27, flow-matrix"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-behavior-model.mjs",
+        "scripts/test-behavior-store.mjs",
+        "scripts/test-verification-acceptance.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "e9b4900b8b5976d3a16825c977a0d4ce7cae7273",
+      "subject": "C3 flow-matrix bridge: un-blind the gate on v2 state pages (was {flows:[],bugs:[]} silent)",
+      "candidateFixClaims": [
+        "C3 flow-matrix bridge: un-blind the gate on v2 state pages (was {flows:[],bugs:[]} silent)",
+        "the state graph) -> every dom.json t* mark failed the record/behavior gate ->",
+        "fix: (1) stateById bridge — manifest pages with stateOf/state carry the trigger",
+        "as 10 real bugs; test:flow-matrix 17/17 green"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-flow-matrix.mjs",
+        "scripts/test-verification-acceptance.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "658da69f42e442621e48968476f32ddc3437c925",
+      "subject": "jst push: QA clickthrough + realignment docs + Tradovate probe scripts",
+      "candidateFixClaims": [],
+      "existingRegressionSuites": [
+        "scripts/test-flow-matrix.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "b5dc4d53201f2f76e57dfa55a3c6f17b22610a19",
+      "subject": "framework output (R-P0.22) — REAL React/Vue project beside the static clone, pixel-verified",
+      "candidateFixClaims": [
+        "react markers live in chunk URLs, not sampled attrs — was detecting 'bootstrap' only)"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-framework-emitter-output.mjs",
+        "scripts/test-gen-scaffold.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "2164d606c5705f990fd2916ab859065eb94c938d",
+      "subject": "authed deep-clone hardening: session reuse (no second login — Tradovate kicks concurrent sessions), SPA hydration + settle gates (app-initializing cleared, real-DOM visible, settle window), canvas→img pixel snapshot in DOM extractor (charts/ladders paint in clones, was black boxes), grade-aware dynamic-region attribution (grade-A static noise cells don't gate; snapshot imgs labeled canvas), spa-depth 39/0 — authed Tradovate clone exp-mw6uq90bgx59: dashboard + open-live captured, chart+ladder visible eyes-on",
+      "candidateFixClaims": [
+        "authed deep-clone hardening: session reuse (no second login — Tradovate kicks concurrent sessions), SPA hydration + settle gates (app-initializing cleared, real-DOM visible, settle window), canvas→img pixel snapshot in DOM extractor (charts/ladders paint in clones, was black boxes), grade-aware dynamic-region attribution (grade-A static noise cells don't gate; snapshot imgs labeled canvas), spa-depth 39/0 — authed Tradovate clone exp-mw6uq90bgx59: dashboard + open-live captured, chart+ladder visible eyes-on"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-auth-session.mjs",
+        "scripts/test-spa-depth.mjs",
+        "scripts/test-exploration.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "f45f0072b48e16b5696c14bd5ccdabae69541357",
+      "subject": "wave-4.5 polish: SPA walker wired into product pipeline (in-url states in real jobs), pages 5-8 tokenized to shell (dot-grid Stitch look), blueprint/approve + /api/versions mounted with ownership gates, resolveRun re-execution fixed, verify.js + state-discovery splits (byte-identical, all ≤350L), autoRemediate body-background fix (nav-color poisoning), legacy failures fixed (context-export 55/55, recon-intelligence 78/78) — 32-suite battery green, authed gate VISUAL=PASS AUTH=verified IN-URL-STATES=7",
+      "candidateFixClaims": [
+        "wave-4.5 polish: SPA walker wired into product pipeline (in-url states in real jobs), pages 5-8 tokenized to shell (dot-grid Stitch look), blueprint/approve + /api/versions mounted with ownership gates, resolveRun re-execution fixed, verify.js + state-discovery splits (byte-identical, all ≤350L), autoRemediate body-background fix (nav-color poisoning), legacy failures fixed (context-export 55/55, recon-intelligence 78/78) — 32-suite battery green, authed gate VISUAL=PASS AUTH=verified IN-URL-STATES=7"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-context-export.mjs",
+        "scripts/test-recon-intelligence.mjs",
+        "scripts/test-blueprint.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "2d98064b6e92c557c9be7e8b8afb2ad6e0ddd7c0",
+      "subject": "stitch live round-trip: authenticated html download (x-goog-api-key/Bearer variants) + JSON envelope unwrap — LIVE-OK 29.6K chars, screenshot captured",
+      "candidateFixClaims": [],
+      "existingRegressionSuites": [
+        "scripts/test-stitch-provider.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "b4043bbc85e755e8d829e735ad7b50ae9325809c",
+      "subject": "wave5+6: 8-page platform-ui (tokenized shell pages1-4 + standalone pages5-8 with embedded swarm viewer), platform-ui static mount + live gate (9 screenshots), ADR-0004, distributed plane validation (40/40 in-process), 30th+ test suites",
+      "candidateFixClaims": [],
+      "existingRegressionSuites": [
+        "scripts/test-platform-ui-shell.mjs",
+        "scripts/test-distributed-plane.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "b4cbaef139391b853b38fd12b679be7dec17cdd9",
+      "subject": "wave4: SPA in-URL state walker + data-drift-tolerant verification, verify.js cleanups (real blueprint check, v2 asset weight, skip=ok:null), layout-analyzer split (166+379), resolvePolicy regex re-hydration fix",
+      "candidateFixClaims": [
+        "wave4: SPA in-URL state walker + data-drift-tolerant verification, verify.js cleanups (real blueprint check, v2 asset weight, skip=ok:null), layout-analyzer split (166+379), resolvePolicy regex re-hydration fix"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-spa-depth.mjs",
+        "scripts/test-verification-acceptance.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "663cceb0066ded7f7893b43c02b475100a3c88a2",
+      "subject": "frontend tooling + QA gates: swarm build viewer (/progress), clone-v2 one-shot driver (.env self-parse), 30 test suites, auth fixture, progress fixtures",
+      "candidateFixClaims": [
+        "frontend tooling + QA gates: swarm build viewer (/progress), clone-v2 one-shot driver (.env self-parse), 30 test suites, auth fixture, progress fixtures"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-progress-viewer.mjs",
+        "scripts/test-auth-session.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "9d8ac657993d7efd3fea9b657e4fb641d3982715",
+      "subject": "engine waves 1-3 + QA: browser pool (compact profile), authenticated sessions (hydration wait + sessionStorage sidecar + injection), 5-stage pipeline-job with export, blueprint before reconstruction, link rewriter, font capture + @font-face tokens, layout repair loop, slop lint, flow-matrix + a11y repair, verify.js moved to engine, log contract + workflow events, SPA depth",
+      "candidateFixClaims": [],
+      "existingRegressionSuites": [
+        "scripts/test-browser-pool.mjs",
+        "scripts/test-blueprint.mjs",
+        "scripts/test-log-contract.mjs",
+        "scripts/test-flow-matrix.mjs",
+        "scripts/test-auth-session.mjs"
+      ],
+      "newPropertyCoverage": [
+        "scripts/test-invariant-properties.mjs: bounded scrolling",
+        "scripts/test-ablation-properties.mjs: blueprint instruction parsing"
+      ],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "99174d3e56c7b57cc9c806482854ff60d99c4cdf",
+      "subject": "docs: realignment spec + 8 audits + QA/authenticated reports + ADR-0004 (supersede headless G7.1) + Stitch UI design direction",
+      "candidateFixClaims": [],
+      "existingRegressionSuites": [],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "4327ac8ca101ab9f4c8888a43481220dbc92ada0",
+      "subject": "Engine fidelity overhaul: 10 fixes — bg-image capture/emit/assetMap, art-load wait, carousel freeze (capture+render), instant-complete animations, tracking-param route strip, addState contentKey dedupe, mount-stage stability, transform capture/emit, real-DOM parent resolution (was screen-rect containment → tree scatter), white-canvas body fallback + expand-then-capture pass — Tradovate production clone: verification PASSED (was impossible), layout scatter fixed, 14055→5127px",
+      "candidateFixClaims": [
+        "Engine fidelity overhaul: 10 fixes — bg-image capture/emit/assetMap, art-load wait, carousel freeze (capture+render), instant-complete animations, tracking-param route strip, addState contentKey dedupe, mount-stage stability, transform capture/emit, real-DOM parent resolution (was screen-rect containment → tree scatter), white-canvas body fallback + expand-then-capture pass — Tradovate production clone: verification PASSED (was impossible), layout scatter fixed, 14055→5127px"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-visual-fidelity.mjs",
+        "scripts/test-exploration.mjs",
+        "scripts/test-generalization.mjs"
+      ],
+      "newPropertyCoverage": [
+        "scripts/test-historical-properties.mjs: transparent color normalization"
+      ],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "cd0d00ec75ef627701f9e784d3bd44b3fb0d6571",
+      "subject": "Phase 4.0 complete: 11/11 platform tasks + QA fixes (7 fixed) — 36/36 suites green (tenant 56/56, orgs 69/69, workers 59/59, quotas 47/47, keys 36/36, observability 32/32, artifacts 61/61, admin 35/35, audit 20/20, deploy 25/25, backup 21/21)",
+      "candidateFixClaims": [
+        "Phase 4.0 complete: 11/11 platform tasks + QA fixes (7 fixed) — 36/36 suites green (tenant 56/56, orgs 69/69, workers 59/59, quotas 47/47, keys 36/36, observability 32/32, artifacts 61/61, admin 35/35, audit 20/20, deploy 25/25, backup 21/21)"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-tenant-isolation.mjs",
+        "scripts/test-org-management.mjs",
+        "scripts/test-worker-infra.mjs",
+        "scripts/test-quotas.mjs",
+        "scripts/test-api-keys.mjs",
+        "scripts/test-artifact-lifecycle.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "954173a928f3077422f7863cfd1e41585de7c557",
+      "subject": "Phase 3.5 + 4.0: generalization suites, deep app-state, complex visuals + production platform (tenants/orgs/quotas/api-keys/observability/admin/audit/deploy/backup) — QA: 9 bugs fixed, 25/25 suites green, export shred false-positive fixed",
+      "candidateFixClaims": [
+        "Phase 3.5 + 4.0: generalization suites, deep app-state, complex visuals + production platform (tenants/orgs/quotas/api-keys/observability/admin/audit/deploy/backup) — QA: 9 bugs fixed, 25/25 suites green, export shred false-positive fixed"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-generalization.mjs",
+        "scripts/test-app-state-reconstruction.mjs",
+        "scripts/test-complex-visuals.mjs",
+        "scripts/test-context-export.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "13ee90c8b138742531182c2ee74748249b23cd01",
+      "subject": "Phase 3.4: advanced understanding, visual fidelity, autonomous repair — 7 tasks via subagent workflow",
+      "candidateFixClaims": [
+        "collapse); fixture workspace-dock + 82 checks",
+        "- 3.4.4 data streams: websocket-session-capture (redacted payload shapes) +",
+        "- 3.4.8 Tradovate benchmark: fixtures/tradovate/ (versioned synthetic",
+        "fixture, no account data) + test-tradovate-benchmark + quality report",
+        "- regression: all 18 suites green (platform 17/17, reconstruction 12/12,",
+        "exploration 16/16, wf-fixture-run 14/14, ws-auth 26/26, interaction-"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-visual-fidelity.mjs",
+        "scripts/test-autonomous-repair.mjs"
+      ],
+      "newPropertyCoverage": [
+        "scripts/test-historical-properties.mjs: transparent color normalization"
+      ],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "3924145872a1edbb3db9d68ef9343680e453432e",
+      "subject": "Phase 3.3: parallel engine hardening — 5 tasks via subagent workflow",
+      "candidateFixClaims": [
+        "records carry computed paths; fixture test 20/20 incl. duplicate buttons",
+        "- 3.3.2 v1 fixture regression RESOLVED: root cause was the pristine-first",
+        "wf-fixture-run 10/14 → 14/14 (diag scripts kept: scripts/wf-diag-*)",
+        "- regression: all suites green — platform 17/17, reconstruction 12/12,",
+        "exploration 16/16, fixtures (test-exploration-fixtures) 76/76, asset-map",
+        "5/5, xclose 4/4, wf-fixture-run 14/14"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-exploration.mjs",
+        "scripts/test-reconstruction.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "ab41542d38f6a0c9027f60621147c708bd4c52fe",
+      "subject": "Phase 3.2 fixes: trigger attrs, asset mapping, SSRF guard, v2 verification + export",
+      "candidateFixClaims": [
+        "Phase 3.2 fixes: trigger attrs, asset mapping, SSRF guard, v2 verification + export",
+        "hardcoded cwd/artifacts) and the REAL assetMap (was passed routeFileMap)",
+        "- SSRF guard (src/security/url-guard.js): hostname blocklist + resolved-IP",
+        "CLONER_ALLOW_PRIVATE_TARGETS=1 opt-out for fixture/intranet cloning",
+        "entry names via makeZip, fail-closed staged-tree credential scan",
+        "empty token categories can't fail, _reference mkdir before writes",
+        "- honest bug fixes: transparent rgba(...,0) no longer maps to #000000 (was",
+        "black-washing clone backgrounds — 81%→0.81% pixel diff on the fixture),",
+        "overlay/module records (t2 overlay + 5 modules on the fixture)",
+        "crash fixed (dead-attr prune could never run)",
+        "reconstruction 12/12, exploration 16/16, fixtures 76/76, asset-map 5/5"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-asset-capture-ssrf.mjs",
+        "scripts/test-verification-acceptance.mjs",
+        "scripts/test-context-export.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "abd748f88254da27eda92092629234f888fc22bd",
+      "subject": "Phase 3.2 integration: v2 task lifecycle + export + API unification",
+      "candidateFixClaims": [],
+      "existingRegressionSuites": [
+        "scripts/test-platform.mjs",
+        "scripts/test-context-export.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "40b9db99027ec4c3b080ef12949b1c8700312a7d",
+      "subject": "Phase 3.2: pipeline v2 integration — exploration + reconstruction + verification in one task lifecycle",
+      "candidateFixClaims": [
+        "→ completed_with_limitations (honest for simple fixtures)"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-integration.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "3603d1cffa84f980ea1c5dbf60fc2353463e7db5",
+      "subject": "Phase 3 foundation: PostgreSQL + auth + task repository + platform integration",
+      "candidateFixClaims": [],
+      "existingRegressionSuites": [
+        "scripts/test-auth-session-cookie.mjs",
+        "scripts/test-platform.mjs"
+      ],
+      "newPropertyCoverage": [
+        "scripts/test-invariant-properties.mjs: cookie policy"
+      ],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "f4ed6bc60ca4cb0b63a191b40c701f2e36df9896",
+      "subject": "Phase 2.1: reconstruction hardening — geometry CSS, components.css, honest success contract",
+      "candidateFixClaims": [
+        "pageLayout Object.entries iteration fix, dead code removed",
+        "threshold lowered (styles moved to external CSS), report path fixed",
+        "- all suites green: exploration 16/16, fixtures 76/76, platform 18/18,"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-reconstruction.mjs",
+        "scripts/test-generated-css-artifact-sanitization.mjs",
+        "scripts/test-verification-acceptance.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "018830bac18a8284d6c71a1acc3960ea1f62d116",
+      "subject": "Phase 2: reconstruction engine — artifacts → editable frontend project",
+      "candidateFixClaims": [
+        "correction loop, honest failure classification)",
+        "(images/fonts/css/media) hash-deduplicated into artifacts assets/",
+        "- exploration-runner: in-memory cookies (no disk window), 30-min failed-job",
+        "eviction, fixed queue bookkeeping"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-reconstruction.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "072b0be849de768023174faad0c2435e4debff61",
+      "subject": "Phase 1: browser intelligence engine — exploration pipeline + artifacts contract",
+      "candidateFixClaims": [
+        "route-discovery (SPA recorder), state-discovery (fingerprint dedup graph)},",
+        "(hash dedup, download-vs-reconstruct classifier, responsive captures),",
+        "storage/artifact-store (redact), pipeline/exploration-pipeline",
+        "- Fixtures: 4 sites (multi-route, SPA-hash, widgets, lazy-scroll) +",
+        "scripts/test-exploration-fixtures.mjs (76 checks)",
+        "- Tests: test-exploration.mjs 16/16, fixtures 76/76, integration 5/5"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-exploration.mjs",
+        "scripts/test-exploration-fixtures.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    },
+    {
+      "oid": "cdffb154a801a0f85af7cce30541a33f93a59b11",
+      "subject": "cloner platform: frontend reverse-engineering & cloning engine + workspace backend",
+      "candidateFixClaims": [
+        "test-vision, wf-fixture-run (14-check harness), compare-clone, verify-mhtml"
+      ],
+      "existingRegressionSuites": [
+        "scripts/test-platform.mjs"
+      ],
+      "newPropertyCoverage": [],
+      "status": "existing-suites-linked; exhaustive-property-conversion-not-established"
+    }
+  ],
+  "documentFixCandidates": [
+    {
+      "file": "README-PLATFORM.md",
+      "claimId": "README-PLATFORM.md:90:21",
+      "startLine": 90,
+      "endLine": 90
+    },
+    {
+      "file": "docs/adr/0003-blueprint-precedes-reconstruction.md",
+      "claimId": "docs/adr/0003-blueprint-precedes-reconstruction.md:34:10",
+      "startLine": 34,
+      "endLine": 36
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:54:35",
+      "startLine": 54,
+      "endLine": 54
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:118:77",
+      "startLine": 118,
+      "endLine": 118
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:130:85",
+      "startLine": 130,
+      "endLine": 130
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:141:91",
+      "startLine": 141,
+      "endLine": 141
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:143:93",
+      "startLine": 143,
+      "endLine": 143
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:202:127",
+      "startLine": 202,
+      "endLine": 202
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:248:151",
+      "startLine": 248,
+      "endLine": 248
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:298:185",
+      "startLine": 298,
+      "endLine": 298
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:313:194",
+      "startLine": 313,
+      "endLine": 313
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:348:217",
+      "startLine": 348,
+      "endLine": 348
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:355:222",
+      "startLine": 355,
+      "endLine": 355
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:401:248",
+      "startLine": 401,
+      "endLine": 401
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:408:253",
+      "startLine": 408,
+      "endLine": 408
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:422:262",
+      "startLine": 422,
+      "endLine": 422
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:426:265",
+      "startLine": 426,
+      "endLine": 426
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:436:271",
+      "startLine": 436,
+      "endLine": 436
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:438:272",
+      "startLine": 438,
+      "endLine": 438
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:442:275",
+      "startLine": 442,
+      "endLine": 442
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:448:280",
+      "startLine": 448,
+      "endLine": 448
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:450:281",
+      "startLine": 450,
+      "endLine": 450
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:494:304",
+      "startLine": 494,
+      "endLine": 494
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:496:305",
+      "startLine": 496,
+      "endLine": 496
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:504:308",
+      "startLine": 504,
+      "endLine": 504
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:508:310",
+      "startLine": 508,
+      "endLine": 508
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:510:311",
+      "startLine": 510,
+      "endLine": 510
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:547:336",
+      "startLine": 547,
+      "endLine": 547
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:565:345",
+      "startLine": 565,
+      "endLine": 565
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:591:362",
+      "startLine": 591,
+      "endLine": 591
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:616:375",
+      "startLine": 616,
+      "endLine": 616
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:635:384",
+      "startLine": 635,
+      "endLine": 635
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:645:390",
+      "startLine": 645,
+      "endLine": 645
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:647:391",
+      "startLine": 647,
+      "endLine": 647
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:655:394",
+      "startLine": 655,
+      "endLine": 655
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:657:395",
+      "startLine": 657,
+      "endLine": 657
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:663:397",
+      "startLine": 663,
+      "endLine": 663
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:689:412",
+      "startLine": 689,
+      "endLine": 689
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:760:450",
+      "startLine": 760,
+      "endLine": 760
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:772:455",
+      "startLine": 772,
+      "endLine": 772
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:782:459",
+      "startLine": 782,
+      "endLine": 782
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:808:477",
+      "startLine": 808,
+      "endLine": 808
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:837:495",
+      "startLine": 837,
+      "endLine": 837
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:869:515",
+      "startLine": 869,
+      "endLine": 869
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:876:521",
+      "startLine": 876,
+      "endLine": 876
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:880:522",
+      "startLine": 880,
+      "endLine": 880
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:882:523",
+      "startLine": 882,
+      "endLine": 882
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:887:527",
+      "startLine": 887,
+      "endLine": 887
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:917:544",
+      "startLine": 917,
+      "endLine": 917
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1022:610",
+      "startLine": 1022,
+      "endLine": 1022
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1033:616",
+      "startLine": 1033,
+      "endLine": 1033
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1039:621",
+      "startLine": 1039,
+      "endLine": 1039
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1072:641",
+      "startLine": 1072,
+      "endLine": 1072
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1088:651",
+      "startLine": 1088,
+      "endLine": 1088
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1089:652",
+      "startLine": 1089,
+      "endLine": 1089
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1097:656",
+      "startLine": 1097,
+      "endLine": 1097
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1105:659",
+      "startLine": 1105,
+      "endLine": 1105
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1107:660",
+      "startLine": 1107,
+      "endLine": 1107
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1115:663",
+      "startLine": 1115,
+      "endLine": 1115
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1124:669",
+      "startLine": 1124,
+      "endLine": 1124
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1126:671",
+      "startLine": 1126,
+      "endLine": 1126
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1127:672",
+      "startLine": 1127,
+      "endLine": 1127
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1128:673",
+      "startLine": 1128,
+      "endLine": 1128
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1140:679",
+      "startLine": 1140,
+      "endLine": 1140
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1148:682",
+      "startLine": 1148,
+      "endLine": 1148
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1154:684",
+      "startLine": 1154,
+      "endLine": 1154
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1156:685",
+      "startLine": 1156,
+      "endLine": 1156
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1178:693",
+      "startLine": 1178,
+      "endLine": 1178
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1188:697",
+      "startLine": 1188,
+      "endLine": 1188
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1210:706",
+      "startLine": 1210,
+      "endLine": 1210
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1222:711",
+      "startLine": 1222,
+      "endLine": 1222
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1230:714",
+      "startLine": 1230,
+      "endLine": 1230
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1234:716",
+      "startLine": 1234,
+      "endLine": 1234
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1240:718",
+      "startLine": 1240,
+      "endLine": 1240
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1242:719",
+      "startLine": 1242,
+      "endLine": 1242
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1248:721",
+      "startLine": 1248,
+      "endLine": 1248
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1252:723",
+      "startLine": 1252,
+      "endLine": 1252
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "claimId": "docs/phase-0-forensic-audit.md:1254:724",
+      "startLine": 1254,
+      "endLine": 1254
+    },
+    {
+      "file": "docs/phase-1/README.md",
+      "claimId": "docs/phase-1/README.md:12:8",
+      "startLine": 12,
+      "endLine": 12
+    },
+    {
+      "file": "docs/phase-1/architecture-audit.md",
+      "claimId": "docs/phase-1/architecture-audit.md:178:73",
+      "startLine": 178,
+      "endLine": 181
+    },
+    {
+      "file": "docs/phase-1/architecture-audit.md",
+      "claimId": "docs/phase-1/architecture-audit.md:214:80",
+      "startLine": 214,
+      "endLine": 217
+    },
+    {
+      "file": "docs/phase-1/architecture-audit.md",
+      "claimId": "docs/phase-1/architecture-audit.md:403:149",
+      "startLine": 403,
+      "endLine": 403
+    },
+    {
+      "file": "docs/phase-1/architecture-audit.md",
+      "claimId": "docs/phase-1/architecture-audit.md:404:150",
+      "startLine": 404,
+      "endLine": 404
+    },
+    {
+      "file": "docs/phase-1/architecture-audit.md",
+      "claimId": "docs/phase-1/architecture-audit.md:405:151",
+      "startLine": 405,
+      "endLine": 405
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:20:12",
+      "startLine": 20,
+      "endLine": 20
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:54:30",
+      "startLine": 54,
+      "endLine": 54
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:60:32",
+      "startLine": 60,
+      "endLine": 60
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:64:34",
+      "startLine": 64,
+      "endLine": 64
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:68:36",
+      "startLine": 68,
+      "endLine": 68
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:74:38",
+      "startLine": 74,
+      "endLine": 74
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:82:41",
+      "startLine": 82,
+      "endLine": 82
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:90:44",
+      "startLine": 90,
+      "endLine": 90
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:123:61",
+      "startLine": 123,
+      "endLine": 123
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:131:64",
+      "startLine": 131,
+      "endLine": 131
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:137:66",
+      "startLine": 137,
+      "endLine": 137
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:139:67",
+      "startLine": 139,
+      "endLine": 139
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:147:70",
+      "startLine": 147,
+      "endLine": 147
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:149:71",
+      "startLine": 149,
+      "endLine": 149
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:171:78",
+      "startLine": 171,
+      "endLine": 171
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:195:87",
+      "startLine": 195,
+      "endLine": 195
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:221:97",
+      "startLine": 221,
+      "endLine": 221
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:251:108",
+      "startLine": 251,
+      "endLine": 251
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:267:114",
+      "startLine": 267,
+      "endLine": 267
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:277:118",
+      "startLine": 277,
+      "endLine": 277
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:279:119",
+      "startLine": 279,
+      "endLine": 279
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:287:122",
+      "startLine": 287,
+      "endLine": 287
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:299:128",
+      "startLine": 299,
+      "endLine": 299
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:311:135",
+      "startLine": 311,
+      "endLine": 311
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:313:136",
+      "startLine": 313,
+      "endLine": 313
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:323:140",
+      "startLine": 323,
+      "endLine": 323
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:331:143",
+      "startLine": 331,
+      "endLine": 331
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:335:146",
+      "startLine": 335,
+      "endLine": 335
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:351:157",
+      "startLine": 351,
+      "endLine": 351
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:359:160",
+      "startLine": 359,
+      "endLine": 359
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:365:162",
+      "startLine": 365,
+      "endLine": 365
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:379:167",
+      "startLine": 379,
+      "endLine": 379
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:387:170",
+      "startLine": 387,
+      "endLine": 387
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:389:171",
+      "startLine": 389,
+      "endLine": 389
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:411:179",
+      "startLine": 411,
+      "endLine": 411
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:427:185",
+      "startLine": 427,
+      "endLine": 427
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:431:186",
+      "startLine": 431,
+      "endLine": 431
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:433:187",
+      "startLine": 433,
+      "endLine": 433
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:439:189",
+      "startLine": 439,
+      "endLine": 439
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:445:191",
+      "startLine": 445,
+      "endLine": 445
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:451:193",
+      "startLine": 451,
+      "endLine": 451
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:453:194",
+      "startLine": 453,
+      "endLine": 453
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:455:195",
+      "startLine": 455,
+      "endLine": 455
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:471:201",
+      "startLine": 471,
+      "endLine": 471
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:473:202",
+      "startLine": 473,
+      "endLine": 473
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:477:203",
+      "startLine": 477,
+      "endLine": 477
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:485:206",
+      "startLine": 485,
+      "endLine": 485
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:499:211",
+      "startLine": 499,
+      "endLine": 499
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:505:213",
+      "startLine": 505,
+      "endLine": 505
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:507:214",
+      "startLine": 507,
+      "endLine": 507
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:514:216",
+      "startLine": 514,
+      "endLine": 514
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:524:220",
+      "startLine": 524,
+      "endLine": 524
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:530:222",
+      "startLine": 530,
+      "endLine": 530
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:544:228",
+      "startLine": 544,
+      "endLine": 544
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:550:230",
+      "startLine": 550,
+      "endLine": 550
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "claimId": "docs/project-a-remediation-roadmap.md:558:233",
+      "startLine": 558,
+      "endLine": 558
+    },
+    {
+      "file": "docs/realignment/A11Y-exp-mw60jhf5pwjh.md",
+      "claimId": "docs/realignment/A11Y-exp-mw60jhf5pwjh.md:47:22",
+      "startLine": 47,
+      "endLine": 47
+    },
+    {
+      "file": "docs/realignment/A11Y-exp-mw60jhf5pwjh.md",
+      "claimId": "docs/realignment/A11Y-exp-mw60jhf5pwjh.md:51:23",
+      "startLine": 51,
+      "endLine": 51
+    },
+    {
+      "file": "docs/realignment/A11Y-exp-mw60jhf5pwjh.md",
+      "claimId": "docs/realignment/A11Y-exp-mw60jhf5pwjh.md:59:29",
+      "startLine": 59,
+      "endLine": 59
+    },
+    {
+      "file": "docs/realignment/DISTRIBUTED-VALIDATION.md",
+      "claimId": "docs/realignment/DISTRIBUTED-VALIDATION.md:151:39",
+      "startLine": 151,
+      "endLine": 154
+    },
+    {
+      "file": "docs/realignment/IMPLEMENTATION-SPEC.md",
+      "claimId": "docs/realignment/IMPLEMENTATION-SPEC.md:355:165",
+      "startLine": 355,
+      "endLine": 356
+    },
+    {
+      "file": "docs/realignment/IMPLEMENTATION-SPEC.md",
+      "claimId": "docs/realignment/IMPLEMENTATION-SPEC.md:446:197",
+      "startLine": 446,
+      "endLine": 454
+    },
+    {
+      "file": "docs/realignment/IMPLEMENTATION-SPEC.md",
+      "claimId": "docs/realignment/IMPLEMENTATION-SPEC.md:461:199",
+      "startLine": 461,
+      "endLine": 464
+    },
+    {
+      "file": "docs/realignment/IMPLEMENTATION-SPEC.md",
+      "claimId": "docs/realignment/IMPLEMENTATION-SPEC.md:604:229",
+      "startLine": 604,
+      "endLine": 606
+    },
+    {
+      "file": "docs/realignment/IMPLEMENTATION-SPEC.md",
+      "claimId": "docs/realignment/IMPLEMENTATION-SPEC.md:645:241",
+      "startLine": 645,
+      "endLine": 645
+    },
+    {
+      "file": "docs/realignment/IMPLEMENTATION-SPEC.md",
+      "claimId": "docs/realignment/IMPLEMENTATION-SPEC.md:1022:364",
+      "startLine": 1022,
+      "endLine": 1024
+    },
+    {
+      "file": "docs/realignment/IMPLEMENTATION-SPEC.md",
+      "claimId": "docs/realignment/IMPLEMENTATION-SPEC.md:1025:365",
+      "startLine": 1025,
+      "endLine": 1026
+    },
+    {
+      "file": "docs/realignment/IMPLEMENTATION-SPEC.md",
+      "claimId": "docs/realignment/IMPLEMENTATION-SPEC.md:1027:366",
+      "startLine": 1027,
+      "endLine": 1029
+    },
+    {
+      "file": "docs/realignment/PERFORMANCE-exp-mw60jhf5pwjh.md",
+      "claimId": "docs/realignment/PERFORMANCE-exp-mw60jhf5pwjh.md:45:24",
+      "startLine": 45,
+      "endLine": 46
+    },
+    {
+      "file": "docs/realignment/PERFORMANCE-exp-mw60jhf5pwjh.md",
+      "claimId": "docs/realignment/PERFORMANCE-exp-mw60jhf5pwjh.md:73:38",
+      "startLine": 73,
+      "endLine": 73
+    },
+    {
+      "file": "docs/realignment/PERFORMANCE-exp-mw60jhf5pwjh.md",
+      "claimId": "docs/realignment/PERFORMANCE-exp-mw60jhf5pwjh.md:84:45",
+      "startLine": 84,
+      "endLine": 85
+    },
+    {
+      "file": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md",
+      "claimId": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md:115:41",
+      "startLine": 115,
+      "endLine": 115
+    },
+    {
+      "file": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md",
+      "claimId": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md:117:42",
+      "startLine": 117,
+      "endLine": 120
+    },
+    {
+      "file": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md",
+      "claimId": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md:121:43",
+      "startLine": 121,
+      "endLine": 122
+    },
+    {
+      "file": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md",
+      "claimId": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md:123:44",
+      "startLine": 123,
+      "endLine": 124
+    },
+    {
+      "file": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md",
+      "claimId": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md:183:75",
+      "startLine": 183,
+      "endLine": 186
+    },
+    {
+      "file": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md",
+      "claimId": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md:198:83",
+      "startLine": 198,
+      "endLine": 199
+    },
+    {
+      "file": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md",
+      "claimId": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md:247:99",
+      "startLine": 247,
+      "endLine": 247
+    },
+    {
+      "file": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md",
+      "claimId": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md:251:101",
+      "startLine": 251,
+      "endLine": 255
+    },
+    {
+      "file": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md",
+      "claimId": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md:275:112",
+      "startLine": 275,
+      "endLine": 276
+    },
+    {
+      "file": "docs/realignment/audits/D-exploration.md",
+      "claimId": "docs/realignment/audits/D-exploration.md:174:36",
+      "startLine": 174,
+      "endLine": 175
+    },
+    {
+      "file": "docs/realignment/audits/E-understanding-artifacts.md",
+      "claimId": "docs/realignment/audits/E-understanding-artifacts.md:80:21",
+      "startLine": 80,
+      "endLine": 81
+    },
+    {
+      "file": "docs/realignment/audits/E-understanding-artifacts.md",
+      "claimId": "docs/realignment/audits/E-understanding-artifacts.md:83:23",
+      "startLine": 83,
+      "endLine": 83
+    },
+    {
+      "file": "docs/realignment/audits/F-blueprint-reconstruction.md",
+      "claimId": "docs/realignment/audits/F-blueprint-reconstruction.md:117:30",
+      "startLine": 117,
+      "endLine": 120
+    },
+    {
+      "file": "docs/realignment/audits/F-blueprint-reconstruction.md",
+      "claimId": "docs/realignment/audits/F-blueprint-reconstruction.md:188:52",
+      "startLine": 188,
+      "endLine": 189
+    },
+    {
+      "file": "docs/realignment/audits/G-verification-repair-export.md",
+      "claimId": "docs/realignment/audits/G-verification-repair-export.md:184:61",
+      "startLine": 184,
+      "endLine": 184
+    },
+    {
+      "file": "docs/realignment/audits/H-infra-platform.md",
+      "claimId": "docs/realignment/audits/H-infra-platform.md:177:43",
+      "startLine": 177,
+      "endLine": 179
+    },
+    {
+      "file": "docs/realignment/audits/H-infra-platform.md",
+      "claimId": "docs/realignment/audits/H-infra-platform.md:204:52",
+      "startLine": 204,
+      "endLine": 205
+    },
+    {
+      "file": "docs/realignment/qa-report-authenticated-tradovate.md",
+      "claimId": "docs/realignment/qa-report-authenticated-tradovate.md:5:3",
+      "startLine": 5,
+      "endLine": 5
+    },
+    {
+      "file": "docs/realignment/qa-report-authenticated-tradovate.md",
+      "claimId": "docs/realignment/qa-report-authenticated-tradovate.md:16:8",
+      "startLine": 16,
+      "endLine": 18
+    },
+    {
+      "file": "docs/realignment/qa-report-authenticated-tradovate.md",
+      "claimId": "docs/realignment/qa-report-authenticated-tradovate.md:20:9",
+      "startLine": 20,
+      "endLine": 22
+    },
+    {
+      "file": "docs/realignment/qa-report-authenticated-tradovate.md",
+      "claimId": "docs/realignment/qa-report-authenticated-tradovate.md:24:10",
+      "startLine": 24,
+      "endLine": 26
+    },
+    {
+      "file": "docs/realignment/qa-report-authenticated-tradovate.md",
+      "claimId": "docs/realignment/qa-report-authenticated-tradovate.md:28:11",
+      "startLine": 28,
+      "endLine": 30
+    },
+    {
+      "file": "docs/realignment/qa-report-authenticated-tradovate.md",
+      "claimId": "docs/realignment/qa-report-authenticated-tradovate.md:45:17",
+      "startLine": 45,
+      "endLine": 45
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-pinned-browser-egress.md",
+      "claimId": "docs/superpowers/plans/2026-11-27-pinned-browser-egress.md:41:24",
+      "startLine": 41,
+      "endLine": 41
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-pinned-browser-egress.md",
+      "claimId": "docs/superpowers/plans/2026-11-27-pinned-browser-egress.md:43:26",
+      "startLine": 43,
+      "endLine": 43
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-pinned-browser-egress.md",
+      "claimId": "docs/superpowers/plans/2026-11-27-pinned-browser-egress.md:67:35",
+      "startLine": 67,
+      "endLine": 67
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-pinned-browser-egress.md",
+      "claimId": "docs/superpowers/plans/2026-11-27-pinned-browser-egress.md:82:46",
+      "startLine": 82,
+      "endLine": 82
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md",
+      "claimId": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md:41:23",
+      "startLine": 41,
+      "endLine": 41
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md",
+      "claimId": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md:42:24",
+      "startLine": 42,
+      "endLine": 42
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md",
+      "claimId": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md:44:26",
+      "startLine": 44,
+      "endLine": 44
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md",
+      "claimId": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md:75:44",
+      "startLine": 75,
+      "endLine": 75
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md",
+      "claimId": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md:77:45",
+      "startLine": 77,
+      "endLine": 77
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md",
+      "claimId": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md:85:48",
+      "startLine": 85,
+      "endLine": 85
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md",
+      "claimId": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md:87:49",
+      "startLine": 87,
+      "endLine": 87
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md",
+      "claimId": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md:89:50",
+      "startLine": 89,
+      "endLine": 89
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-28-org-scoped-v2-artifacts.md",
+      "claimId": "docs/superpowers/plans/2026-11-28-org-scoped-v2-artifacts.md:20:12",
+      "startLine": 20,
+      "endLine": 20
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-28-v2-task-deletion-ledger.md",
+      "claimId": "docs/superpowers/plans/2026-11-28-v2-task-deletion-ledger.md:26:13",
+      "startLine": 26,
+      "endLine": 26
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-28-v2-task-deletion-ledger.md",
+      "claimId": "docs/superpowers/plans/2026-11-28-v2-task-deletion-ledger.md:29:16",
+      "startLine": 29,
+      "endLine": 29
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-28-v2-task-deletion-ledger.md",
+      "claimId": "docs/superpowers/plans/2026-11-28-v2-task-deletion-ledger.md:31:18",
+      "startLine": 31,
+      "endLine": 31
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:9:4",
+      "startLine": 9,
+      "endLine": 9
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:21:12",
+      "startLine": 21,
+      "endLine": 21
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:44:28",
+      "startLine": 44,
+      "endLine": 44
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:68:37",
+      "startLine": 68,
+      "endLine": 68
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:85:43",
+      "startLine": 85,
+      "endLine": 85
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:98:50",
+      "startLine": 98,
+      "endLine": 98
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:105:57",
+      "startLine": 105,
+      "endLine": 105
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:121:62",
+      "startLine": 121,
+      "endLine": 121
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:143:68",
+      "startLine": 143,
+      "endLine": 143
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:166:81",
+      "startLine": 166,
+      "endLine": 166
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:176:83",
+      "startLine": 176,
+      "endLine": 176
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:209:101",
+      "startLine": 209,
+      "endLine": 209
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:221:103",
+      "startLine": 221,
+      "endLine": 221
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:225:105",
+      "startLine": 225,
+      "endLine": 225
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:267:123",
+      "startLine": 267,
+      "endLine": 267
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:289:133",
+      "startLine": 289,
+      "endLine": 289
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "claimId": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md:292:136",
+      "startLine": 292,
+      "endLine": 292
+    },
+    {
+      "file": "docs/superpowers/specs/2026-11-29-recovery-import-crash-consistency-design.md",
+      "claimId": "docs/superpowers/specs/2026-11-29-recovery-import-crash-consistency-design.md:72:33",
+      "startLine": 72,
+      "endLine": 72
+    },
+    {
+      "file": "docs/superpowers/specs/2026-11-29-recovery-import-crash-consistency-design.md",
+      "claimId": "docs/superpowers/specs/2026-11-29-recovery-import-crash-consistency-design.md:100:44",
+      "startLine": 100,
+      "endLine": 100
+    },
+    {
+      "file": "docs/superpowers/specs/2026-11-29-recovery-import-crash-consistency-design.md",
+      "claimId": "docs/superpowers/specs/2026-11-29-recovery-import-crash-consistency-design.md:111:53",
+      "startLine": 111,
+      "endLine": 111
+    },
+    {
+      "file": "k8s/README.md",
+      "claimId": "k8s/README.md:69:19",
+      "startLine": 69,
+      "endLine": 74
+    },
+    {
+      "file": "scripts/wf-diag-FINDINGS.md",
+      "claimId": "scripts/wf-diag-FINDINGS.md:3:1",
+      "startLine": 3,
+      "endLine": 5
+    },
+    {
+      "file": "scripts/wf-diag-FINDINGS.md",
+      "claimId": "scripts/wf-diag-FINDINGS.md:159:31",
+      "startLine": 159,
+      "endLine": 159
+    }
+  ],
+  "remaining": [
+    "Compound historical commits do not identify every distinct bug or its acceptance oracle.",
+    "Browser hydration, generated frontend behavior, concurrency, recovery durability, and database state require additional service-backed/model-based properties.",
+    "This audit does not claim that every bug ever fixed has been converted to a property."
+  ]
+}

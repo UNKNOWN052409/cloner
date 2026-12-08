@@ -25,8 +25,7 @@ import path from "node:path";
 
 // ---------- instruction parsing (deterministic scope extraction) ----------
 
-const INCLUDE_RE = /\b(only|just|sirf|only clone|limit to|restrict to)\b\s*[^.;\n]*/gi;
-const EXCLUDE_RE = /\b(exclude|skip|without|ignore|no need for|do not clone|don't clone|not the)\b\s*[^.;\n]*/gi;
+const SCOPE_DIRECTIVE_RE = /\b(only|just|sirf|limit to|restrict to|exclude|skip|without|ignore|no need for|do not clone|don't clone|not the)\b/gi;
 
 /** Split instruction text into clauses, then bucket them include / exclude / note. */
 export function parseInstructions(raw) {
@@ -35,11 +34,23 @@ export function parseInstructions(raw) {
   if (!text) return { raw: text, applied: false, scope };
   const clauses = text.split(/[;\n]+|(?<=\.)\s+/).map((c) => c.trim()).filter(Boolean);
   for (const clause of clauses) {
-    const inc = clause.match(INCLUDE_RE);
-    const exc = clause.match(EXCLUDE_RE);
-    if (inc) scope.include.push(...inc.map((s) => s.trim().slice(0, 160)));
-    else if (exc) scope.exclude.push(...exc.map((s) => s.trim().slice(0, 160)));
-    else scope.notes.push(clause.slice(0, 160));
+    // Walk all directives together so mixed clauses preserve source order and
+    // each directive owns only the words before the next directive.
+    const directives = [...clause.matchAll(SCOPE_DIRECTIVE_RE)];
+    if (!directives.length) {
+      scope.notes.push(clause.slice(0, 160));
+      continue;
+    }
+    for (let i = 0; i < directives.length; i++) {
+      const directive = directives[i];
+      const start = directive.index;
+      const end = directives[i + 1]?.index ?? clause.length;
+      let value = clause.slice(start, end);
+      if (i + 1 < directives.length) value = value.replace(/\s+(?:and|but|also|then)\s*$/i, "");
+      value = value.trim().slice(0, 160);
+      if (/^(only|just|sirf|limit to|restrict to)$/i.test(directive[0])) scope.include.push(value);
+      else scope.exclude.push(value);
+    }
   }
   return { raw: text, applied: scope.include.length > 0 || scope.exclude.length > 0, scope };
 }

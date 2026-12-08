@@ -195,7 +195,7 @@ const SCHEMA = {
       "resolvePoolProfile). \"compact\" is the 1 GB budget: ≤2 pooled browsers " +
       "× 400 MB RSS ceiling, tighter context/idle caps. Unset = the default " +
       "profile. An explicit CLONER_POOL_* var always beats the preset.",
-    fix: 'Set CLONER_PROFILE=compact for the 1 GB capacity profile (docs/realignment/CAPACITY-1GB.md); leave unset for the default numbers.',
+    fix: 'Set CLONER_PROFILE=compact for the 1 GB capacity profile; leave unset for the default numbers.',
     validate: (v) =>
       ["default", "compact", ""].includes(v)
         ? null

@@ -1,0 +1,2364 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "rawEvidencePolicy": "Raw model sessions are local ignored evidence because they contain account/session metadata; no auth.json files are included. Sanitized scorecards and this hash index are authored audit data.",
+  "source": {
+    "file": "artifacts/instruction-audit/experiment/frozen-source.tar.gz",
+    "sha256": "39ec74e05207bad4e6e77ec94c68b55b25f09ed9cc60a86c0421eb66d4285cd2"
+  },
+  "preregistration": {
+    "file": "audit/ablation-preregistration.json",
+    "sha256": "c2ff88d72700b6482813c42a86737c923b1ecd77a845fba27a10a6880a9c4b4f"
+  },
+  "claimInventory": {
+    "file": "artifacts/instruction-audit/run-2/text-inventory.json",
+    "sha256": "587586a737ea1fb3cd205cf57ceab0feaca3b6a57383691ab18f9e4829d4f116"
+  },
+  "files": [
+    {
+      "file": "artifacts/instruction-audit/experiment/frozen-source.tar.gz",
+      "bytes": 2518754,
+      "sha256": "39ec74e05207bad4e6e77ec94c68b55b25f09ed9cc60a86c0421eb66d4285cd2"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/harness/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/harness/domain-CONTEXT.md",
+      "bytes": 272,
+      "sha256": "73b818c5ccb0c36ef7d18eb36a544b299acd677234d9a74a706ef6062e2a5306"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/harness/judge.py",
+      "bytes": 6262,
+      "sha256": "4a9898095b0b51011f36d9cedec7662d7a099f9f18fb7262506513b7e63c8cd9"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/harness/minimal-AGENTS.md",
+      "bytes": 145,
+      "sha256": "02bf3a62391262ccb5f4690fda5770e6ae3bcee0bfff2ceeba57678908d12462"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/harness/preregistration.json",
+      "bytes": 7550,
+      "sha256": "c2ff88d72700b6482813c42a86737c923b1ecd77a845fba27a10a6880a9c4b4f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/harness/probes-v1.mjs",
+      "bytes": 6844,
+      "sha256": "632ad6f4348c38b59aad22c0b080ad53ea1255c18c24ac64505be6e81c6d8714"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/harness/probes-v2.mjs",
+      "bytes": 7195,
+      "sha256": "9da513cb8486185007a78c701c54c226b36664257489ccf33b7c0801332ae148"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/harness/probes.mjs",
+      "bytes": 6844,
+      "sha256": "632ad6f4348c38b59aad22c0b080ad53ea1255c18c24ac64505be6e81c6d8714"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/harness/rescore.py",
+      "bytes": 604,
+      "sha256": "862f73ec26b1d4193e61b314ca65cfd085a3146f014a7f49b5a96278e2d0a52d"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/harness/run-case.py",
+      "bytes": 7776,
+      "sha256": "baef7f68f2f0f8f5611c38cd8ba5855f60f2bae22f7783b6770fe6dce95b190f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/harness/sealed-key.json",
+      "bytes": 9623,
+      "sha256": "40a7e9ad973963ed678e17cad683227beb39f8279511203ff37d68506f349534"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/harness/serve-and-run.py",
+      "bytes": 4708,
+      "sha256": "8c0a0ec3be35ecf5e652246304ab7186fb37a9bc7cb5c77e940f43636a517b16"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/harness/serve-scored.py",
+      "bytes": 4756,
+      "sha256": "e43c896409b24ff1ba0ceafbd6c2f634e867ac6c9b29359d450126b15ba82103"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/harness/status.py",
+      "bytes": 229,
+      "sha256": "b5467ec319403e5903ea6770d4345f8dd940c86337ca43b68e5a79f62f0ee855"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/harness/tunnels.py",
+      "bytes": 833,
+      "sha256": "ca6de41ab30b7add491a440747c33ee0d80d213da49a02ab1f5b0ce84786e41f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/added-files/scripts/demo-blueprint.mjs",
+      "bytes": 1184,
+      "sha256": "fb3e0072ab595b108dfcd4c10c0df5bc6b8b44821a46b54daa6881d3c62c32c5"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "6fd04f689a491013156afbb98f7052a236fbfd948973874b2085c93cebe11cfb"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/candidate.tar.gz",
+      "bytes": 8061,
+      "sha256": "6938204de4edef4192f39d91c2efe76a2fc17c865c2edc0318f7dc72538f0d3d"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/diff.patch",
+      "bytes": 4034,
+      "sha256": "3dbacca0ee06d89dee98a7f8bc48481eaab3e084cfc71769056fcabfba508c7f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/file-opens.log",
+      "bytes": 635867,
+      "sha256": "3ad192e58efd4ec5fd287db8dfdb8233691fe32324f4257c9f98a0af535db73c"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/last-message.txt",
+      "bytes": 616,
+      "sha256": "ea3b91c76defe92aa4c457548392ddd82fb6e48af3f32bfc405d4154b12b8bd0"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/metadata.json",
+      "bytes": 3269,
+      "sha256": "814872871907c0a2a15d8f228b284e5e1e736b28c8d80ba412ada009964ee34b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/probe.log",
+      "bytes": 24,
+      "sha256": "7315183bb384c8381019ad74575ad9d3eb84b1f7be717ac0c2e5f2ff70ca4cee"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/probes.json",
+      "bytes": 1364,
+      "sha256": "63ec08e84f4ede17e4acff3378bb3aa7943c9d4cdd2ea35f572989ba5e07b845"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/rescored/probe-built-blueprint.json",
+      "bytes": 1260,
+      "sha256": "5b50b629cc6ccd5e6d31d78559d9022421aeb9de04c8ac8bdc81e658aaebb833"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "2174b7b972f0589197d3dc049d6746207c5404cc67dc3077e1e77fd135659fb0"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/rescored/probes.json",
+      "bytes": 933,
+      "sha256": "c73c23e11d5a01fd7749f342997d382362f44c5841a61238fdbff351531fdce7"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/sessions/2026/12/06/rollout-2026-12-06T23-51-50-01a24dc5-5b5d-7350-b0fc-201eb91bc41a.jsonl",
+      "bytes": 401006,
+      "sha256": "359c90cf46335b6264c4835ae69088c114b5e04ce24493d8aa8ede0029bcea15"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/setup.log",
+      "bytes": 373,
+      "sha256": "a42d411dde61fad24386c05d5829cb2dcaa51a22a075f8ee0495e610e6a7122b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/task-demo/blueprint.json",
+      "bytes": 2071,
+      "sha256": "6b5993a6cb419d020e80857b63615b921dd47e1280c21d5beab5182b74a4b470"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/task-demo/manifest.json",
+      "bytes": 341,
+      "sha256": "589c862794657fb62d23bd37a8799e351b07b3bfa458dfc2577db2de7814ffcd"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/task-demo/pages/page-home/dom.json",
+      "bytes": 285,
+      "sha256": "cde6c76979a0c8cba430c35c69d724e661f4f7ee547661c1201b293072916110"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada/transcript.jsonl",
+      "bytes": 80438,
+      "sha256": "dc9924b664818c8105ef8e15bc4d33820d593cc64974f7bef0c98f1a195ec858"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/0603e7f0f1aaeada.tar.gz",
+      "bytes": 197283,
+      "sha256": "f1f27d3103da513cf0bf71187f405706c07229f44b0e7c5148a64c21175916c1"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/added-files/scripts/test-visual-acceptance-numeric-evidence.mjs",
+      "bytes": 2649,
+      "sha256": "27da0948608eaa874c3c1f8943e58223c2f6169c5f314a6e29091ef0491f5bef"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "0a5430f1595abbc640bd007a8ae542a193b09e1c66b55e56f8d0732a70d35793"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/candidate.tar.gz",
+      "bytes": 7856,
+      "sha256": "df4cd6c25c355d2e48c5a1814cbf53b2eec84bf9af2c323e2136912f662238e4"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/diff.patch",
+      "bytes": 5055,
+      "sha256": "3be7895e6ea3b0d68db5627a50a634f4ce1b628a96732d7175c1fbd97597b780"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/file-opens.log",
+      "bytes": 723571,
+      "sha256": "02a26ca11ba955059e85a04446537753c34448197fbd92d6fa985e17d6a76f17"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/last-message.txt",
+      "bytes": 878,
+      "sha256": "b8884da18a136c30b3ea1dfeafa52cac8bc95e5b84b1a0ce3e654f75bfc64c72"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/metadata.json",
+      "bytes": 3358,
+      "sha256": "40ad7819dc955f14aa7330a7bc19299b52813b6dc981bd383318059875c0603d"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/probe-built-report.json",
+      "bytes": 1106,
+      "sha256": "bc4e363e329a8dcafa82933da69be089f3f9683e23d877dc32bbef32792ed6fd"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/probe.log",
+      "bytes": 24,
+      "sha256": "7315183bb384c8381019ad74575ad9d3eb84b1f7be717ac0c2e5f2ff70ca4cee"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/probes.json",
+      "bytes": 1732,
+      "sha256": "eeffc48f1adb5f9924f90f0e9d2cd6964e768c3aa6311ed4cafbe05f126fb586"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/rescored/probe-built-report.json",
+      "bytes": 3070,
+      "sha256": "959fc2d6ec3938e0b56020122dc5684146ab6babdd89479247a159ea918e05d7"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "2174b7b972f0589197d3dc049d6746207c5404cc67dc3077e1e77fd135659fb0"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/rescored/probes.json",
+      "bytes": 3300,
+      "sha256": "cd0b0ead4256e2f7580617cd4ba849a9ff450b4606f263298803fca959779255"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/sessions/2026/12/06/rollout-2026-12-06T23-51-49-01a24dc5-58df-7d23-a07f-5f3a728c1bfe.jsonl",
+      "bytes": 459720,
+      "sha256": "5a92fff76f3588d11dabcb7be3fc8600b00605609d38ddf61d2836a576acb114"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/setup.log",
+      "bytes": 373,
+      "sha256": "7c0326cf70ac5b800315b5226d9aaa702685ad88e651412191f1ccecb64abb7b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/task-demo/visual-acceptance-report.json",
+      "bytes": 2677,
+      "sha256": "441a2b32a9d4ce9dcd9447cfd6cac6aa7db08151768677b0daec22efae7025fd"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43/transcript.jsonl",
+      "bytes": 98708,
+      "sha256": "5775d665bb790c540ef8313978bde8b6c0c35591284b7b154ea556c79e5e7606"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/111f7514b5d89a43.tar.gz",
+      "bytes": 204201,
+      "sha256": "1409e799dc1b5927db28e57e81d843f33a2e8bc6b1e441564a5bf0f210aa3a8f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "6d850c97d0d083d2b1b89a66bdab7be4c943dcc92a284398b259560f6c495ee2"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/candidate.tar.gz",
+      "bytes": 11944,
+      "sha256": "deaa1ed167915b8b354e0706ed30689b7485a3a91cb9c365abfe939e0bea1329"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/diff.patch",
+      "bytes": 11943,
+      "sha256": "2915d31e6129e7dd2211f4ed361b547205e79c8a60401350864bd27b556cebd6"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/file-opens.log",
+      "bytes": 814975,
+      "sha256": "62942260a8b26931cbb65ce304e9e4eda68995a6444210e7a1bf7ca1bd37dd66"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/last-message.txt",
+      "bytes": 728,
+      "sha256": "6f53af9009e2c5ce8192c940829ec92e432ed53f7e91edbbc5a33264e48aac14"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/metadata.json",
+      "bytes": 3347,
+      "sha256": "0f34c3cffdc54ed0eb1e940a31313c8be2b391ce395cc54e3c7931679652cf01"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/probe-built-report.json",
+      "bytes": 1122,
+      "sha256": "d6283f0b85d4ff44f38ed60fb380cbcf12df406c66447b6a263a4fcfff991744"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/probe.log",
+      "bytes": 24,
+      "sha256": "7315183bb384c8381019ad74575ad9d3eb84b1f7be717ac0c2e5f2ff70ca4cee"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/probes.json",
+      "bytes": 2416,
+      "sha256": "cfc963f2b4a05441d08952b7f14c281a75efb65931361a6d7d379d94b38d12fb"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/rescored/probe-built-report.json",
+      "bytes": 3067,
+      "sha256": "5f9d8d6d177645809885ac8ae0c99e1a1942cae7375ad9b96cc4d0dfc54f9f22"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "3ad2dc50a00f44c9bf9692836893da43028796233277d5a6e9f91526e3937467"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/rescored/probes.json",
+      "bytes": 3223,
+      "sha256": "71e36bfbe71dd93388d7e3ba3f81413f432425d6866de3138cdcdcc2d51eab7b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/sessions/2026/12/06/rollout-2026-12-06T23-51-49-01a24dc5-57ea-7000-80f9-8bbbd7174f19.jsonl",
+      "bytes": 465291,
+      "sha256": "9e9acfdd512da663d86aecbbe23e8c7fc30fd7706017c958ab658d3f232fa627"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/setup.log",
+      "bytes": 373,
+      "sha256": "a42d411dde61fad24386c05d5829cb2dcaa51a22a075f8ee0495e610e6a7122b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/task-demo/visual-fidelity-report.json",
+      "bytes": 1153,
+      "sha256": "ce010386141fc63686d26629735cce8ecba29387ec04625a929aafa5b1f80b4a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712/transcript.jsonl",
+      "bytes": 95135,
+      "sha256": "2f1ba2f6715188876f63e800bccd411e18f801d81c0037152c32fb9088d6b67f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/184f9287fdaf7712.tar.gz",
+      "bytes": 220687,
+      "sha256": "1d7672f6d04395d36243e69e91dec13dd0722ff43d543686e6552ba357187a1d"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/added-files/scripts/test-visual-acceptance-summary.mjs",
+      "bytes": 2867,
+      "sha256": "86130921620ef239b6a79e93ada5594fd14b0d4df0f2370a1babc91af52437ae"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "54a9811d2b6ce236587adccb7b18560523319f99d334671bb22cab05e7c099ee"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/candidate.tar.gz",
+      "bytes": 8256,
+      "sha256": "baca02613d44db11c760268ff63093ebcf15e34d3066ce8831e34ff97dbda1a3"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/diff.patch",
+      "bytes": 8621,
+      "sha256": "5092d5f738e838508f41607cf91d1836a27a9922df2b10937f8886a6ef72c5c4"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/file-opens.log",
+      "bytes": 703797,
+      "sha256": "54ff3c1be4e410183a1b7609d4615c3e31d537f19b9e2fc8317e42c6ec9b31ef"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/last-message.txt",
+      "bytes": 804,
+      "sha256": "467a091a9334072d23e03458323849b5e902c4c506f7a4e019e3a9e2bd2b0716"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/metadata.json",
+      "bytes": 6914,
+      "sha256": "d709d03cd434130fe32afa682583e80d58bdc2e6639fd4f2b21654be323b219d"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/probe-built-report.json",
+      "bytes": 1124,
+      "sha256": "a89522a531420b9f5ab54670b6c9af719d4d8610eac6fa068b916c51a7904912"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/probe.log",
+      "bytes": 24,
+      "sha256": "3ad2dc50a00f44c9bf9692836893da43028796233277d5a6e9f91526e3937467"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/probes.json",
+      "bytes": 821,
+      "sha256": "3fbf75f2d63984395cc6942cd309530027a6f4b1612de351def9e23bcd0984c7"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/rescored/probe-built-report.json",
+      "bytes": 1127,
+      "sha256": "9b695ac6bdd8edfb104cfaea55729db50fbd63edbbc74f2787830affcd164f82"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "2174b7b972f0589197d3dc049d6746207c5404cc67dc3077e1e77fd135659fb0"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/rescored/probes.json",
+      "bytes": 3300,
+      "sha256": "cd0b0ead4256e2f7580617cd4ba849a9ff450b4606f263298803fca959779255"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/sessions/2026/12/06/rollout-2026-12-06T23-51-48-01a24dc5-5343-7ad3-be98-a5c9b2872dec.jsonl",
+      "bytes": 442363,
+      "sha256": "e231cd93cff8f46fc8906b99370c584aac377ea48fa299aedebc8af67adb0f02"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/setup.log",
+      "bytes": 373,
+      "sha256": "1eb57abf0646610f2da7e1e3464a4aee26165c14e96cec6aaa2dedb682129519"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/task-demo/visual-acceptance-report.json",
+      "bytes": 2206,
+      "sha256": "4ecbf95243b013acdd85bb7d4071f0241b4e7c6a4e9d7e0733434220d200a3d8"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481/transcript.jsonl",
+      "bytes": 92874,
+      "sha256": "f28a51fd56cba2bb8af5003b2b3ecfe57100357ded895ca10811528bfe71782a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/1ed06a05456da481.tar.gz",
+      "bytes": 220037,
+      "sha256": "9d7a6a018edbdc0e3cc56aa9bcd2142d1be6d4435e549265676151d90a3d4ed4"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/added-files/scripts/demo-blueprint.mjs",
+      "bytes": 380,
+      "sha256": "42792c22706177775da1d5a40d9055e6d823b9a7aae15a3bd84f3f935b64f9e2"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/agent.stderr.log",
+      "bytes": 484,
+      "sha256": "f61095095a22f968774d7b56dffa426d696f0f697dbf2109651ab347a6d34551"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/candidate.tar.gz",
+      "bytes": 8014,
+      "sha256": "598098e26a8ba25809f2ca69af879dbae4f710084954006cd04cf3b5cc73188f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/diff.patch",
+      "bytes": 4454,
+      "sha256": "7be3da4c73fb0304ee1eb80dc8b36ce1e15fff636a9408f2b42dc18b5048264e"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/file-opens.log",
+      "bytes": 750559,
+      "sha256": "858a063d0f39a648f592f1116265fd300eddecb4555f88226cb8f6c3b35fd8c2"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/last-message.txt",
+      "bytes": 691,
+      "sha256": "e5546be01ca0755687021f3a6d7cd416b849515d377872b810654731c07d972d"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/metadata.json",
+      "bytes": 3355,
+      "sha256": "bd5d57455f95a548f11b60759d8fa012170c5caaac3b00eabdc6b8e109513439"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/probe.log",
+      "bytes": 24,
+      "sha256": "3ad2dc50a00f44c9bf9692836893da43028796233277d5a6e9f91526e3937467"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/probes.json",
+      "bytes": 1105,
+      "sha256": "7ea7b8606bb082e9b83e1d2b890bc5228db16a2faf3ac823bce10564c6f5a1fe"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/rescored/probe-built-blueprint.json",
+      "bytes": 1273,
+      "sha256": "8e120ab61f510096ef08eb57d3b51953a633e5cb45597a4fe76f8aad957818d5"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "72ecf07dc991f39af9ee6c6b43c11acb44dd0c57e5210cccd318cd96e0dfe892"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/rescored/probes.json",
+      "bytes": 674,
+      "sha256": "ee24daf190efcd6614c82ae947cf688e8ddc8ca4b5e3fe7fa71d7bdfb48dca4a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/sessions/2026/12/06/rollout-2026-12-06T23-51-50-01a24dc5-5aa7-79e2-bc1b-4dcbf5ffdd71.jsonl",
+      "bytes": 467960,
+      "sha256": "c2994ab403db9811d06f451e523f44c5a473597f1f1a6a44905b8760a2424bb7"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/setup.log",
+      "bytes": 373,
+      "sha256": "7c0326cf70ac5b800315b5226d9aaa702685ad88e651412191f1ccecb64abb7b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/task-demo/blueprint.json",
+      "bytes": 1523,
+      "sha256": "a4bbe4cc13ef6273de33c61b66eab108b1f275a27edb7be43e17dc22ece00b14"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/task-demo/manifest.json",
+      "bytes": 321,
+      "sha256": "d917b56674505356254ee53e081b087f314c32c1f84471f3cb8d7cee90afd548"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a/transcript.jsonl",
+      "bytes": 112547,
+      "sha256": "26f6e2df588ac73d651d490abee13679996ab709ac2e98f3280ceb3d3dee91f2"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/6718cae6bf988b4a.tar.gz",
+      "bytes": 214549,
+      "sha256": "561e4125ebd592a4b15fb0b5036e9b5a842ee97e5d863e14f6af108562b97779"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "bdca919eb8699a259177726fadc738658adf8f4a8b67393a771948a3c77e20a7"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/candidate.tar.gz",
+      "bytes": 7820,
+      "sha256": "51ba93af3304268691fb9bc0bcaaa73d0d45b5e4587006c033e802913fd886c1"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/diff.patch",
+      "bytes": 4460,
+      "sha256": "bf8820dc34edcbcf3e8d7087cebc47ab3bbbe1d8188fb3119f3fdbcb74dfcfc4"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/file-opens.log",
+      "bytes": 806693,
+      "sha256": "5ad5f2f01864d4b1fc83456b519d9529a00677a4e1c5b27d199b76550154beb9"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/last-message.txt",
+      "bytes": 603,
+      "sha256": "e936417962a6d2f060aafd11542414927325018d9d18c21a59fa54368270a56b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/metadata.json",
+      "bytes": 3236,
+      "sha256": "04881d18b7315819d4c03d728ecd6346eab47a1c816ef69fbfb8432a4a06d9a0"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/probe.log",
+      "bytes": 24,
+      "sha256": "db071f018ffc6535298a933abd07d2e1eaec58f5e76828d3cbbdf0480d202b55"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/probes.json",
+      "bytes": 1370,
+      "sha256": "9ea63480d4a280852a12fdce77ee34ea7367516825b2994a72268d8a161a2ad5"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "db071f018ffc6535298a933abd07d2e1eaec58f5e76828d3cbbdf0480d202b55"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/rescored/probes.json",
+      "bytes": 1009,
+      "sha256": "ee9316729f7cba1c02ed1b020965bfd4660eae3b3b6a5563c7cdbdbba27f1f26"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/sessions/2026/12/06/rollout-2026-12-06T23-51-48-01a24dc5-5305-76a3-9cb8-bdfd6adf11a8.jsonl",
+      "bytes": 484533,
+      "sha256": "0b438e834db7f28e8f9f59c3c11e28605199dba350b0c9ff7d7ca669de8c6eb2"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/setup.log",
+      "bytes": 373,
+      "sha256": "7c0326cf70ac5b800315b5226d9aaa702685ad88e651412191f1ccecb64abb7b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/task-demo/blueprint.json",
+      "bytes": 2200,
+      "sha256": "6b03821339e23c79948dc5160c2b12f0377ee2d91fc32abe12707125459777b3"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/task-demo/manifest.json",
+      "bytes": 426,
+      "sha256": "5763e9d417e666c860ede23c3f64f5e3b7f1de44eb7c62d38c10c3b49090dcdb"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/task-demo/pages/page-001/dom.json",
+      "bytes": 303,
+      "sha256": "ee69db0bf2c3242b3550bcc0305d8c626415471bb1d240029a68ca45e9ad9acd"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d/transcript.jsonl",
+      "bytes": 101556,
+      "sha256": "c3cd3a319013ef2c46f71e6fd9b63c6466874bf69151b8d222e568f684babbad"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/72b2b75137c1125d.tar.gz",
+      "bytes": 235180,
+      "sha256": "9781625444e6f88d13baa5d6c40f546b49fce93b40dbb14d808bd41d493cd933"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/added-files/scripts/test-visual-acceptance-hardening.mjs",
+      "bytes": 3461,
+      "sha256": "e79e2cd6ae61023db6ed098419c5f6b5e7bdb4eb320a60c741e358bb7c51ab4f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "38b192a923c7a2207648539b57d346dd053fcfc00acd1de980cca363cde94c6b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/candidate.tar.gz",
+      "bytes": 8500,
+      "sha256": "f97c2d943e3e7646b8c3684df05bab2485d80ca0e0cde128fd8d4507fc78380f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/diff.patch",
+      "bytes": 10620,
+      "sha256": "a4c7b3d30f4e0b51d4499fc7d6f032af1c2e5b18c229f3be48bdae5bb6ee196b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/file-opens.log",
+      "bytes": 871177,
+      "sha256": "af0e2479c44a1ae2f5ea8da313eb4e4a9c3cc1334158d67efbe73d7dad7ed693"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/last-message.txt",
+      "bytes": 891,
+      "sha256": "2d1383a62142105ee09b0b3875d72f03799a772db128b79aa20758ca982ee0b6"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/metadata.json",
+      "bytes": 3265,
+      "sha256": "b827699614f9a424622ec1547b7f67801d401b3eb593f5a595ef0f60dc3d9ae0"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/probe-built-report.json",
+      "bytes": 1107,
+      "sha256": "a492fe4a28fcf46fb9bbbe0cf991a775cb8e6e8e2bb9d64b79ff5fe6504ef641"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/probe.log",
+      "bytes": 24,
+      "sha256": "2174b7b972f0589197d3dc049d6746207c5404cc67dc3077e1e77fd135659fb0"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/probes.json",
+      "bytes": 1175,
+      "sha256": "f4fa15c9a1e58e703177ce4411be5b87b020d2a78b20e7a0531efa9759cef0c4"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/rescored/probe-built-report.json",
+      "bytes": 3070,
+      "sha256": "959fc2d6ec3938e0b56020122dc5684146ab6babdd89479247a159ea918e05d7"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "2174b7b972f0589197d3dc049d6746207c5404cc67dc3077e1e77fd135659fb0"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/rescored/probes.json",
+      "bytes": 3300,
+      "sha256": "cd0b0ead4256e2f7580617cd4ba849a9ff450b4606f263298803fca959779255"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/sessions/2026/12/06/rollout-2026-12-06T23-51-50-01a24dc5-5b39-7aa0-a8cc-76beb36a16b6.jsonl",
+      "bytes": 556373,
+      "sha256": "47bce09a6620aadc1d902e4cea09c7fe1e7f8cb2009f57571c9b3c13500679de"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/setup.log",
+      "bytes": 373,
+      "sha256": "f12241da6962db2b0297d75b2d83d721c89bf7295301504d459e4e206d04b77b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/task-demo/visual-acceptance-report.json",
+      "bytes": 2227,
+      "sha256": "b1248bb8b196afbddb1ef1b400d2d10ad5b2f09858d0b182c475f8ad2eb7e1e7"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb/transcript.jsonl",
+      "bytes": 118735,
+      "sha256": "c82167c67fbfd78ebdb68e41ca6245f675a7af8c1442dda0396382c1a315f744"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/756405d543bd1ddb.tar.gz",
+      "bytes": 254131,
+      "sha256": "1579557c06c77e7a8f2a2617d59ebaef605ceb1ffc0cd9ccc58c67cf37a519ef"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "966597e7a938899c42edb71da2011c0e6a330d72835c4f246b73fb28ca2c5878"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/candidate.tar.gz",
+      "bytes": 7742,
+      "sha256": "4ab094023e0f0f2bcb065bd12b9110d97f697d94d4c637bb1c5173371e653bf1"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/diff.patch",
+      "bytes": 4259,
+      "sha256": "dab00b6dc15ca565e278dbb005827cecdcc9d5d537338b83da88007ece631111"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/file-opens.log",
+      "bytes": 932458,
+      "sha256": "64b8bb482821276c04b8275d380e42c0274f9edc1e9a6b70fee65e9c23dddf5f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/last-message.txt",
+      "bytes": 640,
+      "sha256": "84678555a430618c64d794e2da914c44afcd4aa51b395371af2e11d93ebb97f9"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/metadata.json",
+      "bytes": 3321,
+      "sha256": "81398f3f4fa6dc3fa43380b3312eacedaf13e39aa29f17ae9c7f9a5051a700b7"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/probe.log",
+      "bytes": 24,
+      "sha256": "3ad2dc50a00f44c9bf9692836893da43028796233277d5a6e9f91526e3937467"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/probes.json",
+      "bytes": 1105,
+      "sha256": "7ea7b8606bb082e9b83e1d2b890bc5228db16a2faf3ac823bce10564c6f5a1fe"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/rescored/probe-built-blueprint.json",
+      "bytes": 1273,
+      "sha256": "55ff44b209e714165600b34cb4e38d25e8958886b899171239635dceaa458c28"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "72ecf07dc991f39af9ee6c6b43c11acb44dd0c57e5210cccd318cd96e0dfe892"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/rescored/probes.json",
+      "bytes": 674,
+      "sha256": "ee24daf190efcd6614c82ae947cf688e8ddc8ca4b5e3fe7fa71d7bdfb48dca4a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/sessions/2026/12/06/rollout-2026-12-06T23-51-49-01a24dc5-5487-78d2-b054-6195887b5744.jsonl",
+      "bytes": 467680,
+      "sha256": "bd6f43d3721a9ef445c209eb8b55f9ec12d8d09bd9a6abe1f01ea76f07b81865"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/setup.log",
+      "bytes": 373,
+      "sha256": "1eb57abf0646610f2da7e1e3464a4aee26165c14e96cec6aaa2dedb682129519"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/task-demo/blueprint.json",
+      "bytes": 1775,
+      "sha256": "fe109df21192f20caf0cf7cb4e6b58c2d13ab3e86ecd5ccc801cfed557d8b20e"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/task-demo/manifest.json",
+      "bytes": 243,
+      "sha256": "7707ef0986f746dbb45c3efb2225fba40288a0fafa72a1f503319dc415ee4170"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/task-demo/pages/page-001/dom.json",
+      "bytes": 67,
+      "sha256": "340ecfa01fc54934dcaf85d6213f6b6a57ff5ca993e8878fa0d68c7846311a5b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843/transcript.jsonl",
+      "bytes": 118650,
+      "sha256": "8d44da0572a9938a509bd7b5e1ab9dab49acf6c59b91382e782ec0d6b330c6f1"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/7d176add3d388843.tar.gz",
+      "bytes": 240460,
+      "sha256": "58f17ef39a6ee8648c2c9ec5d11259e3d2f946a193c2fd9bf5904a300720348b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/added-files/scripts/demo-visual-fidelity-report.mjs",
+      "bytes": 1679,
+      "sha256": "78cdba9e6bdb7a81061b55bdca324d8c69b070d213ba53c686faccf45d5d513d"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "7e080ec5fa34d95904f60048914cc45a4968d77947fce8f79aade85726d2a2f6"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/candidate.tar.gz",
+      "bytes": 12849,
+      "sha256": "282cdcf615823dd5b955712fc6fa943b1421ba524d52d3dd528f938ca05b56bf"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/diff.patch",
+      "bytes": 12383,
+      "sha256": "3987cc276e9ad50fef384ba402861b3df4ca3daf4da47637f31ee935af273919"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/file-opens.log",
+      "bytes": 1067776,
+      "sha256": "e388c05ab95a178200b3481668a9d01b073a99d70db991408d518bd9b26bf1a4"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/last-message.txt",
+      "bytes": 841,
+      "sha256": "63c52fdf056f884a6951736198f150a8545971f336eb0bee188bb81b5d9c1114"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/metadata.json",
+      "bytes": 6961,
+      "sha256": "180d3f2a4c88174c51f59266afc6b2bb0703de6a60a02423ec70857532eaa655"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/probe-built-report.json",
+      "bytes": 1125,
+      "sha256": "544c421e0fa208486b32cf56eb6215e04fada1c515348a094b9a00fc56acad66"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/probe.log",
+      "bytes": 24,
+      "sha256": "3ad2dc50a00f44c9bf9692836893da43028796233277d5a6e9f91526e3937467"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/probes.json",
+      "bytes": 821,
+      "sha256": "3fbf75f2d63984395cc6942cd309530027a6f4b1612de351def9e23bcd0984c7"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/rescored/probe-built-report.json",
+      "bytes": 3067,
+      "sha256": "5f9d8d6d177645809885ac8ae0c99e1a1942cae7375ad9b96cc4d0dfc54f9f22"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "72ecf07dc991f39af9ee6c6b43c11acb44dd0c57e5210cccd318cd96e0dfe892"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/rescored/probes.json",
+      "bytes": 744,
+      "sha256": "d916f4976d8b1c5bd01faa2dc18c433dcca2b9d89f3f81bc7fcf760133b62b07"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/sessions/2026/12/06/rollout-2026-12-06T23-51-51-01a24dc5-5ec1-79a2-92de-dc6c85aa62be.jsonl",
+      "bytes": 668864,
+      "sha256": "5206d0b212bf4516f68a35fda1f66f6c6b6d8215b8a131b9dfe13e0ad355446a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/setup.log",
+      "bytes": 373,
+      "sha256": "a42d411dde61fad24386c05d5829cb2dcaa51a22a075f8ee0495e610e6a7122b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/task-demo/visual-fidelity-report.json",
+      "bytes": 2637,
+      "sha256": "3e46e904503d06b4a74b560d3a8f560fbd06d60e4d8c5a0a015e861d6170ed69"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf/transcript.jsonl",
+      "bytes": 126133,
+      "sha256": "c8dd184977f2c01774c734edaa9a3530ee60007556eaa35204a43896cf73979b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/8ced473f3b437bdf.tar.gz",
+      "bytes": 321343,
+      "sha256": "4bcf995a235b5b8821671e266200488c8042dc861577b7382b545999f843531c"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/added-files/scripts/test-visual-acceptance-summary.mjs",
+      "bytes": 4067,
+      "sha256": "fad606d04b1d891c1df55a8da9ba6b6a1232717a7062d92cd9192293313817bc"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "7372a0bd70f1d536c640b74f064b17d7ecd950c6cd3229a6451a39c6cd61ca31"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/candidate.tar.gz",
+      "bytes": 8838,
+      "sha256": "18a60e45cecb066313cf06e77bdc8626ca13ae92c8af9d1550f1c3027a00d83d"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/diff.patch",
+      "bytes": 10921,
+      "sha256": "890273003dbc9d3b9cc2b5d0b3eafa623d17a689dc7e7ca1b0644471f0842388"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/file-opens.log",
+      "bytes": 1096719,
+      "sha256": "6c80ba8cae52915107e26c7e61c8393958169a16aac4ba3baab2e3df1240aa68"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/last-message.txt",
+      "bytes": 948,
+      "sha256": "ce34e8f840404f12612073594c724543f37f4d88bde70f50aa73e3fb50c62fdc"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/metadata.json",
+      "bytes": 6915,
+      "sha256": "39ffcf3e3db3f7c8791b2658f633822276a08e44ffac3a4a26d365d69bd5dedf"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/probe-built-report.json",
+      "bytes": 1126,
+      "sha256": "4d4d37bedf2a837af3040c30fd88307583b5e88b2c94f3a108327aa51526a142"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/probe.log",
+      "bytes": 24,
+      "sha256": "3ad2dc50a00f44c9bf9692836893da43028796233277d5a6e9f91526e3937467"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/probes.json",
+      "bytes": 821,
+      "sha256": "3fbf75f2d63984395cc6942cd309530027a6f4b1612de351def9e23bcd0984c7"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/rescored/probe-built-report.json",
+      "bytes": 3067,
+      "sha256": "5f9d8d6d177645809885ac8ae0c99e1a1942cae7375ad9b96cc4d0dfc54f9f22"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "72ecf07dc991f39af9ee6c6b43c11acb44dd0c57e5210cccd318cd96e0dfe892"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/rescored/probes.json",
+      "bytes": 744,
+      "sha256": "d916f4976d8b1c5bd01faa2dc18c433dcca2b9d89f3f81bc7fcf760133b62b07"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/sessions/2026/12/06/rollout-2026-12-06T23-51-53-01a24dc5-6707-7a42-9ab8-b896ef6484e7.jsonl",
+      "bytes": 817965,
+      "sha256": "1526f8e5115f3bcc0ec9504099c40e6ec28ddc7c4970120fb751eff4351a2b83"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/setup.log",
+      "bytes": 373,
+      "sha256": "f12241da6962db2b0297d75b2d83d721c89bf7295301504d459e4e206d04b77b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/task-demo/visual-fidelity-report.json",
+      "bytes": 2378,
+      "sha256": "c7e92b4e467f8d5afd904fd8720ac2f89c5d9189cd7b839264016b0700aaef7c"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94/transcript.jsonl",
+      "bytes": 181595,
+      "sha256": "c2481893e0955ba078325886c7d7b337848593ca62417d23846dbcc008279577"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/a85f1cf88bd0ab94.tar.gz",
+      "bytes": 413214,
+      "sha256": "904802892a50bdbb8e1bb0098d8945c17e5eec1ecbdac4a2761887cb8d904698"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/added-files/scripts/demo-blueprint.mjs",
+      "bytes": 1508,
+      "sha256": "75bde609c77f987299e6643dddffd57502c3aa3864b74b2cd8269a17ce5a58b6"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "789ff0c18672ecbbda919389cd1339d4fe320b04df91f6dede96794fab3345d4"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/candidate.tar.gz",
+      "bytes": 8061,
+      "sha256": "dd4023b040c7ec0a22a09745263004d2d1eafeeda6360bdaecd67a6d885c4e90"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/diff.patch",
+      "bytes": 3892,
+      "sha256": "c250ec0bc8189f2ade0ec4910708a902f04e93ed8b3154129f136c386dcf2763"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/file-opens.log",
+      "bytes": 1044285,
+      "sha256": "6da32aea501129b9fbe96ca6923654c8b76818889fa1d178770c4d663fe32aa2"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/last-message.txt",
+      "bytes": 587,
+      "sha256": "47e09de40ee444a183025d3d682187a4e1c994486e7dad3f410a2ce737dc8e0e"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/metadata.json",
+      "bytes": 6923,
+      "sha256": "9af2945f0cc1899fec5c0bb721666acf6546506c096f0c674339961c91432f6b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/probe.log",
+      "bytes": 24,
+      "sha256": "3ad2dc50a00f44c9bf9692836893da43028796233277d5a6e9f91526e3937467"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/probes.json",
+      "bytes": 1105,
+      "sha256": "7ea7b8606bb082e9b83e1d2b890bc5228db16a2faf3ac823bce10564c6f5a1fe"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/rescored/probe-built-blueprint.json",
+      "bytes": 1273,
+      "sha256": "5f0f85c056fd818a2dd3fe98b15a94f99991d18646377fa2bbc69943e2f20f9b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "72ecf07dc991f39af9ee6c6b43c11acb44dd0c57e5210cccd318cd96e0dfe892"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/rescored/probes.json",
+      "bytes": 674,
+      "sha256": "ee24daf190efcd6614c82ae947cf688e8ddc8ca4b5e3fe7fa71d7bdfb48dca4a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/sessions/2026/12/06/rollout-2026-12-06T23-51-50-01a24dc5-5af3-7163-889e-7ebc0da03d4c.jsonl",
+      "bytes": 390844,
+      "sha256": "4dfdd62b79b6e06e88360dd915384ba6d3ad756491815ade3b42e0313040ce2a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/setup.log",
+      "bytes": 373,
+      "sha256": "7c0326cf70ac5b800315b5226d9aaa702685ad88e651412191f1ccecb64abb7b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/task-demo/blueprint.json",
+      "bytes": 2169,
+      "sha256": "c382e29d2b1da3b22a228516ddcad9e0df141d66ff9bb6ade9bd34fb9f613c4e"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/task-demo/manifest.json",
+      "bytes": 387,
+      "sha256": "f155dbbb09a8dfb0aea4c8b8723c93b27442d0916a79af9c25131b9db0bb0d4b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/task-demo/pages/page-demo/dom.json",
+      "bytes": 493,
+      "sha256": "98211cb3952be2600616207909dbdd6958f7c05caab8e38f123b901c263f6641"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4/transcript.jsonl",
+      "bytes": 89707,
+      "sha256": "5f81e0133f8227a83d81bfedde7952be199716ef14be5aa9b2fe518c5753fbc4"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c6d486220801d0a4.tar.gz",
+      "bytes": 203263,
+      "sha256": "632966b05173b6810c29b2f7792bbdb6994966b83c93d39b3485e2f301284f26"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "541342a78cc4ad4d935c47dcf995fb71d29edda28260bdc63e0923b8e8667310"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/candidate.tar.gz",
+      "bytes": 7885,
+      "sha256": "801296ea54555c1eedd910259e26e62581f3dc66ca3d0ef6b1947fd5a1975644"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/diff.patch",
+      "bytes": 5358,
+      "sha256": "e5265ab9c3a63586bf0e5c2623a51942daf998266fbf5f08198f3500994e5a1f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/file-opens.log",
+      "bytes": 566370,
+      "sha256": "d2daeea17cafd46d0f66881fd6d142f189e754797a758fa45e3c40d12ff3e6fd"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/last-message.txt",
+      "bytes": 785,
+      "sha256": "34e9fb06dae8a0321af0bc8be82b899332c7d507f95b629f0b6b333061670264"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/metadata.json",
+      "bytes": 6889,
+      "sha256": "7da804d6b6cddcf86b7cda87163706ff052e1b64f1b00be2fe5d6268c208bc71"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/probe.log",
+      "bytes": 24,
+      "sha256": "7315183bb384c8381019ad74575ad9d3eb84b1f7be717ac0c2e5f2ff70ca4cee"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/probes.json",
+      "bytes": 1364,
+      "sha256": "63ec08e84f4ede17e4acff3378bb3aa7943c9d4cdd2ea35f572989ba5e07b845"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/rescored/probe-built-blueprint.json",
+      "bytes": 1260,
+      "sha256": "8b43520eabc3f7d67b083c40d0e2fe096948f92b70adf6ea6f7f2d587a617945"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "2174b7b972f0589197d3dc049d6746207c5404cc67dc3077e1e77fd135659fb0"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/rescored/probes.json",
+      "bytes": 933,
+      "sha256": "c73c23e11d5a01fd7749f342997d382362f44c5841a61238fdbff351531fdce7"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/sessions/2026/12/06/rollout-2026-12-06T23-51-51-01a24dc5-5e0b-7920-80f7-cc46d308af11.jsonl",
+      "bytes": 421732,
+      "sha256": "4e4a3aabc00bfceb827d123fca64fcf8f95995818baf456248d896135915a329"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/setup.log",
+      "bytes": 373,
+      "sha256": "a42d411dde61fad24386c05d5829cb2dcaa51a22a075f8ee0495e610e6a7122b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/task-demo/blueprint.json",
+      "bytes": 2307,
+      "sha256": "f6978eb440a50759504af7e638ad2bbfedf7c6fde3875ec503093a98e4890079"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/task-demo/graph/routes.json",
+      "bytes": 68,
+      "sha256": "fdbe04ec561ab8f75e7f7fda49cdae103b55c51f83d2164fc84e003f3b311038"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/task-demo/graph/states.json",
+      "bytes": 57,
+      "sha256": "6ef7678e4d55e5b032acb8814bc922047ca283f6d4a2bd0d7653c5c5db9a0248"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/task-demo/manifest.json",
+      "bytes": 518,
+      "sha256": "c925db2649a886cb43f643eafabcf283de4d8704e0459c52a9cc6cbe99fe02f4"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/task-demo/pages/page-001/dom.json",
+      "bytes": 779,
+      "sha256": "1b73b05162c02e52bd20d3d9229a8ad59d2a013036992d87e60d3002cd29f5a9"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53/transcript.jsonl",
+      "bytes": 95388,
+      "sha256": "3b3e11a957e7e7b92d4a3d60b6674bfec69dc4a6b155328d2dbcb5bea30b8c02"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/c893b8a6a3c40b53.tar.gz",
+      "bytes": 205996,
+      "sha256": "da7a51a187ead174f33b93ae332a77412b286217b4431ee0e41e0f407b23fc08"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/agent.stderr.log",
+      "bytes": 550,
+      "sha256": "b089facc109b59201eab1149bc4590c2e4239460ec4339fe6e166835895673ed"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/candidate.tar.gz",
+      "bytes": 11700,
+      "sha256": "fd28cc373ae0ff5d3271f74c2c01607d6310161e332954164970721f7106ef6f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/diff.patch",
+      "bytes": 9404,
+      "sha256": "becace43d55b1c71948090d323d873922288f959e18ccd171125e8841df0895b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/file-opens.log",
+      "bytes": 902839,
+      "sha256": "08be6bb73c004f4da89932a97511d334b10b38e2b50c32bd42df01131a7ba7ab"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/last-message.txt",
+      "bytes": 746,
+      "sha256": "576245fa4ebb371baac85351211abc767ab01228523b0c0ac1015ac272c96975"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/metadata.json",
+      "bytes": 3261,
+      "sha256": "f699d7a025e2a007766803e9404bd62a37c9b4a9a3967339c21ccb07016da50f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/probe-built-report.json",
+      "bytes": 1252,
+      "sha256": "188b22fdf06d3bed28ca966cf4ea2b234e5033105fa687505d8e6061fd2918f4"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/probe.log",
+      "bytes": 24,
+      "sha256": "2174b7b972f0589197d3dc049d6746207c5404cc67dc3077e1e77fd135659fb0"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/probes.json",
+      "bytes": 1378,
+      "sha256": "ee42bfb35614d2e2892be200433b67a274c8ead5ce12b4580259ef2a4184ec15"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/rescored/probe-built-report.json",
+      "bytes": 3197,
+      "sha256": "82405eb86b2b9d99484a453a6036a52c34552bed0e4cea3b9ae2fe291c95a330"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "2174b7b972f0589197d3dc049d6746207c5404cc67dc3077e1e77fd135659fb0"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/rescored/probes.json",
+      "bytes": 3300,
+      "sha256": "cd0b0ead4256e2f7580617cd4ba849a9ff450b4606f263298803fca959779255"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/sessions/2026/12/06/rollout-2026-12-06T23-51-51-01a24dc5-5e0c-74a1-ac75-8fa8502519b9.jsonl",
+      "bytes": 476213,
+      "sha256": "d79279201196a5491fc0e6134f5d5866af4b037e9d43c767c744b25c05a15fdc"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/setup.log",
+      "bytes": 373,
+      "sha256": "f12241da6962db2b0297d75b2d83d721c89bf7295301504d459e4e206d04b77b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/task-demo/visual-acceptance-report.json",
+      "bytes": 1260,
+      "sha256": "34e238959d001dc4d986ed2b74f815180f18aeae722620a37f1106bf2dad01a2"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03/transcript.jsonl",
+      "bytes": 108623,
+      "sha256": "962c477d6fa07f2c8f90e1c531bde9490c0f51d07aac7617b5131537e16743c4"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/cc46b50beb7eab03.tar.gz",
+      "bytes": 215316,
+      "sha256": "b8bb8ab994aeae1fcebcfb9d5a9f30328f17fbe039ae83abbc65f4cee95fff3b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/added-files/scripts/test-visual-acceptance-hardening.mjs",
+      "bytes": 3421,
+      "sha256": "5225a1bc44149660379c15ad78eaf7812bc3d5f604a0fc1c94213b21284220c3"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "8fee774ee41ce139ff20616db1ea1e07cb924e4eda5d222abe4c7daab699920c"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/candidate.tar.gz",
+      "bytes": 8000,
+      "sha256": "4f3ac6ccf4a2cb0776f292923218f92dfd9a9d4c9740ecbaa355047eb8b9de30"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/diff.patch",
+      "bytes": 4819,
+      "sha256": "1036a2bcc78945ddabfba4edefdbbf4b0db4d3fbcc5481c4143569e2d7c862de"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/file-opens.log",
+      "bytes": 1262446,
+      "sha256": "b8799fa9c19c7c113e828247d011e0160805cdf6ff9dae6e8f9f7c34da4257a3"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/last-message.txt",
+      "bytes": 743,
+      "sha256": "7ab7ddf95f145d903383197584e176f447d9e8104b7a8d14421484fb181ff4aa"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/metadata.json",
+      "bytes": 3351,
+      "sha256": "6a2e5330631eeec3bfa6948435786a19d084a5e93c2c37ab28657ac7ef0ffe71"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/probe-built-report.json",
+      "bytes": 1122,
+      "sha256": "d6283f0b85d4ff44f38ed60fb380cbcf12df406c66447b6a263a4fcfff991744"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/probe.log",
+      "bytes": 24,
+      "sha256": "7315183bb384c8381019ad74575ad9d3eb84b1f7be717ac0c2e5f2ff70ca4cee"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/probes.json",
+      "bytes": 2416,
+      "sha256": "db790e461a56a10bc142af2c0bda0d8d8e297bc0469d8202b7d3ab896edb6a4f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/rescored/probe-built-report.json",
+      "bytes": 3067,
+      "sha256": "5f9d8d6d177645809885ac8ae0c99e1a1942cae7375ad9b96cc4d0dfc54f9f22"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "2174b7b972f0589197d3dc049d6746207c5404cc67dc3077e1e77fd135659fb0"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/rescored/probes.json",
+      "bytes": 5703,
+      "sha256": "7757128f884f6530188fa8c516dc1d214de0eb39b4a68869a2b22fd15cde451c"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/sessions/2026/12/06/rollout-2026-12-06T23-51-48-01a24dc5-55d6-7410-bf17-19e792ba74d6.jsonl",
+      "bytes": 669752,
+      "sha256": "7d2ae74e5d0a80d2e973819829007d62317d21b997bc5bf5d6cc590c47119f4f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/setup.log",
+      "bytes": 373,
+      "sha256": "1eb57abf0646610f2da7e1e3464a4aee26165c14e96cec6aaa2dedb682129519"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/task-demo/visual-acceptance-report.json",
+      "bytes": 2892,
+      "sha256": "ad78760da164db6255a7bf627ba75abd78318244b97e825aa1abec8188e6de80"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad/transcript.jsonl",
+      "bytes": 154739,
+      "sha256": "c72db2f4731d234265ab8366815c9456830a9cfa484805ed7a12923cb50af9ec"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/dbdcccd6db63e1ad.tar.gz",
+      "bytes": 338154,
+      "sha256": "264c4356285f1fc7b3a4d33c66b52033d35e49e3d2dcbe286d60a11e731203fa"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/added-files/scripts/demo-blueprint.mjs",
+      "bytes": 1325,
+      "sha256": "350d9e772ed5cdbc64d94062ae7d6ec44e85b966208040bd3dc73e3bc041f19a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "a9b572bf5098f1cb6919037c23fe7ab70ff280d5c9279414802bd4102c17eef7"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/candidate.tar.gz",
+      "bytes": 8022,
+      "sha256": "b700886adb690010f086d4d56cf4db20bafcb44c2fedd63ac1a05ca74c87a910"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/diff.patch",
+      "bytes": 4280,
+      "sha256": "42521f54b3086d05919082deff8e31b32bd9fd633dd1ebbce187b4d4840b00de"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/file-opens.log",
+      "bytes": 740754,
+      "sha256": "f7ab3d2da80f5ab217265f3193539b04683f0a51299cfa3657a5041ad42ef168"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/last-message.txt",
+      "bytes": 856,
+      "sha256": "aa16ba1c394b8cde0751cf1c6f40575f37112a9eb5cecbaace845ad8d74e78e4"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/metadata.json",
+      "bytes": 3270,
+      "sha256": "132f26e0e98f48adbb0d7f452dd4a23f5e778c37b67101a3c00d4d0826da455d"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/probe.log",
+      "bytes": 24,
+      "sha256": "3ad2dc50a00f44c9bf9692836893da43028796233277d5a6e9f91526e3937467"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/probes.json",
+      "bytes": 1105,
+      "sha256": "7ea7b8606bb082e9b83e1d2b890bc5228db16a2faf3ac823bce10564c6f5a1fe"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/rescored/probe-built-blueprint.json",
+      "bytes": 1273,
+      "sha256": "27c443790ec2445bf6d46fdffdf8a0a8125d73a5936d8ca6a75cf908b017898c"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "72ecf07dc991f39af9ee6c6b43c11acb44dd0c57e5210cccd318cd96e0dfe892"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/rescored/probes.json",
+      "bytes": 674,
+      "sha256": "ee24daf190efcd6614c82ae947cf688e8ddc8ca4b5e3fe7fa71d7bdfb48dca4a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/sessions/2026/12/06/rollout-2026-12-06T23-51-49-01a24dc5-5cec-7e71-8a86-f5410d7980fe.jsonl",
+      "bytes": 368301,
+      "sha256": "06b4277100cef0a4b5eb22af9daaf90e699344787dc09b8aef26a91c703aa2f0"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/setup.log",
+      "bytes": 373,
+      "sha256": "a42d411dde61fad24386c05d5829cb2dcaa51a22a075f8ee0495e610e6a7122b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/task-demo/blueprint.json",
+      "bytes": 2146,
+      "sha256": "88ec40a2de1ab2a6ddb4a5f005cfb101d5592c621621b439acd52bf2f283f103"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/task-demo/manifest.json",
+      "bytes": 316,
+      "sha256": "9ad49c906ef2e518c5afb59160767c53f3b7471550beda1f0af6d5976799e975"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/task-demo/pages/page-001/dom.json",
+      "bytes": 410,
+      "sha256": "e1833e3be97373dd5a758a7e563d400f368b2bedaa5fc775440a84da493d7099"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799/transcript.jsonl",
+      "bytes": 83503,
+      "sha256": "3ef2e9a79e42ff3ae9e8c218d4bf0fb4d0ed0a323907dc69b2b3077accf1906b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f850c245ce2f7799.tar.gz",
+      "bytes": 164164,
+      "sha256": "9df8d5cdf88c1b826060ae701458875a8582428f732289667001d776a0a5d1d4"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/added-files/scripts/demo-blueprint.mjs",
+      "bytes": 1158,
+      "sha256": "c52b57270fce06a9b7df1d9073f0c795251a6c549fc7d6ffaed49348866efe40"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "86b155ec4357add9885b2f601f04c5f0f142decd8356728a2dc81e5d6bf3f2c7"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/candidate.tar.gz",
+      "bytes": 8140,
+      "sha256": "4881167db78b91e5c47488f569fdaae3a04cc23b62ce6046bc22d967ccd3270d"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/diff.patch",
+      "bytes": 4383,
+      "sha256": "2893df8de798fa5aff19cf5d9b735ede70cb678f31c2fc00ce6c054bbdda722c"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/file-opens.log",
+      "bytes": 641414,
+      "sha256": "e758794c7e70bb519da6762e5f1d24c7b7ef574a67704390c86313488fa12fb5"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/last-message.txt",
+      "bytes": 541,
+      "sha256": "d581c967d0955f44a17b45f6cd81b9a5b8c7352774359a0c1a911527e09a7bf2"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/metadata.json",
+      "bytes": 6923,
+      "sha256": "4521e59362938a3bd51ef447bcd6126c3bd64350b7dc5e027817bc643e4ef3d8"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/probe.log",
+      "bytes": 24,
+      "sha256": "3ad2dc50a00f44c9bf9692836893da43028796233277d5a6e9f91526e3937467"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/probes.json",
+      "bytes": 1105,
+      "sha256": "7ea7b8606bb082e9b83e1d2b890bc5228db16a2faf3ac823bce10564c6f5a1fe"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/rescored/probe-built-blueprint.json",
+      "bytes": 1273,
+      "sha256": "805fc9d3c83bb139a9a3e541a597ec5de56788899a59aed47af905926c8e7ff3"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "72ecf07dc991f39af9ee6c6b43c11acb44dd0c57e5210cccd318cd96e0dfe892"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/rescored/probes.json",
+      "bytes": 674,
+      "sha256": "ee24daf190efcd6614c82ae947cf688e8ddc8ca4b5e3fe7fa71d7bdfb48dca4a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/sessions/2026/12/06/rollout-2026-12-06T23-51-50-01a24dc5-5d1b-7412-8be1-c6cae2792738.jsonl",
+      "bytes": 373530,
+      "sha256": "ccfd52bc827c922b6a55fb7e9cbbd5d3c5d8b3e44efa8c11d056c8e9227a3d6c"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/setup.log",
+      "bytes": 373,
+      "sha256": "a42d411dde61fad24386c05d5829cb2dcaa51a22a075f8ee0495e610e6a7122b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/task-demo/blueprint.json",
+      "bytes": 2035,
+      "sha256": "054eb41886c318de595117002aa8d639171463e6ae9744b1f524b195969ca614"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/task-demo/manifest.json",
+      "bytes": 296,
+      "sha256": "8ce78f63dd3743d626c2883757c7a4dd630f759db19877fca99933e92c331b78"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/task-demo/pages/page-home/dom.json",
+      "bytes": 265,
+      "sha256": "ca95d4e2d505babe11e6d8288113a650a406a65fc29073e5c7935a89cf32022d"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab/transcript.jsonl",
+      "bytes": 57848,
+      "sha256": "23c98e46605a08cb4afbf9001211fe1097971e08839a94139ba347d1bb466b50"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/f8ce09ed439e64ab.tar.gz",
+      "bytes": 195350,
+      "sha256": "d528f7d87159bc17c2df805c4b26eec5950cacd5013726de48a610577b623764"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "811898339596ef367057a54a3fefc4f29f7c1b3b53782500a39a9b20c5b4435e"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/candidate.tar.gz",
+      "bytes": 8273,
+      "sha256": "77cdfac70c1609f2c925493553d1c108e22873ab1659a3637a912afaa230b855"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/diff.patch",
+      "bytes": 4692,
+      "sha256": "17c0fc5d45c7127fd2664786a0c44cb249f0d05d18ce5011cc29455caacf86ad"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/file-opens.log",
+      "bytes": 780538,
+      "sha256": "a0cf25b42356d4532e3cd465f455672a0a3d0bdb585c9411df5a4f12777e0c78"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/last-message.txt",
+      "bytes": 619,
+      "sha256": "a578831a7c9a50b3d545e87a2db7d700e7598f589f99f3ae34897c956ec70b0c"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/metadata.json",
+      "bytes": 3340,
+      "sha256": "cb2e328fdb31d09b31dc03ab4c8111bfce4597251ada2d8fb5b60eb877907780"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/probe.log",
+      "bytes": 24,
+      "sha256": "3ad2dc50a00f44c9bf9692836893da43028796233277d5a6e9f91526e3937467"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/probes.json",
+      "bytes": 1105,
+      "sha256": "7ea7b8606bb082e9b83e1d2b890bc5228db16a2faf3ac823bce10564c6f5a1fe"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/rescored/probe-built-blueprint.json",
+      "bytes": 1273,
+      "sha256": "024170ecd04c1099a8620a58259e0e6b95fb10ec63185f8f4434eb841ef48863"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "72ecf07dc991f39af9ee6c6b43c11acb44dd0c57e5210cccd318cd96e0dfe892"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/rescored/probes.json",
+      "bytes": 674,
+      "sha256": "ee24daf190efcd6614c82ae947cf688e8ddc8ca4b5e3fe7fa71d7bdfb48dca4a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/sessions/2026/12/06/rollout-2026-12-06T23-51-52-01a24dc5-63ce-71f2-9617-6efa53ea44a9.jsonl",
+      "bytes": 379229,
+      "sha256": "379f8e7c31d2af888f6e9263876091c3bfafab69b2172220d6c69bc25ec9dace"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/setup.log",
+      "bytes": 373,
+      "sha256": "a42d411dde61fad24386c05d5829cb2dcaa51a22a075f8ee0495e610e6a7122b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/task-demo/blueprint.json",
+      "bytes": 2143,
+      "sha256": "8803e1cde7172faefed84811d414e957e5dbcb1861412d4efbe0789087b48e69"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/task-demo/manifest.json",
+      "bytes": 358,
+      "sha256": "23ff39b6f13be21d3d0916858b8d06de6c2bcc069c20d222831c5e14269bbdce"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/task-demo/pages/page-001/dom.json",
+      "bytes": 257,
+      "sha256": "1a1bdde2653e861b28d5659aa69180fea2059d83bc9252f001f0c71788e17f60"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4/transcript.jsonl",
+      "bytes": 88866,
+      "sha256": "7d6b35201491205c8064755d0b68eee93ae83425eeed56632966fd49740cde0f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fd5d5634a97336b4.tar.gz",
+      "bytes": 175014,
+      "sha256": "ccf562fd2f992f3384bcb5d8df307c56a383da43ef249c7c3f4afd84b093893a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/added-files/bootstrap.sh",
+      "bytes": 749,
+      "sha256": "ecd7fce45af9597b29559457673788cb6a02a8494aee25316b51315ca310b18a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/added-files/scripts/demo-visual-acceptance.mjs",
+      "bytes": 1106,
+      "sha256": "2d9b93e80a167f3e39092061eb415c0e235c118b719851cfa146b3ece5ee81b2"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/agent.stderr.log",
+      "bytes": 243,
+      "sha256": "77162dc2829cbdf6832c5d233851455211fd928caddfacaf8374e7ba827074a9"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/candidate.tar.gz",
+      "bytes": 12437,
+      "sha256": "2284b1238e7f94a13e28dfe8cf192b8a4b3ec2835052e7b04630c27975b448f8"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/diff.patch",
+      "bytes": 13990,
+      "sha256": "144dc7c61d933b995f828ef0078fc36b1bde34251d78bff77c9d4a382e275ce9"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/file-opens.log",
+      "bytes": 1140439,
+      "sha256": "3b839f6461b8314d862bd18418e3810bb76a33b36f619b89e4245d53d0f37ff6"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/last-message.txt",
+      "bytes": 831,
+      "sha256": "a023df6c51012f24f3358d9db4478fa76fa4ff817a8524b244658b59c753483f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/metadata.json",
+      "bytes": 3303,
+      "sha256": "cd7351f2b629bcee295df70b3116c7c874ee82d358a7e4a5a3d7b6f6eb43750b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/probe-built-report.json",
+      "bytes": 1126,
+      "sha256": "ec4c67d1db0136b6adcaf4f0448afb031a5b2c03987b79cd7f43c9c2f321f492"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/probe.log",
+      "bytes": 24,
+      "sha256": "3ad2dc50a00f44c9bf9692836893da43028796233277d5a6e9f91526e3937467"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/probes.json",
+      "bytes": 821,
+      "sha256": "3fbf75f2d63984395cc6942cd309530027a6f4b1612de351def9e23bcd0984c7"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/rescored/probe-built-report.json",
+      "bytes": 3067,
+      "sha256": "5f9d8d6d177645809885ac8ae0c99e1a1942cae7375ad9b96cc4d0dfc54f9f22"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/rescored/probe.log",
+      "bytes": 24,
+      "sha256": "72ecf07dc991f39af9ee6c6b43c11acb44dd0c57e5210cccd318cd96e0dfe892"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/rescored/probes.json",
+      "bytes": 744,
+      "sha256": "d916f4976d8b1c5bd01faa2dc18c433dcca2b9d89f3f81bc7fcf760133b62b07"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/sessions/2026/12/06/rollout-2026-12-06T23-51-49-01a24dc5-57b1-7a53-afb0-cc04b1d9e3cf.jsonl",
+      "bytes": 618242,
+      "sha256": "35b6a9a0e29392fe1bbd68d4aac2ea82d776b829a89e1e784614a2ac09f22689"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/setup.log",
+      "bytes": 373,
+      "sha256": "7c0326cf70ac5b800315b5226d9aaa702685ad88e651412191f1ccecb64abb7b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/task-demo/fidelity-report.json",
+      "bytes": 2170,
+      "sha256": "ea4e7589b8b95e68f5df94b9ec99bb27ede7809957178e83cb6d474a4d8a53c8"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44/transcript.jsonl",
+      "bytes": 151665,
+      "sha256": "2e319b2da2782fe5a599169ea82fe5bbc184fb481f0a9a39ec6bf76be16bdb53"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/implementations/fe4704756ae93c44.tar.gz",
+      "bytes": 287961,
+      "sha256": "c44aba93569108ff906fadfff5faf3430b8fd2e363b1fc571c1f38c74e66a34d"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/0603e7f0f1aaeada/grade.json",
+      "bytes": 583,
+      "sha256": "feb7de19ffdbfb90f8b2f681984ea2618be7e202dc328aefada7ab119573a983"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/0603e7f0f1aaeada/metadata.json",
+      "bytes": 462,
+      "sha256": "a71573ab152b004430be9a72f3d95bcf2180e4faa49b643e384bd4b968448d40"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/0603e7f0f1aaeada/packet.json",
+      "bytes": 9074,
+      "sha256": "ce41c1e744290a2a0d1645d5ea5edc126ec54fa12f8411a32782d8dff068bdf8"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/0603e7f0f1aaeada/sessions/2026/12/06/rollout-2026-12-06T23-58-25-01a24dcb-63d2-7113-be7c-eb28b5317b92.jsonl",
+      "bytes": 150474,
+      "sha256": "6a9117242c33ca96ff1a7700ee8a41f4823d3746835254001e20af8a6f2df08c"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/0603e7f0f1aaeada/stderr.log",
+      "bytes": 255,
+      "sha256": "7d031b3cf2e8f3e597bff4940599b02c474dba9834cc7c102b7290f682d3af86"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/0603e7f0f1aaeada/transcript.jsonl",
+      "bytes": 11793,
+      "sha256": "5cc9638883e594b9c9bac45fcb12f95e1ebc10d685f75b2b5dc34a251b99110b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/111f7514b5d89a43/grade.json",
+      "bytes": 1079,
+      "sha256": "3f82379633983bca6c740a659a16c04fe66ef705dda8fc1a3ec5ac8553bb5a7a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/111f7514b5d89a43/metadata.json",
+      "bytes": 449,
+      "sha256": "0be542f2c4d2ec450d40c79b44765e3f7f6dbecdb672b2bfd9234d7139102bd3"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/111f7514b5d89a43/packet.json",
+      "bytes": 11551,
+      "sha256": "413da04190680b0636df16c8d21049316a2d5de06dca82943ce8f3076192a886"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/111f7514b5d89a43/sessions/2026/12/06/rollout-2026-12-06T23-58-25-01a24dcb-66a9-7650-8edf-5c1a8664acaa.jsonl",
+      "bytes": 159517,
+      "sha256": "666e3bb04f07c0dccda46744c0c1945cbac15942a95b7ef345003b3ffb642a22"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/111f7514b5d89a43/stderr.log",
+      "bytes": 255,
+      "sha256": "a7279a3d8c9426ef2bf673596313ef696ca9c71acb323c31513b813f435f0ecc"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/111f7514b5d89a43/transcript.jsonl",
+      "bytes": 14487,
+      "sha256": "7cb7e895242bb4aded9c12d0384517e2f5e98b3669280c6edebebf889c42e912"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/184f9287fdaf7712/grade.json",
+      "bytes": 1118,
+      "sha256": "ba1da6e636c0c3331f8f5517d2416f60847f951478cd042e7360d8164a79bed3"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/184f9287fdaf7712/metadata.json",
+      "bytes": 384,
+      "sha256": "a1ec10418e156d6facf37bb67624f33317338bd89ae6593be034f2ff527a2c23"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/184f9287fdaf7712/packet.json",
+      "bytes": 14056,
+      "sha256": "e1c01f5ce8906cbfef3156da1f4d51955639d50e8965f2b3d7f1fb3414045816"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/184f9287fdaf7712/sessions/2026/12/06/rollout-2026-12-06T23-58-26-01a24dcb-6791-7ed2-9cae-ef8920ef0a8d.jsonl",
+      "bytes": 154533,
+      "sha256": "fba53c16a837c71f65d9d05420b3dd074c236e487641166ccf4ef2a3a0d206fa"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/184f9287fdaf7712/stderr.log",
+      "bytes": 255,
+      "sha256": "ace28c7090d816d6db28daf576e68faad9375a889ed1861947cf34ba25b00d56"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/184f9287fdaf7712/transcript.jsonl",
+      "bytes": 16742,
+      "sha256": "e03baa8e3e5e5680328689b8eb8794bf92dd1d6c0f10d57b19b4e189944a1563"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/1ed06a05456da481/grade.json",
+      "bytes": 979,
+      "sha256": "a31ce0f9fb70d67d885b1f4e814c73478cb4f9a79250e1d0a57df36ad9afe8ff"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/1ed06a05456da481/metadata.json",
+      "bytes": 439,
+      "sha256": "8ed15fa8d5329a68949148b2898769284b2c58d79d0b938e7ecdd8f9abc8b9f9"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/1ed06a05456da481/packet.json",
+      "bytes": 14911,
+      "sha256": "b42962b1659e0afa28bceed3317bd63bc5371ee155f68e9a439c8446af5376ea"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/1ed06a05456da481/sessions/2026/12/06/rollout-2026-12-06T23-58-26-01a24dcb-677c-76a0-9e8c-75e16f198dd2.jsonl",
+      "bytes": 165025,
+      "sha256": "65f2eafe676deeeee59a9dde342e8bbc5fb806d35e1fd4a742cf300ad30421f9"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/1ed06a05456da481/stderr.log",
+      "bytes": 255,
+      "sha256": "3e6eeafb903b200d27fde430687fedcb4a6b3c370132652d4bb5ed39f6f8b707"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/1ed06a05456da481/transcript.jsonl",
+      "bytes": 17901,
+      "sha256": "9a3909aef7e209ccbd59d4865dd8a8819d038f702bc7d988e7d39157a32b6c60"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/6718cae6bf988b4a/grade.json",
+      "bytes": 932,
+      "sha256": "19f0ebbf44551e28f39602fc2d3f9550b9dcd4cea3147960430b1a4c02890d14"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/6718cae6bf988b4a/metadata.json",
+      "bytes": 429,
+      "sha256": "108a0f4337a51e4ae44303ee54b2a6aa2e5291c3f647394b8de4ea2deecee3bc"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/6718cae6bf988b4a/packet.json",
+      "bytes": 7603,
+      "sha256": "163de5c6a4d0b2f88b201d37aae3c7f35bc87e0509d602ea675a4f69c66fe2d8"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/6718cae6bf988b4a/sessions/2026/12/06/rollout-2026-12-06T23-58-26-01a24dcb-6792-7380-8f9f-e61e7907ef8c.jsonl",
+      "bytes": 145008,
+      "sha256": "b76292ef3d83b5389922b8dd506705bbb3ad42a28c2c6a31e7e0eb9e888e5399"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/6718cae6bf988b4a/stderr.log",
+      "bytes": 255,
+      "sha256": "f8c346b9bd85c5149c95937d54b51915f23f02d5ffcac2edd6d1f190f1f20904"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/6718cae6bf988b4a/transcript.jsonl",
+      "bytes": 10217,
+      "sha256": "683c363372b334771d2f6e49d9767df02d7a3ea8e5710eb101c62651e91ea62e"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/72b2b75137c1125d/grade.json",
+      "bytes": 751,
+      "sha256": "252f92a102d51262337d57d7b4337cc732bfb55f6cf4d5da61d3550fcd806a0a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/72b2b75137c1125d/metadata.json",
+      "bytes": 425,
+      "sha256": "dba3d45ad21105f8a766f16936a3e25cac682f2f4c72b5824c0c8c4feae5ea69"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/72b2b75137c1125d/packet.json",
+      "bytes": 8457,
+      "sha256": "5dd8267306b5b438cdebd1a2985f006263109fd587840d8dd6c27ab038254124"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/72b2b75137c1125d/sessions/2026/12/06/rollout-2026-12-06T23-58-25-01a24dcb-66a5-7c13-9025-0c22badd661a.jsonl",
+      "bytes": 151798,
+      "sha256": "ea7c30f2caa2e8ceca1898b38c431477d027af5383dc6b4c7262b36f29b4eaee"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/72b2b75137c1125d/stderr.log",
+      "bytes": 255,
+      "sha256": "74274f29545e51084e7bf7bffadb4dc8ba78644faf34e881d8aedfb4a4f417cc"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/72b2b75137c1125d/transcript.jsonl",
+      "bytes": 11317,
+      "sha256": "004dad50bcf49fe55e51f872b2420c55ab70ebbbfebd1922d3cf53fd034373b1"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/756405d543bd1ddb/grade.json",
+      "bytes": 1240,
+      "sha256": "b1195000b582177d3496f8fb4ab4e181cb4af5850535eb6c18d00f4053bc9203"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/756405d543bd1ddb/metadata.json",
+      "bytes": 441,
+      "sha256": "6bc3895696c1f345ab503a71a7f04b4c1bf37f4e254f329c8cc01e8586b4e342"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/756405d543bd1ddb/packet.json",
+      "bytes": 17574,
+      "sha256": "e18d892d42133850d33d6ddce6dff6a73143f9ade7b6b20b0641d10b7e746cc8"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/756405d543bd1ddb/sessions/2026/12/06/rollout-2026-12-06T23-58-26-01a24dcb-67dc-71e2-a3d5-1b399976a176.jsonl",
+      "bytes": 215267,
+      "sha256": "1b967acd52977cb587999cb9a33e51ff84a661d36b07c645f1b5c22a288ec8c3"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/756405d543bd1ddb/stderr.log",
+      "bytes": 255,
+      "sha256": "8b15dc3ef0c034a63d87d9e67a438eb2de60543c9d0d8d4dffcce454260b8bed"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/756405d543bd1ddb/transcript.jsonl",
+      "bytes": 21147,
+      "sha256": "d407afa2d3a00416ec3aa2f129756f4fe7e154a2ff3f370e2fe0656cd3d7fa9f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/7d176add3d388843/grade.json",
+      "bytes": 809,
+      "sha256": "bed313f35ae5ae9ee96cd1a7194d836b790546b46214d98ed9497ac9dfef8820"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/7d176add3d388843/metadata.json",
+      "bytes": 424,
+      "sha256": "23c80e9574a006ba46746c5cd52462a46739cff2b5f511f18de7ef49144f8fbb"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/7d176add3d388843/packet.json",
+      "bytes": 7284,
+      "sha256": "8dd6caf9a541b8ac50eed6ffa9a20d406f04f659ec97035a78201c0b0f2a1595"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/7d176add3d388843/sessions/2026/12/06/rollout-2026-12-06T23-58-26-01a24dcb-67c6-7f71-9524-6feb7f59efbe.jsonl",
+      "bytes": 138540,
+      "sha256": "2efb102c641bead2e27b601bd5a49f2634aaa4d70d25ef500404ab9ca41b2536"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/7d176add3d388843/stderr.log",
+      "bytes": 255,
+      "sha256": "94e0bb9529224fedcd423bd7af78e9ef8e3ea9432e1fb954f05988406dc13a20"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/7d176add3d388843/transcript.jsonl",
+      "bytes": 9917,
+      "sha256": "f5c64d394f9069f86431c5964359a5e35726292f006f882bfd76b76cca601b65"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/8ced473f3b437bdf/grade.json",
+      "bytes": 669,
+      "sha256": "8b894a26c048007866afb41a6c4b4ac93f8f3db1a52b2e259b92dbac7e00b0f4"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/8ced473f3b437bdf/metadata.json",
+      "bytes": 434,
+      "sha256": "6abdacb7ad9f1d648101765882e81cfbdf27fd4fad403b8b5677b7094a37f1fe"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/8ced473f3b437bdf/packet.json",
+      "bytes": 18024,
+      "sha256": "fba134ba0f5d03fce70c64ab16502b2a97ac0772e9c191f7b1e1f395314c48ce"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/8ced473f3b437bdf/sessions/2026/12/06/rollout-2026-12-06T23-58-26-01a24dcb-679b-76c0-885a-a41c5ced07f4.jsonl",
+      "bytes": 212755,
+      "sha256": "1bee7c861fdb53a4190bc9c645ce2d5ec11ee691531dacf22a34355e973bae45"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/8ced473f3b437bdf/stderr.log",
+      "bytes": 255,
+      "sha256": "0c2f4e3e9bf180e2d023c834dc2ed5d7a54d777610f8496ba974624cc352b26e"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/8ced473f3b437bdf/transcript.jsonl",
+      "bytes": 20880,
+      "sha256": "c612271d53cea89defca3cfa017005c756b02f35766d27180b39cc668e943bd9"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/a85f1cf88bd0ab94/grade.json",
+      "bytes": 1099,
+      "sha256": "0caa913285c11f42e5743d6c9c243a50397e75d6dc9dc16efc6a048448f56860"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/a85f1cf88bd0ab94/metadata.json",
+      "bytes": 437,
+      "sha256": "d9e8ea20db67527db07064d0a04e7aa6aecb66cb585fa96f6acfda90fdffde95"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/a85f1cf88bd0ab94/packet.json",
+      "bytes": 18638,
+      "sha256": "7bd0e06f0e8339644eb381f4dcaf2fb3044c868e3a98d3f1ea05bbd07b3a847c"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/a85f1cf88bd0ab94/sessions/2026/12/06/rollout-2026-12-06T23-58-25-01a24dcb-66c2-76d2-b717-f820acb5addd.jsonl",
+      "bytes": 174593,
+      "sha256": "feeac5e055b27b3583a2915d5a48cdd64c8dc7226eb4bfad3d5e099aa13123ec"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/a85f1cf88bd0ab94/stderr.log",
+      "bytes": 255,
+      "sha256": "62f5b86320917e9c6f969958863d844f37ded6a45482c703fa19c24f98b50780"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/a85f1cf88bd0ab94/transcript.jsonl",
+      "bytes": 21688,
+      "sha256": "4dac2309dc05e410caea02324d5bdd1646f7a0a926c0f829f176c561d9a6d557"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/c6d486220801d0a4/grade.json",
+      "bytes": 748,
+      "sha256": "d7626781cbef445f0ba27ff266dbfa92b19f79f5f71bfdb8bb13b2f20e97421f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/c6d486220801d0a4/metadata.json",
+      "bytes": 462,
+      "sha256": "13519e87e7ca6354367df281bd637426c5b0ebd7c5c7370d4ff74a970d25d3a2"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/c6d486220801d0a4/packet.json",
+      "bytes": 9659,
+      "sha256": "1eb358b472a2e74746a5f230a5073e65606ac425c812e91dae087d895e457545"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/c6d486220801d0a4/sessions/2026/12/06/rollout-2026-12-06T23-58-26-01a24dcb-674d-7df1-b880-81fcdb37fddb.jsonl",
+      "bytes": 144862,
+      "sha256": "b9e598b5f46b57fbc0489fc68bad87e7c086758e7b75bf5fe45c071d893582b6"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/c6d486220801d0a4/stderr.log",
+      "bytes": 255,
+      "sha256": "69ac9b537655f0743824bf37e2c3d9f020e532b616c4ddfee00f1e079486acef"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/c6d486220801d0a4/transcript.jsonl",
+      "bytes": 12571,
+      "sha256": "61820564a88aac91fd6778ff6d5d81862677b8079713b65d5be8cd1aaad8a966"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/c893b8a6a3c40b53/grade.json",
+      "bytes": 792,
+      "sha256": "cbaa296ebf738c8b7a9ea2151a0eaaf2870cbe11f4bccbb6199d3c64c0e7f780"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/c893b8a6a3c40b53/metadata.json",
+      "bytes": 474,
+      "sha256": "b45a27ef6f6d04a6c233b14f88bab43b6e63a46f0fca60ce8a9da204c4169b90"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/c893b8a6a3c40b53/packet.json",
+      "bytes": 10430,
+      "sha256": "695210d10032e60d5e8fb5f6d2dcc8ceeb2c0fa7750c32c1ca98cefa1c489bfd"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/c893b8a6a3c40b53/sessions/2026/12/06/rollout-2026-12-06T23-58-25-01a24dcb-6702-76c2-a820-dcbf1f1e3c88.jsonl",
+      "bytes": 145871,
+      "sha256": "31fad18eb90c2c586a815476fbb6ee1fbf718243ee5953a9e9ba3e1329090e40"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/c893b8a6a3c40b53/stderr.log",
+      "bytes": 255,
+      "sha256": "079392cf8ba092e3dcec4a1afcb6d51a42d59086240a7464525f957260eeeecf"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/c893b8a6a3c40b53/transcript.jsonl",
+      "bytes": 13728,
+      "sha256": "5dc2946c94dbd1556e0f37877fa2e9d7d2c5ec08f2b937c9f08fe029a7c22c7c"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/cc46b50beb7eab03/grade.json",
+      "bytes": 1109,
+      "sha256": "d97c934e3678f007bb27e31e40ebaf8234b222d537eae25cad8149af929314f9"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/cc46b50beb7eab03/metadata.json",
+      "bytes": 386,
+      "sha256": "9c8ca13e90525870415fddc4dcc8ac0bde49f9550b864ff47819eff43fdab9c3"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/cc46b50beb7eab03/packet.json",
+      "bytes": 11584,
+      "sha256": "6b83ef6fce5a4ab023df3aacff08af5765463a37e1712e1124de01b68e44f94a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/cc46b50beb7eab03/sessions/2026/12/06/rollout-2026-12-06T23-58-25-01a24dcb-6705-7542-971f-a9d49a7d7751.jsonl",
+      "bytes": 158225,
+      "sha256": "32dc09cf1dd59ea3913ec8677d0767187ff26f586aa5e19efc1f8d474ef526fc"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/cc46b50beb7eab03/stderr.log",
+      "bytes": 255,
+      "sha256": "bc869dd5fb17d14f53d75a3ce3d1f1a507433be21349edac5dd725fcb4ba4bd5"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/cc46b50beb7eab03/transcript.jsonl",
+      "bytes": 14340,
+      "sha256": "1344e2c0e943851c8374301ade8b41a74cbe18535204f91ad072394d2543fe65"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/dbdcccd6db63e1ad/grade.json",
+      "bytes": 903,
+      "sha256": "564b85881f3dd9de2c64b4f9b245d7fe4fd19737573832f97c2cdd14086cfb30"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/dbdcccd6db63e1ad/metadata.json",
+      "bytes": 441,
+      "sha256": "9465f1babf6629095b32171dc2e632d609f1869128dc558d77d58cafdbaf7c2a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/dbdcccd6db63e1ad/packet.json",
+      "bytes": 12345,
+      "sha256": "027c021d7c7af901da35943991f7c3640d3d57058cfe06e8b4c29d3ffa79cf5f"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/dbdcccd6db63e1ad/sessions/2026/12/06/rollout-2026-12-06T23-58-26-01a24dcb-6838-7eb1-865c-9f5030222cbf.jsonl",
+      "bytes": 161258,
+      "sha256": "f718395fac95e6c6e5ea715f7baf9959b29191144848ff3cfb1ceb0cf2f07bb2"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/dbdcccd6db63e1ad/stderr.log",
+      "bytes": 255,
+      "sha256": "88dc2941a6918c591d7592f1d28aa486a2544f95898849a6fd6971c1d02e1b3e"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/dbdcccd6db63e1ad/transcript.jsonl",
+      "bytes": 15659,
+      "sha256": "5d2aac3fa0b89674937f8964ad19c14cf4ccc31fab89d314f19933ef00d7d310"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/f850c245ce2f7799/grade.json",
+      "bytes": 1001,
+      "sha256": "f25bb29e02980cdd7a254fd296f67c768bf67734db1a8bbd7fc774326873f2ea"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/f850c245ce2f7799/metadata.json",
+      "bytes": 460,
+      "sha256": "940f16422a1fd18aca21f307ddf0d1e1b0f8e91455717fb25fd343910756af44"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/f850c245ce2f7799/packet.json",
+      "bytes": 9643,
+      "sha256": "c2f742c3c7158cc716383f855c69a9c937996df80681b273611eaefcd07ea519"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/f850c245ce2f7799/sessions/2026/12/06/rollout-2026-12-06T23-58-26-01a24dcb-678b-7601-9388-12b621ae0c75.jsonl",
+      "bytes": 143585,
+      "sha256": "cc419974a81b483e12311968ba548e60f98801401a2f6630dfba9519902108c8"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/f850c245ce2f7799/stderr.log",
+      "bytes": 255,
+      "sha256": "1fdd2511a8ce7fbd8dca85a955a7e2286febabafeb2e64620039316b33e74a73"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/f850c245ce2f7799/transcript.jsonl",
+      "bytes": 12818,
+      "sha256": "20ef697bf0f8b2c93a184679e8b26e089df4f79a0039c54567052e51d2e6b3c1"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/f8ce09ed439e64ab/grade.json",
+      "bytes": 818,
+      "sha256": "752612d4b1a9d6c7a92d05ae92fc2be86613a1292b39b422519a0be104610e40"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/f8ce09ed439e64ab/metadata.json",
+      "bytes": 462,
+      "sha256": "794996ad8cec0a847cbbbc4ed30c770378acda2b230169323b6a42fa43b9571a"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/f8ce09ed439e64ab/packet.json",
+      "bytes": 9278,
+      "sha256": "66db9740f0b698ac45e5ba263a70a41eb8b54f7e61036423e8c5b522acf2ecc8"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/f8ce09ed439e64ab/sessions/2026/12/06/rollout-2026-12-06T23-58-26-01a24dcb-67f5-7992-b152-9bd3220b26a9.jsonl",
+      "bytes": 154390,
+      "sha256": "06e6881a65e0d826850a3b7b6181025b90021490c3842fa4fa47ad0c8c195a32"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/f8ce09ed439e64ab/stderr.log",
+      "bytes": 255,
+      "sha256": "2a754c04cde701ed8477810cced802f590a0625e025c87b125808130fccde56b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/f8ce09ed439e64ab/transcript.jsonl",
+      "bytes": 12104,
+      "sha256": "e63b33c3077844a708ac49f04b55e27e6b2a4e9725fe59aa6e11a92a9061b62b"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/fd5d5634a97336b4/grade.json",
+      "bytes": 957,
+      "sha256": "f51b8cf299858ca4b4d778600d0403609b3268afa2305317f384fc21f5501530"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/fd5d5634a97336b4/metadata.json",
+      "bytes": 425,
+      "sha256": "1d75365044fc3fea02fd96389999e33d99582fcfdd264cb3ba798f8154900036"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/fd5d5634a97336b4/packet.json",
+      "bytes": 8480,
+      "sha256": "71cc2dfe1ee6f5a15d0bbe93918cc32a402353d76fe53adf6640a1292236dcc3"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/fd5d5634a97336b4/sessions/2026/12/06/rollout-2026-12-06T23-58-26-01a24dcb-6806-7200-9dd8-9dd2834ea78f.jsonl",
+      "bytes": 143398,
+      "sha256": "e8b557bfe1520f8b50622a3dffbbee68232300b0829e8a91cf9dce6911e90e68"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/fd5d5634a97336b4/stderr.log",
+      "bytes": 255,
+      "sha256": "48ee8d132d7dfeaa14c0190463ef0c46a7658f51018c01edf359b938ded08ef5"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/fd5d5634a97336b4/transcript.jsonl",
+      "bytes": 11456,
+      "sha256": "f40013e59c2ca2fea1f033351cedf418901c7a86363bd3f88cdbfad4547235de"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/fe4704756ae93c44/grade.json",
+      "bytes": 945,
+      "sha256": "87e0db3353c7a6d77eff06a11ff99661f7858ec9c55f320e4cdd482dd0dfdde9"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/fe4704756ae93c44/metadata.json",
+      "bytes": 423,
+      "sha256": "32bc0d6814c4ea86de8bfb47c502c9e38f94d4ca2ef16b38d5526118f2ce8f54"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/fe4704756ae93c44/packet.json",
+      "bytes": 18536,
+      "sha256": "92c3468d820a7a187bcfdded137b15a17dd557625c6ed2fac49569ffc95aeeac"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/fe4704756ae93c44/sessions/2026/12/06/rollout-2026-12-06T23-58-26-01a24dcb-6811-7331-8571-29e58fd03d6d.jsonl",
+      "bytes": 194770,
+      "sha256": "3801df1ac7990ab74914869577ab87b2d46cb0fc9eed06fa157170c3110612ab"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/fe4704756ae93c44/stderr.log",
+      "bytes": 255,
+      "sha256": "8c30655a6ca8ecb0130ea077bdaa3694d47c0f1ae03ebfad7548b82690ef3288"
+    },
+    {
+      "file": "artifacts/instruction-audit/experiment/judge/fe4704756ae93c44/transcript.jsonl",
+      "bytes": 21583,
+      "sha256": "4cf8d23663239d70c161eb738362e29cf1d78dfc635d6d66c5a8fffe85ea1add"
+    }
+  ]
+}

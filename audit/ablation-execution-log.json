@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "preregistrationUnchanged": true,
+  "excludedAttempts": [
+    {
+      "kind": "transport/runtime setup",
+      "validScoredImplementations": 0,
+      "causes": [
+        "Blocked worker-to-coordinator TCP",
+        "Missing adjacent Codex code-mode host/exec-server runtime"
+      ],
+      "action": "Reverse SSH loopback forwarding verified and complete runtime supplied"
+    },
+    {
+      "kind": "unbalanced host sandbox support",
+      "returned": 18,
+      "validHostImplementations": 1,
+      "invalidWorkerImplementations": 17,
+      "causes": [
+        "Bubblewrap sandbox absent on workers"
+      ],
+      "action": "Excluded all 18, including the one host result; moved every scored agent to identical coordinator sandbox via cluster batch delegates"
+    }
+  ],
+  "scoredAttempt": {
+    "status": "complete",
+    "implementations": 18,
+    "implementationExitZero": 18,
+    "judgeGrades": 18,
+    "implementationModel": "gpt-6-luna",
+    "judgeModel": "gpt-5.6-terra",
+    "conditionComparisonsOnlyText": true,
+    "sourceBundleSha256": "39ec74e05207bad4e6e77ec94c68b55b25f09ed9cc60a86c0421eb66d4285cd2"
+  },
+  "probeCorrection": "audit/ablation-probe-correction.json",
+  "networkControlDeviation": "Network egress was not packet-level isolated or audited. Transcript command scans found no external network commands; this falls short of the registered endpoint-only network control.",
+  "rawEvidence": "artifacts/instruction-audit/experiment"
+}

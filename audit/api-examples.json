@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "{\"email\":\"$EMAIL\",\"password\":\"correct-horse-battery\"}",
+      "requiresExternalService": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "{\"email\":\"$EMAIL\",\"password\":\"correct-horse-battery\"}",
+      "requiresExternalService": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "headers": {
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": null,
+      "requiresExternalService": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks",
+      "headers": {
+        "content-type": "application/json",
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": "{\"url\":\"https://example.com\",\"pipeline\":\"v2\",\"targetAuthorization\":{\"authorized\":true,\"scope\":\"full-site\"}}",
+      "requiresExternalService": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks",
+      "headers": {
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": null,
+      "requiresExternalService": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/<taskId>",
+      "headers": {
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": null,
+      "requiresExternalService": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/tasks/<taskId>",
+      "headers": {
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": null,
+      "requiresExternalService": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard",
+      "headers": {
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": null,
+      "requiresExternalService": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/quota/usage",
+      "headers": {
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": null,
+      "requiresExternalService": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/billing/checkout",
+      "headers": {
+        "content-type": "application/json",
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": "{\"credits\":100}",
+      "requiresExternalService": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/onboarding",
+      "headers": {
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": null,
+      "requiresExternalService": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/onboarding/steps/profile",
+      "headers": {
+        "content-type": "application/json",
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": "{\"payload\":{\"fullName\":\"Dev\"},\"skip\":false}",
+      "requiresExternalService": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/onboarding/complete",
+      "headers": {
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": null,
+      "requiresExternalService": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/templates",
+      "headers": {},
+      "body": null,
+      "requiresExternalService": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/templates?category=dashboard",
+      "headers": {},
+      "body": null,
+      "requiresExternalService": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/versions/tasks/<taskId>",
+      "headers": {
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": null,
+      "requiresExternalService": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity",
+      "headers": {
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": null,
+      "requiresExternalService": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity/unread",
+      "headers": {
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": null,
+      "requiresExternalService": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/plans/effective",
+      "headers": {
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": null,
+      "requiresExternalService": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/github/publish",
+      "headers": {
+        "content-type": "application/json",
+        "Authorization": "Bearer $TOKEN"
+      },
+      "body": "{\"owner\":\"you\",\"repo\":\"my-clone\",\"dir\":\"artifacts/<jobId>-project\"}",
+      "requiresExternalService": true
+    }
+  ]
+}

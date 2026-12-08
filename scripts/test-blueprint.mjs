@@ -46,8 +46,20 @@ const p1 = parseInstructions("only clone the pricing page; exclude the blog and 
 check("parse: include captured", p1.scope.include.some((s) => /pricing/i.test(s)));
 check("parse: exclude captured", p1.scope.exclude.some((s) => /blog/i.test(s)));
 check("parse: applied flag true", p1.applied === true);
+const mixed = parseInstructions("Only clone the pricing page and exclude the blog, then just include the help page without the careers section.");
+check("parse: mixed clause keeps both directive types", mixed.scope.include.length === 2 && mixed.scope.exclude.length === 2, JSON.stringify(mixed.scope));
+check("parse: directives retain source order within each scope", /pricing/.test(mixed.scope.include[0]) && /help/.test(mixed.scope.include[1]) && /blog/.test(mixed.scope.exclude[0]) && /careers/.test(mixed.scope.exclude[1]), JSON.stringify(mixed.scope));
+check("parse: scope stops at next directive", !/exclude|blog/i.test(mixed.scope.include[0]) && !/just|help/i.test(mixed.scope.exclude[0]), JSON.stringify(mixed.scope));
+check("parse: repeated calls are deterministic", JSON.stringify(parseInstructions("only clone pricing; skip blog")) === JSON.stringify(parseInstructions("only clone pricing; skip blog")));
+const capped = parseInstructions(`only ${"x".repeat(200)}; skip ${"y".repeat(200)}`);
+check("parse: each scope stays within 160 characters", capped.scope.include[0].length === 160 && capped.scope.exclude[0].length === 160);
 const p2 = parseInstructions("");
 check("parse: empty → not applied", p2.applied === false && p2.scope.include.length === 0);
+const note = parseInstructions("Keep the page cheerful.");
+check("parse: non-scope clause remains a note", note.scope.notes[0] === "Keep the page cheerful.");
+
+const literalConnector = parseInstructions("only and; only a");
+check("parse: terminal conjunction is literal scope", literalConnector.scope.include[0] === "only and");
 
 // 2) stack detection
 const manifest = JSON.parse(fs.readFileSync(path.join(tmp, "manifest.json"), "utf8"));

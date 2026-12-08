@@ -1,0 +1,1597 @@
+{
+  "schemaVersion": 1,
+  "discovery": "every scripts/test-*.mjs; requirements are conservative hints, every test remains selectable",
+  "tests": [
+    {
+      "file": "scripts/test-a11y-repair.mjs",
+      "bytes": 11362,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-ad-providers.mjs",
+      "bytes": 33495,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0,
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-ad-rendering.mjs",
+      "bytes": 32824,
+      "browser": true,
+      "database": true,
+      "live": false,
+      "ports": [
+        0,
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-admin-surfaces.mjs",
+      "bytes": 18923,
+      "browser": false,
+      "database": true,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-api-keys.mjs",
+      "bytes": 15932,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-app-state-reconstruction.mjs",
+      "bytes": 15346,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-artifact-lifecycle.mjs",
+      "bytes": 60487,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-artifact-loader-paths.mjs",
+      "bytes": 9862,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-artifact-replication.mjs",
+      "bytes": 42702,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0,
+        0,
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-asset-capture-ssrf.mjs",
+      "bytes": 22499,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-asset-map.mjs",
+      "bytes": 2723,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-audit-completeness.mjs",
+      "bytes": 11026,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-audit-logs.mjs",
+      "bytes": 22037,
+      "browser": false,
+      "database": true,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-auth-db-sessions.mjs",
+      "bytes": 3530,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-auth-service-session-policy.mjs",
+      "bytes": 957,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-auth-session-cookie.mjs",
+      "bytes": 1265,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-auth-session-reuse-egress.mjs",
+      "bytes": 9608,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-auth-session.mjs",
+      "bytes": 27269,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0,
+        0,
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-autonomous-repair.mjs",
+      "bytes": 19174,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-backup-recovery.mjs",
+      "bytes": 14796,
+      "browser": false,
+      "database": true,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-behavior-model.mjs",
+      "bytes": 7620,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-behavior-store.mjs",
+      "bytes": 7049,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-billing-hooks.mjs",
+      "bytes": 7918,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-blueprint.mjs",
+      "bytes": 6287,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-browser-pool.mjs",
+      "bytes": 29562,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-capacity-analytics.mjs",
+      "bytes": 26601,
+      "browser": false,
+      "database": true,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-capacity-profile.mjs",
+      "bytes": 13877,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-capture-context-webrtc.mjs",
+      "bytes": 3979,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-complex-visuals.mjs",
+      "bytes": 25579,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-component-intelligence.mjs",
+      "bytes": 27522,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-compute-accounting.mjs",
+      "bytes": 31251,
+      "browser": false,
+      "database": true,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-context-export.mjs",
+      "bytes": 42646,
+      "browser": false,
+      "database": false,
+      "live": true,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-cost-scheduler.mjs",
+      "bytes": 37398,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-credential-capture-files.mjs",
+      "bytes": 5261,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-credential-envelope.mjs",
+      "bytes": 15517,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-credential-files.mjs",
+      "bytes": 16604,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-credit-ledger.mjs",
+      "bytes": 8232,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-dashboard.mjs",
+      "bytes": 9429,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-data-integrity-hunt.mjs",
+      "bytes": 56308,
+      "browser": false,
+      "database": true,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-data-stream-reconstruction.mjs",
+      "bytes": 40011,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-deployment.mjs",
+      "bytes": 35495,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-distributed-plane.mjs",
+      "bytes": 28934,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-docs-examples.mjs",
+      "bytes": 13122,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-endpoints.mjs",
+      "bytes": 19428,
+      "browser": false,
+      "database": true,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-exhaustive-interactions.mjs",
+      "bytes": 7173,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-exploration-efficiency.mjs",
+      "bytes": 19431,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-exploration-fixtures.mjs",
+      "bytes": 35403,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-exploration.mjs",
+      "bytes": 5277,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-failover.mjs",
+      "bytes": 38864,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0,
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-flow-matrix.mjs",
+      "bytes": 22672,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-font-fidelity.mjs",
+      "bytes": 12100,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-framework-emitter-output.mjs",
+      "bytes": 4679,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-free-billing.mjs",
+      "bytes": 33915,
+      "browser": false,
+      "database": true,
+      "live": true,
+      "ports": [
+        0,
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-g51-hunt-frontend.mjs",
+      "bytes": 40705,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-g52-hunt-backend.mjs",
+      "bytes": 46436,
+      "browser": false,
+      "database": true,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-g53-security-hunt.mjs",
+      "bytes": 15391,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-g55-hunt-human-journey.mjs",
+      "bytes": 39578,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-gen-scaffold.mjs",
+      "bytes": 5967,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-generalization.mjs",
+      "bytes": 36843,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-generated-css-artifact-sanitization.mjs",
+      "bytes": 9136,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-generated-link-schemes.mjs",
+      "bytes": 1591,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-github-publish.mjs",
+      "bytes": 12130,
+      "browser": false,
+      "database": false,
+      "live": true,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-integration.mjs",
+      "bytes": 5315,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-integrations.mjs",
+      "bytes": 25316,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-interaction-matching.mjs",
+      "bytes": 15436,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0,
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-interaction-replay-sanitization.mjs",
+      "bytes": 7386,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-interactions.mjs",
+      "bytes": 2161,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-isolated-preview-renderer.mjs",
+      "bytes": 17337,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0,
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-job-leases.mjs",
+      "bytes": 20759,
+      "browser": false,
+      "database": true,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-k8s-manifests.mjs",
+      "bytes": 49968,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-layout-fidelity-fixes.mjs",
+      "bytes": 14522,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-layout-repair.mjs",
+      "bytes": 19407,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-legacy-link-origin-guard.mjs",
+      "bytes": 2266,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-legacy-resource-egress.mjs",
+      "bytes": 13527,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-live-events.mjs",
+      "bytes": 17285,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-log-contract.mjs",
+      "bytes": 13228,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-managed-artifact-lifecycle.mjs",
+      "bytes": 9379,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-multi-route-replay.mjs",
+      "bytes": 7260,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-multipage-links.mjs",
+      "bytes": 11032,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-multisite-benchmark.mjs",
+      "bytes": 37476,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-notification-delivery.mjs",
+      "bytes": 28815,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0,
+        0,
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-notifications.mjs",
+      "bytes": 10951,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-oauth-google-only.mjs",
+      "bytes": 40359,
+      "browser": false,
+      "database": true,
+      "live": false,
+      "ports": [
+        0,
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-oauth-real.mjs",
+      "bytes": 873,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-observability.mjs",
+      "bytes": 18089,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-onboarding.mjs",
+      "bytes": 8038,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-ops-intelligence.mjs",
+      "bytes": 43010,
+      "browser": false,
+      "database": true,
+      "live": false,
+      "ports": [
+        0,
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-org-management.mjs",
+      "bytes": 20418,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0,
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-phase0-hardening.mjs",
+      "bytes": 59126,
+      "browser": true,
+      "database": true,
+      "live": false,
+      "ports": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-plans.mjs",
+      "bytes": 10771,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-platform-ui-artifact-sanitization.mjs",
+      "bytes": 7662,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-platform-ui-live.mjs",
+      "bytes": 11111,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0,
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-platform-ui-pages.mjs",
+      "bytes": 17624,
+      "browser": true,
+      "database": false,
+      "live": true,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-platform-ui-shell.mjs",
+      "bytes": 16460,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-platform.mjs",
+      "bytes": 12019,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-preview-content.mjs",
+      "bytes": 5251,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-preview-egress.mjs",
+      "bytes": 10908,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0,
+        0,
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-preview-session-api.mjs",
+      "bytes": 15651,
+      "browser": true,
+      "database": true,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-production-compose.mjs",
+      "bytes": 107179,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        41981
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-progress-viewer.mjs",
+      "bytes": 14969,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-project-versions.mjs",
+      "bytes": 8195,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-public-api.mjs",
+      "bytes": 9237,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-quotas.mjs",
+      "bytes": 28735,
+      "browser": false,
+      "database": true,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-real-email.mjs",
+      "bytes": 25426,
+      "browser": false,
+      "database": false,
+      "live": true,
+      "ports": [
+        0,
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-real-github.mjs",
+      "bytes": 21727,
+      "browser": false,
+      "database": false,
+      "live": true,
+      "ports": [
+        0,
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-recon-intelligence.mjs",
+      "bytes": 44890,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-reconstruction.mjs",
+      "bytes": 6045,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-recovery-import-crash-consistency.mjs",
+      "bytes": 26285,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-recovery-import-journal.mjs",
+      "bytes": 16354,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-recovery-shell-paths.mjs",
+      "bytes": 4754,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-recovery-zip-security.mjs",
+      "bytes": 11921,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-region-registry.mjs",
+      "bytes": 43416,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0,
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-remainders.mjs",
+      "bytes": 10856,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-replication-credential-exclusion.mjs",
+      "bytes": 4634,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-resource-scheduler.mjs",
+      "bytes": 44902,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-responsive-reconstruction.mjs",
+      "bytes": 61357,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-runtime-robustness.mjs",
+      "bytes": 22640,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-security-hardening.mjs",
+      "bytes": 7001,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-self-reverse.mjs",
+      "bytes": 7778,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-shadow-dom-capture-sanitization.mjs",
+      "bytes": 3832,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-skill-integration.mjs",
+      "bytes": 49760,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-slop-lint.mjs",
+      "bytes": 9606,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-spa-depth.mjs",
+      "bytes": 51594,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-startup-readiness.mjs",
+      "bytes": 4137,
+      "browser": false,
+      "database": true,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-state-navigation.mjs",
+      "bytes": 6331,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-static-export.mjs",
+      "bytes": 8626,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-stitch-provider.mjs",
+      "bytes": 9032,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-stripe-real.mjs",
+      "bytes": 40262,
+      "browser": false,
+      "database": false,
+      "live": true,
+      "ports": [
+        0,
+        0,
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-supplied-credential-egress.mjs",
+      "bytes": 11339,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-target-authorization.mjs",
+      "bytes": 15283,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-target-scope-service-worker.mjs",
+      "bytes": 4354,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-task-deletion-ledger.mjs",
+      "bytes": 45381,
+      "browser": false,
+      "database": true,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-template-gallery.mjs",
+      "bytes": 8174,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-tenant-isolation.mjs",
+      "bytes": 22453,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-tracing.mjs",
+      "bytes": 25898,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-tradovate-benchmark.mjs",
+      "bytes": 32996,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-ui-admin.mjs",
+      "bytes": 26196,
+      "browser": true,
+      "database": true,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-ui-dashboard.mjs",
+      "bytes": 22921,
+      "browser": true,
+      "database": true,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-ui-onboarding.mjs",
+      "bytes": 24932,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-url-guard.mjs",
+      "bytes": 4392,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-verification-acceptance.mjs",
+      "bytes": 22973,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-vision-reconstruction.mjs",
+      "bytes": 15822,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-vision-reliability.mjs",
+      "bytes": 22722,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-vision.mjs",
+      "bytes": 4566,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-visual-fidelity.mjs",
+      "bytes": 21527,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-visual-optimizer.mjs",
+      "bytes": 32938,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-website-coverage.mjs",
+      "bytes": 23508,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-website-understanding.mjs",
+      "bytes": 29096,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-worker-autoscaling.mjs",
+      "bytes": 40927,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-worker-infra.mjs",
+      "bytes": 54188,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-worker-queue.mjs",
+      "bytes": 23203,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-worker-registration.mjs",
+      "bytes": 39789,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-workflow-hooks.mjs",
+      "bytes": 30806,
+      "browser": false,
+      "database": false,
+      "live": false,
+      "ports": [
+        0,
+        0,
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-workspace-reconstruction.mjs",
+      "bytes": 30417,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [
+        0
+      ],
+      "sourceChecks": true
+    },
+    {
+      "file": "scripts/test-ws-auth.mjs",
+      "bytes": 13574,
+      "browser": false,
+      "database": true,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    },
+    {
+      "file": "scripts/test-xclose.mjs",
+      "bytes": 2722,
+      "browser": true,
+      "database": false,
+      "live": false,
+      "ports": [],
+      "sourceChecks": false
+    }
+  ]
+}

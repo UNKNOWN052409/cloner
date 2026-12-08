@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "classificationScope": "Claim units retain the original conservative triage classification. The mappings below cover implemented or ratcheted rule families; they do not claim all 569 enforceable candidates are enforced.",
+  "families": [
+    {
+      "id": "one-pipeline",
+      "sourceClaims": [
+        "CONTEXT.md:35:12",
+        "CONTEXT.md:37:13",
+        "CONTEXT.md:45:15",
+        "docs/adr/0001-single-clone-pipeline.md:35:10"
+      ],
+      "mechanism": [
+        "audit/contracts.json requiredImports",
+        "audit/contracts.json forbiddenPaths",
+        "scripts/check-repository-contracts.mjs"
+      ],
+      "verification": [
+        "scripts/test-audit-contracts.mjs shared executor removal and duplicate restoration mutations"
+      ],
+      "status": "structural-check-enforced",
+      "limits": "Import sharing and lexical stage ordering do not prove every runtime path executes those stages."
+    },
+    {
+      "id": "blueprint-before-generation",
+      "sourceClaims": [
+        "CONTEXT.md:24:8",
+        "docs/adr/0003-blueprint-precedes-reconstruction.md:37:11"
+      ],
+      "mechanism": [
+        "audit/contracts.json orderedCalls",
+        "scripts/test-blueprint.mjs",
+        "scripts/test-ablation-properties.mjs"
+      ],
+      "verification": [
+        "scripts/test-audit-contracts.mjs blueprint bypass mutation",
+        "Persisted blueprint fixture and scope properties"
+      ],
+      "status": "structural-and-fixture-enforced",
+      "limits": "A lexical call check is not a control-flow proof or proof that every production capture succeeds."
+    },
+    {
+      "id": "engine-shell-boundary",
+      "sourceClaims": [
+        "CONTEXT.md:46:16",
+        "docs/adr/0002-engine-owns-verification-and-export.md:54:18"
+      ],
+      "mechanism": [
+        "scripts/lib/repository-ast.mjs",
+        "audit/architecture-exceptions.json",
+        "audit/contracts.json opaqueImportExceptions"
+      ],
+      "verification": [
+        "scripts/test-audit-contracts.mjs static and computed boundary violations"
+      ],
+      "status": "ratchet-with-seven-existing-violations",
+      "limits": "Existing engine-to-shell imports remain explicitly enumerated; no claim of full architectural conformance."
+    },
+    {
+      "id": "api-before-product-ui",
+      "sourceClaims": [
+        "docs/adr/0004-supersede-headless-g71.md:41:11"
+      ],
+      "mechanism": [
+        "scripts/check-repository-contracts.mjs UI mount ordering"
+      ],
+      "verification": [
+        "scripts/test-audit-contracts.mjs late API route mutation"
+      ],
+      "status": "structural-check-enforced",
+      "limits": "Public/auth behavior is covered by separate product suites; some browser suites were blocked."
+    },
+    {
+      "id": "api-examples-and-references",
+      "sourceClaims": [],
+      "mechanism": [
+        "audit/api-examples.json",
+        "scripts/test-docs-examples.mjs",
+        "scripts/generate-references.mjs --check"
+      ],
+      "verification": [
+        "20 request shapes validated before PostgreSQL availability check",
+        "README/API/OAuth drift checks"
+      ],
+      "status": "generated-reference-and-shape-check-enforced",
+      "limits": "PostgreSQL-backed example requests were skipped in this environment."
+    },
+    {
+      "id": "historical-and-new-invariants",
+      "sourceClaims": [],
+      "mechanism": [
+        "scripts/test-invariant-properties.mjs",
+        "scripts/test-historical-properties.mjs",
+        "scripts/test-ablation-properties.mjs",
+        "audit/proofs/scroll-budget.py"
+      ],
+      "verification": [
+        "26 generated properties, 1000 examples each with fixed seed",
+        "100001 exhaustive integer budget cases",
+        "Three Z3 negations UNSAT for an unbounded integer model"
+      ],
+      "status": "selected-invariants-enforced",
+      "limits": "This is not all historical bugs or all implicit invariants."
+    },
+    {
+      "id": "instruction-budget",
+      "sourceClaims": [
+        ".clinerules:3:1",
+        ".clinerules:5:2",
+        ".clinerules:7:3"
+      ],
+      "mechanism": [
+        "audit/instruction-budget.json",
+        "scripts/check-agent-text.mjs",
+        "scripts/generate-references.mjs --check"
+      ],
+      "verification": [
+        "Latest contracts check found only four allowed documents",
+        "AGENTS.md 223 bytes <=256 byte budget"
+      ],
+      "status": "text-size-and-generated-reference-enforced",
+      "limits": "The cluster execution mandate is retained operational policy; repository CI cannot supervise every agent shell invocation."
+    }
+  ],
+  "remaining": {
+    "enforceableCandidates": 569,
+    "allSemanticallyReviewed": false,
+    "allMechanicallyEnforced": false,
+    "individualRemainingCountNotEstablished": true,
+    "originalClaimInventory": "artifacts/instruction-audit/run-2/text-inventory.json",
+    "triageFalsePositives": [
+      "Duplicate instruction text was initially tagged as restates-code-or-types; exact duplication does not itself establish a code/type restatement.",
+      "Some historical metadata or methodology credits received mechanically-enforceable labels. These are candidates, not proven requirements."
+    ]
+  }
+}

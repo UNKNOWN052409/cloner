@@ -1,0 +1,610 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "rule": "audit/ablation-preregistration.json:pruneRule",
+  "selectedCondition": "C",
+  "operationalException": "The final root also preserves the user-mandated parallel msc batch command. That sentence was not part of the 145-byte C condition.",
+  "documents": [
+    {
+      "file": ".clinerules",
+      "originalBytes": 407,
+      "originalSha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/.clinerules"
+    },
+    {
+      "file": "AGENTS.md",
+      "originalBytes": 407,
+      "originalSha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "action": "replace-with-mandatory-operational-root",
+      "backup": "artifacts/instruction-audit/original-text/AGENTS.md"
+    },
+    {
+      "file": "CLAUDE.md",
+      "originalBytes": 407,
+      "originalSha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/CLAUDE.md"
+    },
+    {
+      "file": "CONTEXT.md",
+      "originalBytes": 3327,
+      "originalSha256": "c6d4fef9e372b3559aa578a2192834873d800d206be45d493e906c9372d245de",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/CONTEXT.md"
+    },
+    {
+      "file": "docs/adr/0001-single-clone-pipeline.md",
+      "originalBytes": 2629,
+      "originalSha256": "a8e725cf5d683a89115a073a3c13060f90955a3884489e6d76a7e2885c3a227b",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/adr/0001-single-clone-pipeline.md"
+    },
+    {
+      "file": "docs/adr/0002-engine-owns-verification-and-export.md",
+      "originalBytes": 3307,
+      "originalSha256": "5adc6e0df44f0327882ff9dfea27d33e16e42ff7217c82100a62da93c9c1a860",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/adr/0002-engine-owns-verification-and-export.md"
+    },
+    {
+      "file": "docs/adr/0003-blueprint-precedes-reconstruction.md",
+      "originalBytes": 3373,
+      "originalSha256": "3f2f492e933aacf1fccad0a31a8a8eafe4f50aa12facc0cc4c1e0aff7ebb2608",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/adr/0003-blueprint-precedes-reconstruction.md"
+    },
+    {
+      "file": "docs/adr/0004-supersede-headless-g71.md",
+      "originalBytes": 4178,
+      "originalSha256": "24b9809f068a0ff1ebef29bdef51aff82153363b1d22fffef067a9df819c13ca",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/adr/0004-supersede-headless-g71.md"
+    },
+    {
+      "file": "docs/AI-CLONER-SKILL-INTEGRATION.md",
+      "originalBytes": 16195,
+      "originalSha256": "605ef67aca76891ddcf8f697525643c92501a3748f6ef4064e670178d986bae3",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/AI-CLONER-SKILL-INTEGRATION.md"
+    },
+    {
+      "file": "docs/API.md",
+      "originalBytes": 7436,
+      "originalSha256": "fb4ce08b4ce4895bc623e0b62050348d9602372439f067bc13928fcf6df12f7c",
+      "action": "replace-with-generated-reference",
+      "backup": "artifacts/instruction-audit/original-text/docs/API.md"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "originalBytes": 3671,
+      "originalSha256": "8986e78f0708308032697468c6ef8d0a329267e8753a387e6159eb1a193ac582",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/ARCHITECTURE.md"
+    },
+    {
+      "file": "docs/BACKUP.md",
+      "originalBytes": 5337,
+      "originalSha256": "71418307ff5838b1e84ea996904561950ed572e5fdf3802c4a5d1805ff59f4a5",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/BACKUP.md"
+    },
+    {
+      "file": "docs/COMPLETENESS-AUDIT.md",
+      "originalBytes": 7433,
+      "originalSha256": "215e023e5a8b7093519176a4331f805db2e37cd20e41a5241f4d3b311be5eeab",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/COMPLETENESS-AUDIT.md"
+    },
+    {
+      "file": "docs/oauth.md",
+      "originalBytes": 3242,
+      "originalSha256": "9ba276e59638da82941885d02588e547d2d65cc8ee7a91d479f5554c00be250a",
+      "action": "replace-with-generated-reference",
+      "backup": "artifacts/instruction-audit/original-text/docs/oauth.md"
+    },
+    {
+      "file": "docs/phase-0-forensic-audit.md",
+      "originalBytes": 234487,
+      "originalSha256": "cf4d59fa1a3de9bb85f4948e67f31a305df3995a047d357282c5965b58390565",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/phase-0-forensic-audit.md"
+    },
+    {
+      "file": "docs/phase-1/architecture-audit.md",
+      "originalBytes": 28667,
+      "originalSha256": "8c5103945f0e200b919448b4bc68ea94e9c4402ace8e0bc6089596559cc7ce5a",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/phase-1/architecture-audit.md"
+    },
+    {
+      "file": "docs/phase-1/README.md",
+      "originalBytes": 2102,
+      "originalSha256": "47d7b99cde4e1540a73560eed772039e904a7f8e3a3592ffd1b7310fdc540976",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/phase-1/README.md"
+    },
+    {
+      "file": "docs/project-a-remediation-roadmap.md",
+      "originalBytes": 128223,
+      "originalSha256": "c86dc7a7e9df1e12f2780aae5e23b6ce7b7a2b20915a4748688681e6391bea3b",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/project-a-remediation-roadmap.md"
+    },
+    {
+      "file": "docs/realignment/A11Y-exp-mw60jhf5pwjh.md",
+      "originalBytes": 7711,
+      "originalSha256": "1f008c7bf19d7f62abe150d04c599ea7509e0cab63443cb8806457d99417a02e",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/A11Y-exp-mw60jhf5pwjh.md"
+    },
+    {
+      "file": "docs/realignment/audits/A-architecture.md",
+      "originalBytes": 15592,
+      "originalSha256": "e53254e71a8e1c8b1c42957dddfa348991e8c89a9d1aa8f2fb926f14d64f9dc7",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/audits/A-architecture.md"
+    },
+    {
+      "file": "docs/realignment/audits/B-frontend.md",
+      "originalBytes": 13983,
+      "originalSha256": "d5c16d6d237fb8c61b766cf368ee68776f12f48e66f6f34c4dba8d136cf4c322",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/audits/B-frontend.md"
+    },
+    {
+      "file": "docs/realignment/audits/C-session-auth.md",
+      "originalBytes": 17001,
+      "originalSha256": "234b92fe7834896e16ab77f78b977eaa7c8e84c9f652adc7a0148e4bc97b79eb",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/audits/C-session-auth.md"
+    },
+    {
+      "file": "docs/realignment/audits/D-exploration.md",
+      "originalBytes": 15476,
+      "originalSha256": "47d1b7e8546ede507c509f3589c0790e236c3e70f8c07edc00d8bff6af8fe99d",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/audits/D-exploration.md"
+    },
+    {
+      "file": "docs/realignment/audits/E-understanding-artifacts.md",
+      "originalBytes": 20654,
+      "originalSha256": "c2a18a1cea913e94557d33966ae55a77e3c8bcf9f7da67ebde6fa3341e70112c",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/audits/E-understanding-artifacts.md"
+    },
+    {
+      "file": "docs/realignment/audits/F-blueprint-reconstruction.md",
+      "originalBytes": 17098,
+      "originalSha256": "ab11301038af8722547fcdb38625df6424d242768e2cbf0bf43d5e5d67403685",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/audits/F-blueprint-reconstruction.md"
+    },
+    {
+      "file": "docs/realignment/audits/G-verification-repair-export.md",
+      "originalBytes": 16919,
+      "originalSha256": "bf9dbb6b532830d77a50beab80a43669807f436875357f19220265311761f634",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/audits/G-verification-repair-export.md"
+    },
+    {
+      "file": "docs/realignment/audits/H-infra-platform.md",
+      "originalBytes": 20765,
+      "originalSha256": "ab8d505f2f4cf41ea2e1e5d9b216856250f4b490e4e92084204f86ec3824cb49",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/audits/H-infra-platform.md"
+    },
+    {
+      "file": "docs/realignment/CAPACITY-1GB.md",
+      "originalBytes": 8630,
+      "originalSha256": "656f2e3d9ff159cb47a9cac8bc4562f9610468860747b13cb8b2ca1d7411ba6c",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/CAPACITY-1GB.md"
+    },
+    {
+      "file": "docs/realignment/DESIGN-STITCH-UI.md",
+      "originalBytes": 3325,
+      "originalSha256": "d269a0fa3c036c7615b529fd5dcec6e2a0b649973156598a456a28ce1beb53fa",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/DESIGN-STITCH-UI.md"
+    },
+    {
+      "file": "docs/realignment/DISTRIBUTED-VALIDATION.md",
+      "originalBytes": 12390,
+      "originalSha256": "b85fb0db1fb8dba0c347a2202b1b34690adb6c26c8cc4576719637e31204fc9e",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/DISTRIBUTED-VALIDATION.md"
+    },
+    {
+      "file": "docs/realignment/FRONTEND-STITCH-exp-mw60jhf5pwjh.md",
+      "originalBytes": 5770,
+      "originalSha256": "298ee57c2cb39cbc029e37d06d0e4b0d3490782e343a2301cffb9c59e7dc1928",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/FRONTEND-STITCH-exp-mw60jhf5pwjh.md"
+    },
+    {
+      "file": "docs/realignment/IMPLEMENTATION-SPEC.md",
+      "originalBytes": 86623,
+      "originalSha256": "8486d135a0cc23a375147f39963e462338b8db46926ebaa04f41d883c868f04b",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/IMPLEMENTATION-SPEC.md"
+    },
+    {
+      "file": "docs/realignment/PERFORMANCE-exp-mw60jhf5pwjh.md",
+      "originalBytes": 8259,
+      "originalSha256": "8bed59a21189a27a1cdc8b0421458a4d09bd206d13e209735b46a9a5d25fc054",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/PERFORMANCE-exp-mw60jhf5pwjh.md"
+    },
+    {
+      "file": "docs/realignment/qa-report-authenticated-tradovate.md",
+      "originalBytes": 4485,
+      "originalSha256": "8853f5e9c491d385a1d49184b3cf8cbab09ca05621e5196836691fbe6d24ed04",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/qa-report-authenticated-tradovate.md"
+    },
+    {
+      "file": "docs/realignment/RAM-MEASUREMENT.md",
+      "originalBytes": 4233,
+      "originalSha256": "846605ce629c0179ae90a4c29ac057624717f91b128aca904dabe216c282ff78",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/RAM-MEASUREMENT.md"
+    },
+    {
+      "file": "docs/realignment/SECURITY-exp-mw60jhf5pwjh.md",
+      "originalBytes": 9310,
+      "originalSha256": "746406158c6001ac19b3912155f82df24cccc43a7c747fa6ab93406a76df6e7b",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/SECURITY-exp-mw60jhf5pwjh.md"
+    },
+    {
+      "file": "docs/realignment/TRADOVATE-FRONTEND-CLONE.md",
+      "originalBytes": 17707,
+      "originalSha256": "be10542d30191be8cd4f41cbb50b7f52896b6140722e66a841dde2d1302d862e",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/TRADOVATE-FRONTEND-CLONE.md"
+    },
+    {
+      "file": "docs/realignment/verification-report.md",
+      "originalBytes": 21622,
+      "originalSha256": "5797ea0e1030394f39395dada0400caa34e9be29a781933f63fc6837cfb1df51",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/realignment/verification-report.md"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-26-credential-key-rotation.md",
+      "originalBytes": 7448,
+      "originalSha256": "1cab7c8c830d2b8683389f48f0e8301d4abd3f31ee15cd32ea8a9566b3cfd6c2",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/superpowers/plans/2026-11-26-credential-key-rotation.md"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-26-uacie.md",
+      "originalBytes": 14702,
+      "originalSha256": "f6856ba18152aeacc34a0300b3cc27f2b6624a29b1ffc0bff3ab613e64d79602",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/superpowers/plans/2026-11-26-uacie.md"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-pinned-browser-egress.md",
+      "originalBytes": 6813,
+      "originalSha256": "385055ecadb6956d557bda457b3d1efa00f26b4b172554e2507d9cf34c8e9800",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/superpowers/plans/2026-11-27-pinned-browser-egress.md"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md",
+      "originalBytes": 8955,
+      "originalSha256": "1080a94d96289410a3829b08f57e441e28a8fd62d0277207059b215d49152e83",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-28-durable-deferred-delete-recovery.md",
+      "originalBytes": 2531,
+      "originalSha256": "e08d23619d808b42b71e40643b0dd678a077041807bcd6b83ee8c257b80cc6bd",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/superpowers/plans/2026-11-28-durable-deferred-delete-recovery.md"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-28-org-scoped-v2-artifacts.md",
+      "originalBytes": 3970,
+      "originalSha256": "0de6e83bfa42a3ee993d6c0a88f93d18cd2bf29a3bfd458e937c1adca322bd6e",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/superpowers/plans/2026-11-28-org-scoped-v2-artifacts.md"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-28-task-deletion-ledger.md",
+      "originalBytes": 7047,
+      "originalSha256": "601e276e6b315f95bb9a52faa776000411f80bd18c08ab7c5a307c41e90ba0c6",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/superpowers/plans/2026-11-28-task-deletion-ledger.md"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-28-v2-task-deletion-ledger.md",
+      "originalBytes": 3339,
+      "originalSha256": "e3b19c417d313a3b8434f4eb927be7fdc0b4650da136f29911fa59f499dab3ea",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/superpowers/plans/2026-11-28-v2-task-deletion-ledger.md"
+    },
+    {
+      "file": "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+      "originalBytes": 27724,
+      "originalSha256": "342d1531abfc8942eedaa90c8c7ad886034f939154b15223f81a7162c4eba490",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md"
+    },
+    {
+      "file": "docs/superpowers/specs/2026-11-26-uacie-design.md",
+      "originalBytes": 8080,
+      "originalSha256": "edd25e96d9f9dc6bce4eb692f2272f2295e099a548048f2066f45e1e527a9abf",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/superpowers/specs/2026-11-26-uacie-design.md"
+    },
+    {
+      "file": "docs/superpowers/specs/2026-11-29-recovery-import-crash-consistency-design.md",
+      "originalBytes": 14300,
+      "originalSha256": "f0cd0a8c909d707ad04e7f64ed165815beb1ca39c35465ed67ee1ced8144cc52",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/docs/superpowers/specs/2026-11-29-recovery-import-crash-consistency-design.md"
+    },
+    {
+      "file": "GEMINI.md",
+      "originalBytes": 407,
+      "originalSha256": "4413e583e47303482c7575ff2ad22ce2d94bcb08d1cc89440f606233fb129aeb",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/GEMINI.md"
+    },
+    {
+      "file": "k8s/README.md",
+      "originalBytes": 5325,
+      "originalSha256": "d5f4139b29ab9a809254664c15f53c382ff6f2fe22c9a1946bcd3cd56d791ebe",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/k8s/README.md"
+    },
+    {
+      "file": "README-PLATFORM.md",
+      "originalBytes": 24687,
+      "originalSha256": "05a6d1798f1efca42052ac3562e96c5b63dcae9d669a6b6be98c90a7f951833f",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/README-PLATFORM.md"
+    },
+    {
+      "file": "README.md",
+      "originalBytes": 5171,
+      "originalSha256": "da07ef5f8ea8e5eb322d2fd4ec166abf135730fec34c484009f2132519540c78",
+      "action": "replace-with-generated-reference",
+      "backup": "artifacts/instruction-audit/original-text/README.md"
+    },
+    {
+      "file": "scripts/wf-diag-FINDINGS.md",
+      "originalBytes": 10550,
+      "originalSha256": "288c1fd488adf00b01fe2d8b25cfc893294867af52dc672bc1a3d2e3ffd9f7ec",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/scripts/wf-diag-FINDINGS.md"
+    },
+    {
+      "file": "uacie/README.md",
+      "originalBytes": 2483,
+      "originalSha256": "d44f91773f02c68657a5184402aebff022843848b172bb23010a787a73edffaa",
+      "action": "remove",
+      "backup": "artifacts/instruction-audit/original-text/uacie/README.md"
+    }
+  ],
+  "retiredCode": [
+    {
+      "file": "scripts/audit-1-inventory.mjs",
+      "bytes": 6680,
+      "sha256": "444f3ef47bb8836bb00d2995fdb41626a5619351d62e4659e08bd078ae9018ec",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/audit-1-inventory.mjs"
+    },
+    {
+      "file": "scripts/audit-1-result.json",
+      "bytes": 10426,
+      "sha256": "a326ee944e3fc7829d4599342f7613b9d1d640984f520d80e4f69723557237a0",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/audit-1-result.json"
+    },
+    {
+      "file": "scripts/audit-2-clicktest.mjs",
+      "bytes": 3580,
+      "sha256": "5f8beac2c6b26af1700625302ce0c1745b68322f0db6798ba827f7b0d47129f0",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/audit-2-clicktest.mjs"
+    },
+    {
+      "file": "scripts/audit-3-picker.mjs",
+      "bytes": 4422,
+      "sha256": "d05fe9da40c478458ac06d0a3b9b961159d0025e9b51707d44627130d447ef6d",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/audit-3-picker.mjs"
+    },
+    {
+      "file": "scripts/audit-3-result.json",
+      "bytes": 1339,
+      "sha256": "3fed403e5fd728b3a345e8080e7c2ed24835b6e9fe4b1b163433ab0c7df6c8dc",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/audit-3-result.json"
+    },
+    {
+      "file": "scripts/check-runtime-records.mjs",
+      "bytes": 921,
+      "sha256": "878d2a252360c5d4e9b5be2723809299fc54db923bf19636f41245f0fffe6b94",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/check-runtime-records.mjs"
+    },
+    {
+      "file": "scripts/check-template-escape.mjs",
+      "bytes": 1065,
+      "sha256": "5645c882843ef28f5addb08132ed2ef0bf72788fb0582587b84ad42bd6f3aab0",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/check-template-escape.mjs"
+    },
+    {
+      "file": "scripts/debug-topbar.mjs",
+      "bytes": 1575,
+      "sha256": "88ebff78d02cbdaa7e889effa19745d17adfe58cbb8d69983beb5c4b1b1f5fea",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/debug-topbar.mjs"
+    },
+    {
+      "file": "scripts/debug-wiring.mjs",
+      "bytes": 2469,
+      "sha256": "5d4e8c7a3ba129fb709d776255498bc453ac92b6f6a41b801b650d2f696b6325",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/debug-wiring.mjs"
+    },
+    {
+      "file": "scripts/patch-gates.mjs",
+      "bytes": 3016,
+      "sha256": "46225f037422d68585fcd3f39cb01ae15f1db16ea9e7b918c6d6f9d393a68c38",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/patch-gates.mjs"
+    },
+    {
+      "file": "scripts/patch-merge42.mjs",
+      "bytes": 1605,
+      "sha256": "d9cbfa13228b7bf3cf343c8eeba04b415afd61be36aff73f630d7e8c1ebc8ae5",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/patch-merge42.mjs"
+    },
+    {
+      "file": "scripts/probe-enum.mjs",
+      "bytes": 1902,
+      "sha256": "e83a8f76a9b466d4ef8b5dfe3599923404c08e05392dbf00e92c28039dba33f6",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/probe-enum.mjs"
+    },
+    {
+      "file": "scripts/probe-g55-dash-export.mjs",
+      "bytes": 3172,
+      "sha256": "b4961f69d28ec64056b2bfe7460b23786545be2592383629fb28438508ce1fc2",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/probe-g55-dash-export.mjs"
+    },
+    {
+      "file": "scripts/probe-g55-export.mjs",
+      "bytes": 4531,
+      "sha256": "87d0e5a603faa1e193d80a5bd510cd64e1e8bcb9e023c388bda4a1380e505dbb",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/probe-g55-export.mjs"
+    },
+    {
+      "file": "scripts/probe-rects.mjs",
+      "bytes": 1020,
+      "sha256": "948d61d6b65c01f44c59b17079c966ed725d13ee4da02099b6600d466b7babc5",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/probe-rects.mjs"
+    },
+    {
+      "file": "scripts/probe-runtime.mjs",
+      "bytes": 1491,
+      "sha256": "10a193fdd732b4dad2411eb3f50d9bf4edf5b6318e33bc433804f3c5c1405341",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/probe-runtime.mjs"
+    },
+    {
+      "file": "scripts/probe-style.mjs",
+      "bytes": 1619,
+      "sha256": "4afd46f872b3517b48ed821eb45a084d8e74710545d65333cf41b77715a8b4eb",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/probe-style.mjs"
+    },
+    {
+      "file": "scripts/qa-clickthrough-page-001-state-01.mjs",
+      "bytes": 10670,
+      "sha256": "9bbbbf240ac123f4c1aec2ba8108d33264250930ac315df66e3f86c28af6d8f2",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/qa-clickthrough-page-001-state-01.mjs"
+    },
+    {
+      "file": "scripts/qa-clickthrough-page-001.mjs",
+      "bytes": 13081,
+      "sha256": "60aefeea0d1ffa689a0f9f193b63e250a93c34443a12667b7b79d27f7b81bf55",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/qa-clickthrough-page-001.mjs"
+    },
+    {
+      "file": "scripts/qa-clickthrough-state02-pass2.mjs",
+      "bytes": 5650,
+      "sha256": "4bb87f5c0a7bc29d8d7c967e14babd9e2ecf79ef933498442c42b15cc2e6b59f",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/qa-clickthrough-state02-pass2.mjs"
+    },
+    {
+      "file": "scripts/qa-clickthrough-state02.mjs",
+      "bytes": 11007,
+      "sha256": "12e87283b4cc1149e959947da63d0e735b7c34b903a420d5c20965bc5abf906c",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/qa-clickthrough-state02.mjs"
+    },
+    {
+      "file": "scripts/tmp-diag-page001.mjs",
+      "bytes": 1649,
+      "sha256": "be2bdbfc9cf48aded48a7141e46cdd6ab298de2fb6e43bd0e66cbddf86be575b",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/tmp-diag-page001.mjs"
+    },
+    {
+      "file": "scripts/tmp-probe-session.mjs",
+      "bytes": 2119,
+      "sha256": "1d1b5443906c4521380af240102bd8eb6b7e7c8d0f26784f261032ade79047af",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/tmp-probe-session.mjs"
+    },
+    {
+      "file": "scripts/wf-diag-nopre.mjs",
+      "bytes": 2661,
+      "sha256": "32592a0f325fba54162b84579dd1f7c5229c8e6103e1b77e2fde70794f9dd752",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/wf-diag-nopre.mjs"
+    },
+    {
+      "file": "scripts/wf-diag-patchtest.mjs",
+      "bytes": 4598,
+      "sha256": "1b265e81c0a96a9c915f522d3ce3d395fa9e3d8bf6a2a613ccb9c75d9d9bac94",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/wf-diag-patchtest.mjs"
+    },
+    {
+      "file": "scripts/wf-diag-trace.mjs",
+      "bytes": 9171,
+      "sha256": "6ffcb1d55e3bd9b96ced949891184316022b64cc56ca38574add43985a999f8e",
+      "tracked": true,
+      "reason": "Obsolete one-shot diagnostic/probe or generated audit snapshot; no references from surviving authored files",
+      "backup": "artifacts/instruction-audit/retired-code/scripts/wf-diag-trace.mjs"
+    }
+  ],
+  "preservedActiveCode": [
+    {
+      "file": "scripts/check-classify-live.mjs",
+      "consumer": "scripts/wf-fixture-run.mjs"
+    }
+  ]
+}

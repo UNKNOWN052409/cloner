@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "policy": "Ratchet existing imports; deleting an edge requires deleting its exception. These are measured architectural debt, not an assertion that the original one-way seam already holds.",
+  "edges": [
+    "src/queues/pipeline-job.js -> src/platform/exporter.js",
+    "src/reconstruction/reconstruction-pipeline.js -> src/platform/vision-client.js",
+    "src/reconstruction/verify-visual2.js -> src/platform/exhaustive-test.js",
+    "src/reconstruction/vision-assist.js -> src/platform/model-router.js",
+    "src/storage/artifact-lifecycle.js -> src/platform/exporter.js",
+    "src/storage/artifact-replication.js -> src/platform/exploration-runner.js",
+    "src/storage/artifact-replication.js -> src/platform/ws-auth.js"
+  ]
+}

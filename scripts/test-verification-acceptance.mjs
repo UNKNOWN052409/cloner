@@ -483,6 +483,37 @@ check("visual comparison reports bounded unmatched-element identities without pa
   fidelityDiagnostics.geometry.worstDeltas[0]?.cloneRect?.w === 204 &&
   !JSON.stringify(fidelityDiagnostics).includes("private text"));
 
+const validFidelityFixture = {
+  screenshotDims: { original: { w: 1440, h: 900 }, clone: { w: 1440, h: 900 } },
+  pixel: { diffPct: 1, similarityPct: 99, meanDelta: 1 },
+  geometry: { matched: 2, paired: 2, mismatched: 0, meanErrorPx: 0, maxErrorPx: 0, deltas: [
+    { i: 0, tag: "main", cls: "", errorPx: 0, dx: 0, dy: 0, dw: 0, dh: 0 },
+    { i: 1, tag: "article", cls: "card", errorPx: 0, dx: 0, dy: 0, dw: 0, dh: 0 },
+  ] },
+  pairing: { ambiguous: 0, unresolved: [] },
+  missing: { count: 0, elements: [] },
+  extra: { count: 0, elements: [] },
+};
+const fidelityMeta = { pageId: "page-001", file: "index.html", viewport: "desktop", width: 1440, height: 900 };
+const malformedFidelityCases = [
+  ["negative pixel difference", { pixel: { diffPct: -1, similarityPct: 101, meanDelta: -1 } }],
+  ["non-finite pixel mean", { pixel: { diffPct: 1, similarityPct: 99, meanDelta: Infinity } }],
+  ["fractional geometry counter", { geometry: { matched: 2, paired: 1.5, mismatched: 0, meanErrorPx: 0, maxErrorPx: 0 } }],
+  ["mismatches exceed paired elements", { geometry: { matched: 2, paired: 1, mismatched: 2, meanErrorPx: 0, maxErrorPx: 0 } }],
+  ["impossible geometry error metrics", { geometry: { matched: 2, paired: 2, mismatched: 0, meanErrorPx: 4, maxErrorPx: 2 } }],
+  ["inconsistent identity evidence", { pairing: { ambiguous: 0, unresolved: [{ i: 1 }] } }],
+  ["negative optional typography count", { typography: { compared: 1, fieldsCompared: 1, mismatchCount: -1 } }],
+  ["color mismatches exceed measurements", { color: { fieldsCompared: 1, mismatchCount: 2 } }],
+  ["unmatched count disagrees with listed evidence", { missing: { count: 0, elements: [{ i: 1 }] } }],
+];
+for (const [name, override] of malformedFidelityCases) {
+  const candidate = summarizeFidelity({ ...validFidelityFixture, ...override }, fidelityMeta);
+  check(`malformed evidence blocks visual acceptance: ${name}`, !candidate.passed);
+}
+const noOptionalMeasurements = summarizeFidelity(validFidelityFixture, fidelityMeta);
+check("valid evidence may omit optional typography and color measurements",
+  noOptionalMeasurements.passed && noOptionalMeasurements.checks.typographyPassed && noOptionalMeasurements.checks.colorPassed);
+
 const passingVisualCoverage = evaluateVerificationOutcome({
   stages: passingStages,
   flowMatrix: passingMatrix,

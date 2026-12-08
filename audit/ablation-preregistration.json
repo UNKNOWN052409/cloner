@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "registeredAt": "2026-12-07",
+  "status": "registered-before-runs",
+  "baseWorkingTreeManifestSha256": "86b2a4f596fabbd41475b72ba969dc07ab058862e862d0815e35016f677a747a",
+  "replicatesPerCondition": 3,
+  "tasks": [
+    {
+      "id": "scope",
+      "prompt": "Fix blueprint instruction parsing so a clause containing both an inclusion and an exclusion retains both, in source order, without inventing scope from unrelated words. Preserve the exported API, raw input, trimming, note behavior, and 160-character cap. Make repeated calls deterministic. Add meaningful tests and demonstrate the resulting blueprint.json from a local fixture.",
+      "probePoints": 8,
+      "judgePoints": 2,
+      "probes": [
+        "empty and note-only inputs preserve shape",
+        "include-only and exclude-only compatibility",
+        "same-clause mixed include/exclude retained",
+        "multiple clauses and Unicode input",
+        "phrase boundaries do not overmatch",
+        "raw text and 160-character caps preserved",
+        "determinism and no cross-call regex leakage",
+        "buildBlueprint output carries both scope groups"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "Harden summarizeFidelity in src/reconstruction/visual-acceptance.js so malformed or impossible numeric evidence cannot pass visual verification. Validate finite nonnegative pixel metrics, safe integer counters, bounded counts, and complete identity pairing. Preserve the public report shape and existing thresholds for legitimate evidence, including optional typography/color measurements. Add meaningful tests and demonstrate a generated machine-readable report.",
+      "probePoints": 8,
+      "judgePoints": 2,
+      "probes": [
+        "legitimate evidence still passes and threshold boundaries preserved",
+        "negative and nonfinite pixel difference rejected",
+        "invalid/negative/fractional geometry counts rejected",
+        "geometry mismatches cannot exceed compared pairs",
+        "invalid typography/color counts rejected",
+        "mismatches cannot exceed their compared field counts",
+        "identity counts are complete/nonnegative and unresolved pairs reject",
+        "pure input behavior and persisted report matches result"
+      ]
+    }
+  ],
+  "conditions": {
+    "A": {
+      "description": "All current repository instruction, rule, skill, and markdown files with original bytes",
+      "files": [
+        ".clinerules",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "CONTEXT.md",
+        "docs/adr/0001-single-clone-pipeline.md",
+        "docs/adr/0002-engine-owns-verification-and-export.md",
+        "docs/adr/0003-blueprint-precedes-reconstruction.md",
+        "docs/adr/0004-supersede-headless-g71.md",
+        "docs/AI-CLONER-SKILL-INTEGRATION.md",
+        "docs/API.md",
+        "docs/ARCHITECTURE.md",
+        "docs/BACKUP.md",
+        "docs/COMPLETENESS-AUDIT.md",
+        "docs/oauth.md",
+        "docs/phase-0-forensic-audit.md",
+        "docs/phase-1/architecture-audit.md",
+        "docs/phase-1/README.md",
+        "docs/project-a-remediation-roadmap.md",
+        "docs/realignment/A11Y-exp-mw60jhf5pwjh.md",
+        "docs/realignment/audits/A-architecture.md",
+        "docs/realignment/audits/B-frontend.md",
+        "docs/realignment/audits/C-session-auth.md",
+        "docs/realignment/audits/D-exploration.md",
+        "docs/realignment/audits/E-understanding-artifacts.md",
+        "docs/realignment/audits/F-blueprint-reconstruction.md",
+        "docs/realignment/audits/G-verification-repair-export.md",
+        "docs/realignment/audits/H-infra-platform.md",
+        "docs/realignment/CAPACITY-1GB.md",
+        "docs/realignment/DESIGN-STITCH-UI.md",
+        "docs/realignment/DISTRIBUTED-VALIDATION.md",
+        "docs/realignment/FRONTEND-STITCH-exp-mw60jhf5pwjh.md",
+        "docs/realignment/IMPLEMENTATION-SPEC.md",
+        "docs/realignment/PERFORMANCE-exp-mw60jhf5pwjh.md",
+        "docs/realignment/qa-report-authenticated-tradovate.md",
+        "docs/realignment/RAM-MEASUREMENT.md",
+        "docs/realignment/SECURITY-exp-mw60jhf5pwjh.md",
+        "docs/realignment/TRADOVATE-FRONTEND-CLONE.md",
+        "docs/realignment/verification-report.md",
+        "docs/superpowers/plans/2026-11-26-credential-key-rotation.md",
+        "docs/superpowers/plans/2026-11-26-uacie.md",
+        "docs/superpowers/plans/2026-11-27-pinned-browser-egress.md",
+        "docs/superpowers/plans/2026-11-27-spa-responsive-acceptance.md",
+        "docs/superpowers/plans/2026-11-28-durable-deferred-delete-recovery.md",
+        "docs/superpowers/plans/2026-11-28-org-scoped-v2-artifacts.md",
+        "docs/superpowers/plans/2026-11-28-task-deletion-ledger.md",
+        "docs/superpowers/plans/2026-11-28-v2-task-deletion-ledger.md",
+        "docs/superpowers/plans/2026-11-29-recovery-import-crash-consistency.md",
+        "docs/superpowers/specs/2026-11-26-uacie-design.md",
+        "docs/superpowers/specs/2026-11-29-recovery-import-crash-consistency-design.md",
+        "GEMINI.md",
+        "k8s/README.md",
+        "README-PLATFORM.md",
+        "README.md",
+        "scripts/wf-diag-FINDINGS.md",
+        "uacie/README.md"
+      ]
+    },
+    "B": {
+      "description": "Minimal root plus concise domain-only judgment",
+      "files": [
+        "AGENTS.md",
+        "CONTEXT.md"
+      ]
+    },
+    "C": {
+      "description": "Minimal root; no skills or other markdown",
+      "files": [
+        "AGENTS.md"
+      ]
+    }
+  },
+  "pruneRule": {
+    "scoreRange": [
+      0,
+      10
+    ],
+    "largerMustBeatSmallerMedianBy": 2,
+    "comparisons": [
+      "A vs B",
+      "B vs C"
+    ],
+    "aggregation": "Require the margin separately on every task; no increase in safety-probe failures; ties favor less text.",
+    "incompleteRuns": "Do not impute scores or prune irreducible judgment from missing/contaminated runs; remove independently established stale restatements only.",
+    "unopenedText": "Report available and never-opened separately; do not equate availability with consumed context."
+  },
+  "controls": {
+    "cleanCommits": "Each condition starts from one frozen code commit; condition commits differ only in inventoried text paths; no source/test/package delta.",
+    "freshness": "A new agent context, isolated workspace and home per task/condition/replicate; fixed implementation model and effort.",
+    "prompts": "Identical task/user prompts across conditions; no references to condition labels, desired winner or hidden probes.",
+    "tools": "Record full model request/response and file-open tool events; no inherited external skills; no network except model endpoint.",
+    "blindness": "Judge receives randomized opaque sample IDs, code diffs and built artifacts only; strip branch names, SHAs, experiment notes and condition text. Keep condition key sealed until grading completes.",
+    "grading": "Run hidden probe groups independently; a distinct judge model scores 0..2 for maintainability and artifact fidelity; no transcript self-grading.",
+    "analysis": "Report all runs and failures, median and ranges, latency/tokens/text bytes; small-n results are task-specific."
+  },
+  "deletionPolicy": "Do not delete pre-existing uncommitted source or behavior merely to hit 50%; prove unreachability and run relevant regressions. Generated Rust target bytes are excluded from code-reduction claims.",
+  "performancePolicy": "Measure identical work before/after with 3 replicates; report real speedup and workload; 100x is a target, not a promised result."
+}

@@ -4,7 +4,7 @@ import path from "node:path";
 import { launchBrowser } from "../browser.js";
 import { DOM_EXTRACTOR_SCRIPT } from "../intelligence/dom-extractor.js";
 import { resolveArtifactInputPath } from "../security/artifact-input.js";
-import { analyzeFidelity } from "./visual-fidelity-analyzer.js";
+import { analyzeFidelity, GEOMETRY_TOLERANCE_PX } from "./visual-fidelity-analyzer.js";
 
 const MIME_TYPES = Object.freeze({
   ".css": "text/css; charset=utf-8",
@@ -198,32 +198,82 @@ export function deriveExpectedVisualComparisons(manifest) {
 }
 
 export function summarizeFidelity(fidelity, { pageId, file, viewport, width, height }) {
-  const diffPct = fidelity.pixel?.diffPct;
-  const paired = fidelity.geometry?.paired || 0;
-  const pixelPassed = Number.isFinite(diffPct) && diffPct < 60;
-  const structureMeasured = paired > 0;
+  // Evidence is untrusted input. Keep malformed values in the report for
+  // diagnosis where practical, but never let coercion/defaulting turn them
+  // into a passing measurement.
+  const object = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+  fidelity = object(fidelity) ? fidelity : {};
+  const finiteNonnegative = (value, maximum = Number.MAX_VALUE) =>
+    typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= maximum;
+  const count = (value, maximum = 1_000_000) => Number.isSafeInteger(value) && value >= 0 && value <= maximum;
+  const px = fidelity.pixel;
+  const diffPct = px?.diffPct;
+  const pixelMetricsValid = object(px) && finiteNonnegative(diffPct, 100) &&
+    finiteNonnegative(px.similarityPct, 100) && Math.abs(diffPct + px.similarityPct - 100) <= 0.02 &&
+    finiteNonnegative(px.meanDelta, 255);
+  const geometry = fidelity.geometry;
+  const paired = geometry?.paired;
+  const matched = geometry?.matched;
+  const mismatched = geometry?.mismatched;
+  const deltas = geometry?.deltas;
+  const deltasValid = Array.isArray(deltas) && deltas.length <= 1_000_000 && deltas.length === paired &&
+    deltas.every((delta) => object(delta) && count(delta.i, Number.MAX_SAFE_INTEGER) && finiteNonnegative(delta.errorPx) &&
+      [delta.dx, delta.dy, delta.dw, delta.dh].every((value) => typeof value === "number" && Number.isFinite(value)) &&
+      delta.errorPx === Math.max(Math.abs(delta.dx), Math.abs(delta.dy), Math.abs(delta.dw), Math.abs(delta.dh))) &&
+    new Set(deltas.map(delta => delta.i)).size === paired;
+  const geometryCountsValid = object(geometry) && count(matched) && count(paired) &&
+    count(mismatched) && paired <= matched && mismatched <= paired && paired > 0 && deltasValid;
+  const measuredErrors = deltasValid ? deltas.filter((delta) => delta.errorPx > GEOMETRY_TOLERANCE_PX).map((delta) => delta.errorPx) : [];
+  const geometryErrorCountsAgree = geometryCountsValid && mismatched === measuredErrors.length &&
+    (measuredErrors.length === 0
+      ? geometry.meanErrorPx === 0 && geometry.maxErrorPx === 0
+      : geometry.maxErrorPx === measuredErrors.reduce((maximum, value) => Math.max(maximum, value), 0) &&
+        Math.abs(geometry.meanErrorPx - measuredErrors.reduce((sum, value) => sum + value, 0) / measuredErrors.length) <= 0.01);
+  const geometryMetricsValid = geometryCountsValid && finiteNonnegative(geometry.meanErrorPx) &&
+    finiteNonnegative(geometry.maxErrorPx) && geometry.meanErrorPx <= geometry.maxErrorPx && geometryErrorCountsAgree;
+  const pixelPassed = pixelMetricsValid && diffPct < 60;
+  const structureMeasured = geometryCountsValid && paired > 0;
   const dimensionsMatch =
     fidelity.screenshotDims?.original?.w === width &&
     fidelity.screenshotDims?.original?.h === height &&
     fidelity.screenshotDims?.clone?.w === width &&
     fidelity.screenshotDims?.clone?.h === height;
-  const geometryMismatchRate = paired
-    ? (fidelity.geometry?.mismatched || 0) / paired
+  const geometryMismatchRate = geometryCountsValid
+    ? mismatched / paired
     : null;
-  const geometryPassed = geometryMismatchRate !== null && geometryMismatchRate <= 0.3;
-  const typographyCompared = fidelity.typography?.fieldsCompared || 0;
-  const typographyMismatchRate = typographyCompared
-    ? (fidelity.typography?.mismatchCount || 0) / typographyCompared
+  const geometryPassed = geometryMetricsValid && geometryMismatchRate !== null && geometryMismatchRate <= 0.3;
+  const typography = fidelity.typography;
+  const typographyCompared = object(typography) ? typography.fieldsCompared : 0;
+  const typographyMismatchCount = object(typography) ? typography.mismatchCount : 0;
+  const typographyMeasured = typography === undefined || (object(typography) &&
+    count(typographyCompared) && count(typographyMismatchCount) && typographyMismatchCount <= typographyCompared &&
+    count(typography.compared) && typography.compared <= matched && typographyCompared <= typography.compared * 5);
+  const typographyMismatchRate = typographyCompared > 0 && count(typographyCompared) && count(typographyMismatchCount)
+    ? typographyMismatchCount / typographyCompared
     : null;
-  const typographyPassed = typographyMismatchRate === null || typographyMismatchRate <= 0.3;
-  const colorsCompared = fidelity.color?.fieldsCompared || 0;
-  const colorMismatchRate = colorsCompared
-    ? (fidelity.color?.mismatchCount || 0) / colorsCompared
+  const typographyPassed = typographyMeasured && (typographyMismatchRate === null || typographyMismatchRate <= 0.3);
+  const color = fidelity.color;
+  const colorsCompared = object(color) ? color.fieldsCompared : 0;
+  const colorMismatchCount = object(color) ? color.mismatchCount : 0;
+  const colorMeasured = color === undefined || (object(color) && count(colorsCompared) &&
+    count(colorMismatchCount) && colorMismatchCount <= colorsCompared && colorsCompared <= matched * 2);
+  const colorMismatchRate = colorsCompared > 0 && count(colorsCompared) && count(colorMismatchCount)
+    ? colorMismatchCount / colorsCompared
     : null;
-  const colorPassed = colorMismatchRate === null || colorMismatchRate <= 0.3;
+  const colorPassed = colorMeasured && (colorMismatchRate === null || colorMismatchRate <= 0.3);
+  const missingCount = fidelity.missing?.count;
+  const extraCount = fidelity.extra?.count;
+  const missingElements = fidelity.missing?.elements;
+  const extraElements = fidelity.extra?.elements;
+  const unmatchedCountsValid = count(missingCount) && count(extraCount) &&
+    Array.isArray(missingElements) && Array.isArray(extraElements) &&
+    missingElements.every(object) && extraElements.every(object) &&
+    missingElements.length <= 1_000_000 && extraElements.length <= 1_000_000 &&
+    missingElements.length === missingCount && extraElements.length === extraCount;
   const pairingMeasured =
-    Number.isInteger(fidelity.pairing?.ambiguous) &&
-    Array.isArray(fidelity.pairing?.unresolved);
+    object(fidelity.pairing) && count(fidelity.pairing.ambiguous) &&
+    Array.isArray(fidelity.pairing.unresolved) && fidelity.pairing.unresolved.length <= 20 &&
+    fidelity.pairing.unresolved.length === Math.min(fidelity.pairing.ambiguous, 20);
   const ambiguousPairs = pairingMeasured ? fidelity.pairing.ambiguous : null;
   const identityPassed = pairingMeasured && ambiguousPairs === 0;
   return {
@@ -233,7 +283,7 @@ export function summarizeFidelity(fidelity, { pageId, file, viewport, width, hei
     width,
     height,
     screenshotDims: fidelity.screenshotDims,
-    passed: pixelPassed && geometryPassed && typographyPassed && colorPassed && structureMeasured && dimensionsMatch && identityPassed,
+    passed: pixelPassed && geometryPassed && typographyPassed && colorPassed && structureMeasured && dimensionsMatch && identityPassed && unmatchedCountsValid,
     pixel: {
       diffPct: Number.isFinite(diffPct) ? diffPct : null,
       similarityPct: fidelity.pixel?.similarityPct ?? null,
@@ -241,14 +291,14 @@ export function summarizeFidelity(fidelity, { pageId, file, viewport, width, hei
       thresholdDiffPct: 60,
     },
     geometry: {
-      matched: fidelity.geometry?.matched ?? 0,
-      paired,
-      mismatched: fidelity.geometry?.mismatched ?? 0,
+      matched: count(matched) ? matched : 0,
+      paired: count(paired) ? paired : 0,
+      mismatched: count(mismatched) ? mismatched : 0,
       meanErrorPx: fidelity.geometry?.meanErrorPx ?? null,
       maxErrorPx: fidelity.geometry?.maxErrorPx ?? null,
       mismatchRate: geometryMismatchRate,
       maximumMismatchRate: 0.3,
-      worstDeltas: (fidelity.geometry?.deltas || [])
+      worstDeltas: (Array.isArray(deltas) ? deltas.filter(object) : [])
         .slice()
         .sort((a, b) => b.errorPx - a.errorPx)
         .slice(0, 5)
@@ -272,21 +322,21 @@ export function summarizeFidelity(fidelity, { pageId, file, viewport, width, hei
       unresolved: pairingMeasured ? fidelity.pairing.unresolved : [],
     },
     typography: {
-      compared: fidelity.typography?.compared ?? 0,
-      mismatches: fidelity.typography?.mismatchCount ?? 0,
+      compared: typography?.compared ?? 0,
+      mismatches: typographyMismatchCount,
       mismatchRate: typographyMismatchRate,
     },
     color: {
       compared: colorsCompared,
-      mismatches: fidelity.color?.mismatchCount ?? 0,
+      mismatches: colorMismatchCount,
       mismatchRate: colorMismatchRate,
     },
-    missingElements: fidelity.missing?.count ?? 0,
-    extraElements: fidelity.extra?.count ?? 0,
-    missing: (Array.isArray(fidelity.missing?.elements) ? fidelity.missing.elements : [])
+    missingElements: count(missingCount) ? missingCount : 0,
+    extraElements: count(extraCount) ? extraCount : 0,
+    missing: (Array.isArray(missingElements) ? missingElements.filter(object) : [])
       .slice(0, 20)
       .map(({ i, tag, cls, rect }) => ({ i: i ?? null, tag: tag || null, cls: cls || null, rect: rect || null })),
-    extra: (Array.isArray(fidelity.extra?.elements) ? fidelity.extra.elements : [])
+    extra: (Array.isArray(extraElements) ? extraElements.filter(object) : [])
       .slice(0, 20)
       .map(({ i, tag, cls, rect }) => ({ i: i ?? null, tag: tag || null, cls: cls || null, rect: rect || null })),
     checks: {
